@@ -1,0 +1,21 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:vita_pilot/domain/models/media_attachment.dart';
+
+part 'activity.freezed.dart';
+part 'activity.g.dart';
+
+@freezed
+abstract class Activity with _$Activity {
+  const factory Activity({
+    required int id,
+    int? improvPathId,
+    int? improvProgramId,
+    int? fitnessProgramId,
+    required String name,
+    required String description,
+    MediaAttachment? media,
+    DateTime? recommendedDate,
+  }) = _Activity;
+
+  factory Activity.fromJson(Map<String, dynamic> json) => _$ActivityFromJson(json);
+}

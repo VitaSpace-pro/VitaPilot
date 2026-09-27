@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:vita_pilot/l10n/app_localizations.dart';
+import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
+import 'package:go_router/go_router.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final settingsViewModel = context.watch<SettingsViewModel>();
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settings)),
+      body: ListView(
+        padding: const EdgeInsets.all(16.0),
+        children: [
+          // Theme Toggle
+          SwitchListTile(
+            title: Text(settingsViewModel.themeMode == ThemeMode.dark ? l10n.darkMode : l10n.lightMode),
+            value: settingsViewModel.themeMode == ThemeMode.dark,
+            onChanged: (_) => settingsViewModel.toggleTheme(),
+            secondary: const Icon(Icons.brightness_6),
+          ),
+          
+          // Language Selector
+          ListTile(
+            leading: const Icon(Icons.language),
+            title: Text(l10n.language),
+            trailing: DropdownButton<String>(
+              value: settingsViewModel.locale.languageCode,
+              items: const [
+                DropdownMenuItem(value: 'en', child: Text('English')),
+                DropdownMenuItem(value: 'es', child: Text('Español')),
+                DropdownMenuItem(value: 'pt', child: Text('Português')),
+                DropdownMenuItem(value: 'fr', child: Text('Français')),
+                DropdownMenuItem(value: 'it', child: Text('Italiano')),
+                DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+              ],
+              onChanged: (String? newValue) {
+                if (newValue != null) {
+                  settingsViewModel.setLocale(Locale(newValue));
+                }
+              },
+            ),
+          ),
+          const Divider(),
+
+          // Edit Profile Section
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: Text(l10n.editProfile),
+            onTap: () => context.push('/edit_profile'),
+          ),
+          const Divider(),
+
+          // Privacy Policy
+          ListTile(
+            leading: const Icon(Icons.privacy_tip),
+            title: Text(l10n.privacyPolicy),
+            onTap: () => context.push('/privacy'),
+          ),
+
+          // Terms of Use
+          ListTile(
+            leading: const Icon(Icons.description),
+            title: Text(l10n.termsOfUse),
+            onTap: () => context.push('/terms'),
+          ),
+          const Divider(),
+
+          // Simulate Supabase Download
+          ListTile(
+            leading: settingsViewModel.isSyncing 
+                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())
+                : const Icon(Icons.cloud_download, color: Colors.deepPurple),
+            title: const Text('Descargar de Supabase (Simulación)'),
+            subtitle: settingsViewModel.syncResult.isNotEmpty 
+                ? Text(settingsViewModel.syncResult) 
+                : null,
+            onTap: settingsViewModel.isSyncing 
+                ? null 
+                : () async {
+                    await settingsViewModel.simulateSupabaseSync();
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(settingsViewModel.syncResult)),
+                      );
+                    }
+                  },
+          ),
+          const Divider(),
+
+          // Submit Suggestions Section
+          ListTile(
+            leading: const Icon(Icons.feedback),
+            title: Text(l10n.submitSuggestions),
+            onTap: () => context.push('/submit_suggestions'),
+          ),
+        ],
+      ),
+    );
+  }
+}

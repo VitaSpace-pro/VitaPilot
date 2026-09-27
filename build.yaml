@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      source_gen|combining_builder:
+        options:
+          ignore_for_file:
+            - type=lint
+      json_serializable:
+        options:
+          # Supabase uses snake_case in columns
+          field_rename: snake
+          # Required to correctly serialize nested Freezed objects to JSON
+          explicit_to_json: true
