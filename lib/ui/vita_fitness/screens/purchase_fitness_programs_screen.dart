@@ -35,7 +35,7 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
 
     final filteredPrograms = allPrograms.where((p) {
       if (_selectedCategory != null && p.categoryId.toString() != _selectedCategory) return false;
-      if (_selectedDifficulty != null && p.level.name != _selectedDifficulty) return false;
+      if (_selectedDifficulty != null && p.level != _selectedDifficulty) return false;
       
       final tags = p.uniqueTags;
       
@@ -49,7 +49,7 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
 
     // Dynamically generate filter options
     final categories = allPrograms.map((p) => p.categoryId.toString()).toSet().toList();
-    final difficulties = allPrograms.map((p) => p.level.name).toSet().toList();
+    final difficulties = allPrograms.map((p) => p.level).toSet().toList();
     
     final allTags = allPrograms.expand((p) => p.uniqueTags).toList();
     final locations = allTags.where((t) => t.type == 'Location').map((t) => t.name).toSet().toList();

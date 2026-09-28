@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/domain/models/exercise_prescription.dart';
 
 class SingleExerciseExecutionScreen extends StatefulWidget {

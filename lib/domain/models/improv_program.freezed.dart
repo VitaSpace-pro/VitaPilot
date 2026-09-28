@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ImprovProgram {
 
- int get id; int get categoryId; String get name; int get level; ProgramStatus get status; DateTime? get initiationDate; DateTime? get finalDate; String get mainGoal; List<String> get intermediateGoals; List<Activity> get activities; List<Habit> get habits; List<TrackingModule> get trackingModules;
+ int get id; int get categoryId; String get name; String get level; ProgramStatus get status; DateTime? get initiationDate; DateTime? get finalDate; String get mainGoal; List<String> get intermediateGoals; List<Activity> get activities; List<Habit> get habits; List<TrackingModule> get trackingModules;
 /// Create a copy of ImprovProgram
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $ImprovProgramCopyWith<$Res>  {
   factory $ImprovProgramCopyWith(ImprovProgram value, $Res Function(ImprovProgram) _then) = _$ImprovProgramCopyWithImpl;
 @useResult
 $Res call({
- int id, int categoryId, String name, int level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Activity> activities, List<Habit> habits, List<TrackingModule> trackingModules
+ int id, int categoryId, String name, String level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Activity> activities, List<Habit> habits, List<TrackingModule> trackingModules
 });
 
 
@@ -77,7 +77,7 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProgramStatus,initiationDate: freezed == initiationDate ? _self.initiationDate : initiationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,finalDate: freezed == finalDate ? _self.finalDate : finalDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,mainGoal: null == mainGoal ? _self.mainGoal : mainGoal // ignore: cast_nullable_to_non_nullable
@@ -170,7 +170,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  int level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ImprovProgram() when $default != null:
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.activities,_that.habits,_that.trackingModules);case _:
@@ -191,7 +191,7 @@ return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  int level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)  $default,) {final _that = this;
 switch (_that) {
 case _ImprovProgram():
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.activities,_that.habits,_that.trackingModules);case _:
@@ -211,7 +211,7 @@ return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  int level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Activity> activities,  List<Habit> habits,  List<TrackingModule> trackingModules)?  $default,) {final _that = this;
 switch (_that) {
 case _ImprovProgram() when $default != null:
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.activities,_that.habits,_that.trackingModules);case _:
@@ -232,7 +232,7 @@ class _ImprovProgram implements ImprovProgram {
 @override final  int id;
 @override final  int categoryId;
 @override final  String name;
-@override final  int level;
+@override final  String level;
 @override final  ProgramStatus status;
 @override final  DateTime? initiationDate;
 @override final  DateTime? finalDate;
@@ -301,7 +301,7 @@ abstract mixin class _$ImprovProgramCopyWith<$Res> implements $ImprovProgramCopy
   factory _$ImprovProgramCopyWith(_ImprovProgram value, $Res Function(_ImprovProgram) _then) = __$ImprovProgramCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int categoryId, String name, int level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Activity> activities, List<Habit> habits, List<TrackingModule> trackingModules
+ int id, int categoryId, String name, String level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Activity> activities, List<Habit> habits, List<TrackingModule> trackingModules
 });
 
 
@@ -324,7 +324,7 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProgramStatus,initiationDate: freezed == initiationDate ? _self.initiationDate : initiationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,finalDate: freezed == finalDate ? _self.finalDate : finalDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,mainGoal: null == mainGoal ? _self.mainGoal : mainGoal // ignore: cast_nullable_to_non_nullable

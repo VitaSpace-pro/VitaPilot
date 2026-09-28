@@ -3,10 +3,12 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 class LocalStorageService {
   static const String fitnessProgramsBoxName = 'fitness_programs_box';
+  static const String settingsBoxName = 'settings_box';
 
   Future<void> init() async {
     await Hive.initFlutter();
     await Hive.openBox<String>(fitnessProgramsBoxName);
+    await Hive.openBox<String>(settingsBoxName);
   }
 
   Future<void> saveFitnessPrograms(List<Map<String, dynamic>> programs) async {
@@ -28,5 +30,15 @@ class LocalStorageService {
   Future<void> clearFitnessPrograms() async {
     final box = Hive.box<String>(fitnessProgramsBoxName);
     await box.clear();
+  }
+
+  Future<void> saveContentLanguage(String lang) async {
+    final box = Hive.box<String>(settingsBoxName);
+    await box.put('content_language', lang);
+  }
+
+  String? getContentLanguage() {
+    final box = Hive.box<String>(settingsBoxName);
+    return box.get('content_language');
   }
 }

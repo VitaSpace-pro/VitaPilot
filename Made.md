@@ -48,3 +48,10 @@
    - **Fixed by**:
    - **Creating a reusable SupabaseTagsConverter** that handles the Supabase nested join-table format.
    - **Replacing the custom** fromJson overrides with @SupabaseTagsConverter() annotations on the tags fields This generated 5 new .g.dart files that were previously missing, giving  full toJson/fromJson support to the entire model chain.
+
+  - **Sept 27** : Implemented Translation Table Architecture (v2):
+    - **Database Redesign**: Split all translatable text properties into 11 new `_translations` tables (e.g. `fitness_program_translations`, `exercise_definition_translations`) keyed by `language_code` to allow multi-language localization without duplicating core domain entities.
+    - **Dynamic Repository Flattening**: Refactored `supabase_sync_repository.dart` to fetch language-specific rows and automatically flatten the localized strings back into the domain models using a custom `translation_flattener.dart` utility.
+    - **Dart Model Refactoring**: Removed the `DifficultyLevel` enum, converted `level` fields to `String` across all domain models, fixed `name` getter errors in the UI, and cleanly regenerated the Freezed mappings.
+    - **Settings Integration & Caching**: Added content language state to `SettingsViewModel`, stored user language preferences securely via `hive` (`settings_box`), and wired the system to instantly clear the cached data and fetch new localized content when the UI language changes.
+    - **Automated CSV Splitting & Seeding**: Wrote Python scripts to automatically migrate 14 existing legacy `.csv` files into the new translated schema layout. Updated `upload_seed_data.dart` to accept command-line arguments to precisely upload targeted tables into Supabase.

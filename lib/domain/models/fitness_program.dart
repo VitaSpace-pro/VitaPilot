@@ -3,7 +3,7 @@ import 'package:vita_pilot/domain/models/program_status.dart';
 import 'package:vita_pilot/domain/models/workout.dart';
 import 'package:vita_pilot/domain/models/workout_plan.dart';
 import 'package:vita_pilot/domain/models/activity.dart';
-import 'package:vita_pilot/domain/models/fitness_enums.dart';
+
 import 'package:vita_pilot/domain/models/tracking_module.dart';
 import 'package:vita_pilot/domain/models/habit.dart';
 
@@ -16,7 +16,7 @@ abstract class FitnessProgram with _$FitnessProgram {
     required int id,
     required int categoryId,
     required String name,
-    required DifficultyLevel level,
+    required String level,
     required ProgramStatus status,
     DateTime? initiationDate,
     DateTime? finalDate,

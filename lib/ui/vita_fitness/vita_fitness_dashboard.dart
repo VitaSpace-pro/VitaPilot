@@ -69,7 +69,7 @@ class VitaFitnessDashboard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text('Level: ${program.level.name}'),
+                              Text('Level: ${program.level}'),
                               Text('Status: ${program.status.name}', style: const TextStyle(fontWeight: FontWeight.bold)),
                               const SizedBox(height: 8),
                               Text('Initiation Date: ${program.initiationDate?.toString().split(' ')[0] ?? 'Not set'}'),
@@ -112,8 +112,9 @@ class VitaFitnessDashboard extends StatelessWidget {
                                 ...program.trackingModules.map((m) {
                                   final typeStr = m.runtimeType.toString();
                                   String typeName = typeStr;
-                                  if (typeStr.contains('Basic')) typeName = 'Basic';
-                                  else if (typeStr.contains('Additional')) typeName = 'Additional';
+                                  if (typeStr.contains('Basic')) {
+                                    typeName = 'Basic';
+                                  } else if (typeStr.contains('Additional')) typeName = 'Additional';
                                   else if (typeStr.contains('SelfAssessment')) typeName = 'Self Assessment';
                                   else if (typeStr.contains('SmartDevice')) typeName = 'Smart Device';
                                   else if (typeStr.contains('MedicalDevice')) typeName = 'Medical Device';

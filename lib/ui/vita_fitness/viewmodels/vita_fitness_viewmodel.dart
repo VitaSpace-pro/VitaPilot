@@ -52,7 +52,7 @@ class VitaFitnessViewModel extends ChangeNotifier {
       // Import needed manually if not present, we will check
       // Actually we will use SupabaseSyncRepository, which we need to import
       final repo = SupabaseSyncRepository();
-      final cats = await repo.fetchCategories();
+      final cats = await repo.fetchCategories('en');
       _categoryNames = {for (var c in cats) c.id: c.name};
       notifyListeners();
     } catch (e) {

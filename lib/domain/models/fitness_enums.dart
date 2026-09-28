@@ -1,10 +1,3 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
-
-enum DifficultyLevel {
-  @JsonValue('beginner')
-  beginner,
-  @JsonValue('intermediate')
-  intermediate,
-  @JsonValue('advanced')
-  advanced,
-}
+// This file is intentionally left blank.
+// The DifficultyLevel enum was removed because 'level' is now a translated String
+// in the database as part of the Translation Table Architecture v2.

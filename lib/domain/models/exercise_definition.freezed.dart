@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ExerciseDefinition {
 
- int get id; String get name; String get description; String get movementPattern; String get primaryGoal; String get instructions; String? get defaultResistanceType; MediaAttachment? get media; DateTime? get recommendedDate; DifficultyLevel get difficultyLevel; List<int> get tagIds;@SupabaseTagsConverter() List<Tag>? get tags;
+ int get id; String get name; String get description; String get movementPattern; String get primaryGoal; String get instructions; String? get defaultResistanceType; MediaAttachment? get media; DateTime? get recommendedDate; String get level; List<int> get tagIds;@SupabaseTagsConverter() List<Tag>? get tags;
 /// Create a copy of ExerciseDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ExerciseDefinitionCopyWith<ExerciseDefinition> get copyWith => _$ExerciseDefini
 @override
 bool operator ==(Object other) {
   final _this = this as ExerciseDefinition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExerciseDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.movementPattern, _this.movementPattern) || other.movementPattern == _this.movementPattern)&&(identical(other.primaryGoal, _this.primaryGoal) || other.primaryGoal == _this.primaryGoal)&&(identical(other.instructions, _this.instructions) || other.instructions == _this.instructions)&&(identical(other.defaultResistanceType, _this.defaultResistanceType) || other.defaultResistanceType == _this.defaultResistanceType)&&(identical(other.media, _this.media) || other.media == _this.media)&&(identical(other.recommendedDate, _this.recommendedDate) || other.recommendedDate == _this.recommendedDate)&&(identical(other.difficultyLevel, _this.difficultyLevel) || other.difficultyLevel == _this.difficultyLevel)&&const DeepCollectionEquality().equals(other.tagIds, _this.tagIds)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExerciseDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.movementPattern, _this.movementPattern) || other.movementPattern == _this.movementPattern)&&(identical(other.primaryGoal, _this.primaryGoal) || other.primaryGoal == _this.primaryGoal)&&(identical(other.instructions, _this.instructions) || other.instructions == _this.instructions)&&(identical(other.defaultResistanceType, _this.defaultResistanceType) || other.defaultResistanceType == _this.defaultResistanceType)&&(identical(other.media, _this.media) || other.media == _this.media)&&(identical(other.recommendedDate, _this.recommendedDate) || other.recommendedDate == _this.recommendedDate)&&(identical(other.level, _this.level) || other.level == _this.level)&&const DeepCollectionEquality().equals(other.tagIds, _this.tagIds)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ExerciseDefinition;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.description,_this.movementPattern,_this.primaryGoal,_this.instructions,_this.defaultResistanceType,_this.media,_this.recommendedDate,_this.difficultyLevel,const DeepCollectionEquality().hash(_this.tagIds),const DeepCollectionEquality().hash(_this.tags));
+  return Object.hash(runtimeType,_this.id,_this.name,_this.description,_this.movementPattern,_this.primaryGoal,_this.instructions,_this.defaultResistanceType,_this.media,_this.recommendedDate,_this.level,const DeepCollectionEquality().hash(_this.tagIds),const DeepCollectionEquality().hash(_this.tags));
 }
 
 @override
 String toString() {
   final _this = this as ExerciseDefinition;
-  return 'ExerciseDefinition(id: ${_this.id}, name: ${_this.name}, description: ${_this.description}, movementPattern: ${_this.movementPattern}, primaryGoal: ${_this.primaryGoal}, instructions: ${_this.instructions}, defaultResistanceType: ${_this.defaultResistanceType}, media: ${_this.media}, recommendedDate: ${_this.recommendedDate}, difficultyLevel: ${_this.difficultyLevel}, tagIds: ${_this.tagIds}, tags: ${_this.tags})';
+  return 'ExerciseDefinition(id: ${_this.id}, name: ${_this.name}, description: ${_this.description}, movementPattern: ${_this.movementPattern}, primaryGoal: ${_this.primaryGoal}, instructions: ${_this.instructions}, defaultResistanceType: ${_this.defaultResistanceType}, media: ${_this.media}, recommendedDate: ${_this.recommendedDate}, level: ${_this.level}, tagIds: ${_this.tagIds}, tags: ${_this.tags})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ExerciseDefinitionCopyWith<$Res>  {
   factory $ExerciseDefinitionCopyWith(ExerciseDefinition value, $Res Function(ExerciseDefinition) _then) = _$ExerciseDefinitionCopyWithImpl;
 @useResult
 $Res call({
- int id, String name, String description, String movementPattern, String primaryGoal, String instructions, String? defaultResistanceType, MediaAttachment? media, DateTime? recommendedDate, DifficultyLevel difficultyLevel, List<int> tagIds,@SupabaseTagsConverter() List<Tag>? tags
+ int id, String name, String description, String movementPattern, String primaryGoal, String instructions, String? defaultResistanceType, MediaAttachment? media, DateTime? recommendedDate, String level, List<int> tagIds,@SupabaseTagsConverter() List<Tag>? tags
 });
 
 
@@ -71,7 +71,7 @@ class _$ExerciseDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = null,Object? movementPattern = null,Object? primaryGoal = null,Object? instructions = null,Object? defaultResistanceType = freezed,Object? media = freezed,Object? recommendedDate = freezed,Object? difficultyLevel = null,Object? tagIds = null,Object? tags = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = null,Object? movementPattern = null,Object? primaryGoal = null,Object? instructions = null,Object? defaultResistanceType = freezed,Object? media = freezed,Object? recommendedDate = freezed,Object? level = null,Object? tagIds = null,Object? tags = freezed,}) {
   return _then(ExerciseDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -82,8 +82,8 @@ as String,instructions: null == instructions ? _self.instructions : instructions
 as String,defaultResistanceType: freezed == defaultResistanceType ? _self.defaultResistanceType : defaultResistanceType // ignore: cast_nullable_to_non_nullable
 as String?,media: freezed == media ? _self.media : media // ignore: cast_nullable_to_non_nullable
 as MediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,difficultyLevel: null == difficultyLevel ? _self.difficultyLevel : difficultyLevel // ignore: cast_nullable_to_non_nullable
-as DifficultyLevel,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
+as DateTime?,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as String,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
 as List<int>,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<Tag>?,
   ));
@@ -182,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  DifficultyLevel difficultyLevel,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  String level,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ExerciseDefinition() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.difficultyLevel,_that.tagIds,_that.tags);case _:
+return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.level,_that.tagIds,_that.tags);case _:
   return orElse();
 
 }
@@ -203,10 +203,10 @@ return $default(_that.id,_that.name,_that.description,_that.movementPattern,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  DifficultyLevel difficultyLevel,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  String level,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)  $default,) {final _that = this;
 switch (_that) {
 case _ExerciseDefinition():
-return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.difficultyLevel,_that.tagIds,_that.tags);case _:
+return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.level,_that.tagIds,_that.tags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -223,10 +223,10 @@ return $default(_that.id,_that.name,_that.description,_that.movementPattern,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  DifficultyLevel difficultyLevel,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String description,  String movementPattern,  String primaryGoal,  String instructions,  String? defaultResistanceType,  MediaAttachment? media,  DateTime? recommendedDate,  String level,  List<int> tagIds, @SupabaseTagsConverter()  List<Tag>? tags)?  $default,) {final _that = this;
 switch (_that) {
 case _ExerciseDefinition() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.difficultyLevel,_that.tagIds,_that.tags);case _:
+return $default(_that.id,_that.name,_that.description,_that.movementPattern,_that.primaryGoal,_that.instructions,_that.defaultResistanceType,_that.media,_that.recommendedDate,_that.level,_that.tagIds,_that.tags);case _:
   return null;
 
 }
@@ -238,7 +238,7 @@ return $default(_that.id,_that.name,_that.description,_that.movementPattern,_tha
 @JsonSerializable()
 
 class _ExerciseDefinition implements ExerciseDefinition {
-  const _ExerciseDefinition({required this.id, required this.name, required this.description, required this.movementPattern, required this.primaryGoal, required this.instructions, this.defaultResistanceType, this.media, this.recommendedDate, required this.difficultyLevel,  List<int> tagIds = const [], @SupabaseTagsConverter()  List<Tag>? tags}): _tagIds = tagIds,_tags = tags;
+  const _ExerciseDefinition({required this.id, required this.name, required this.description, required this.movementPattern, required this.primaryGoal, required this.instructions, this.defaultResistanceType, this.media, this.recommendedDate, required this.level,  List<int> tagIds = const [], @SupabaseTagsConverter()  List<Tag>? tags}): _tagIds = tagIds,_tags = tags;
   factory _ExerciseDefinition.fromJson(Map<String, dynamic> json) => _$ExerciseDefinitionFromJson(json);
 
 @override final  int id;
@@ -250,7 +250,7 @@ class _ExerciseDefinition implements ExerciseDefinition {
 @override final  String? defaultResistanceType;
 @override final  MediaAttachment? media;
 @override final  DateTime? recommendedDate;
-@override final  DifficultyLevel difficultyLevel;
+@override final  String level;
  final  List<int> _tagIds;
 @override@JsonKey() List<int> get tagIds {
   if (_tagIds is EqualUnmodifiableListView) return _tagIds;
@@ -281,18 +281,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExerciseDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.movementPattern, movementPattern) || other.movementPattern == movementPattern)&&(identical(other.primaryGoal, primaryGoal) || other.primaryGoal == primaryGoal)&&(identical(other.instructions, instructions) || other.instructions == instructions)&&(identical(other.defaultResistanceType, defaultResistanceType) || other.defaultResistanceType == defaultResistanceType)&&(identical(other.media, media) || other.media == media)&&(identical(other.recommendedDate, recommendedDate) || other.recommendedDate == recommendedDate)&&(identical(other.difficultyLevel, difficultyLevel) || other.difficultyLevel == difficultyLevel)&&const DeepCollectionEquality().equals(other.tagIds, _tagIds)&&const DeepCollectionEquality().equals(other.tags, _tags));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ExerciseDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.movementPattern, movementPattern) || other.movementPattern == movementPattern)&&(identical(other.primaryGoal, primaryGoal) || other.primaryGoal == primaryGoal)&&(identical(other.instructions, instructions) || other.instructions == instructions)&&(identical(other.defaultResistanceType, defaultResistanceType) || other.defaultResistanceType == defaultResistanceType)&&(identical(other.media, media) || other.media == media)&&(identical(other.recommendedDate, recommendedDate) || other.recommendedDate == recommendedDate)&&(identical(other.level, level) || other.level == level)&&const DeepCollectionEquality().equals(other.tagIds, _tagIds)&&const DeepCollectionEquality().equals(other.tags, _tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,description,movementPattern,primaryGoal,instructions,defaultResistanceType,media,recommendedDate,difficultyLevel,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_tags));
+    return Object.hash(runtimeType,id,name,description,movementPattern,primaryGoal,instructions,defaultResistanceType,media,recommendedDate,level,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_tags));
 }
 
 @override
 String toString() {
-    return 'ExerciseDefinition(id: $id, name: $name, description: $description, movementPattern: $movementPattern, primaryGoal: $primaryGoal, instructions: $instructions, defaultResistanceType: $defaultResistanceType, media: $media, recommendedDate: $recommendedDate, difficultyLevel: $difficultyLevel, tagIds: $tagIds, tags: $tags)';
+    return 'ExerciseDefinition(id: $id, name: $name, description: $description, movementPattern: $movementPattern, primaryGoal: $primaryGoal, instructions: $instructions, defaultResistanceType: $defaultResistanceType, media: $media, recommendedDate: $recommendedDate, level: $level, tagIds: $tagIds, tags: $tags)';
 }
 
 
@@ -303,7 +303,7 @@ abstract mixin class _$ExerciseDefinitionCopyWith<$Res> implements $ExerciseDefi
   factory _$ExerciseDefinitionCopyWith(_ExerciseDefinition value, $Res Function(_ExerciseDefinition) _then) = __$ExerciseDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String name, String description, String movementPattern, String primaryGoal, String instructions, String? defaultResistanceType, MediaAttachment? media, DateTime? recommendedDate, DifficultyLevel difficultyLevel, List<int> tagIds,@SupabaseTagsConverter() List<Tag>? tags
+ int id, String name, String description, String movementPattern, String primaryGoal, String instructions, String? defaultResistanceType, MediaAttachment? media, DateTime? recommendedDate, String level, List<int> tagIds,@SupabaseTagsConverter() List<Tag>? tags
 });
 
 
@@ -320,7 +320,7 @@ class __$ExerciseDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = null,Object? movementPattern = null,Object? primaryGoal = null,Object? instructions = null,Object? defaultResistanceType = freezed,Object? media = freezed,Object? recommendedDate = freezed,Object? difficultyLevel = null,Object? tagIds = null,Object? tags = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = null,Object? movementPattern = null,Object? primaryGoal = null,Object? instructions = null,Object? defaultResistanceType = freezed,Object? media = freezed,Object? recommendedDate = freezed,Object? level = null,Object? tagIds = null,Object? tags = freezed,}) {
   return _then(_ExerciseDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -331,8 +331,8 @@ as String,instructions: null == instructions ? _self.instructions : instructions
 as String,defaultResistanceType: freezed == defaultResistanceType ? _self.defaultResistanceType : defaultResistanceType // ignore: cast_nullable_to_non_nullable
 as String?,media: freezed == media ? _self.media : media // ignore: cast_nullable_to_non_nullable
 as MediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
-as DateTime?,difficultyLevel: null == difficultyLevel ? _self.difficultyLevel : difficultyLevel // ignore: cast_nullable_to_non_nullable
-as DifficultyLevel,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
+as DateTime?,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
+as String,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
 as List<int>,tags: freezed == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<Tag>?,
   ));

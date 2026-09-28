@@ -13,7 +13,7 @@ _FitnessProgram _$FitnessProgramFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       categoryId: (json['category_id'] as num).toInt(),
       name: json['name'] as String,
-      level: $enumDecode(_$DifficultyLevelEnumMap, json['level']),
+      level: json['level'] as String,
       status: $enumDecode(_$ProgramStatusEnumMap, json['status']),
       initiationDate: json['initiation_date'] == null
           ? null
@@ -58,7 +58,7 @@ Map<String, dynamic> _$FitnessProgramToJson(
   'id': instance.id,
   'category_id': instance.categoryId,
   'name': instance.name,
-  'level': _$DifficultyLevelEnumMap[instance.level]!,
+  'level': instance.level,
   'status': _$ProgramStatusEnumMap[instance.status]!,
   'initiation_date': instance.initiationDate?.toIso8601String(),
   'final_date': instance.finalDate?.toIso8601String(),
@@ -69,12 +69,6 @@ Map<String, dynamic> _$FitnessProgramToJson(
   'activities': instance.activities.map((e) => e.toJson()).toList(),
   'tracking_modules': instance.trackingModules.map((e) => e.toJson()).toList(),
   'habits': instance.habits.map((e) => e.toJson()).toList(),
-};
-
-const _$DifficultyLevelEnumMap = {
-  DifficultyLevel.beginner: 'beginner',
-  DifficultyLevel.intermediate: 'intermediate',
-  DifficultyLevel.advanced: 'advanced',
 };
 
 const _$ProgramStatusEnumMap = {

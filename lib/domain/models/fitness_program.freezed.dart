@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FitnessProgram {
 
- int get id; int get categoryId; String get name; DifficultyLevel get level; ProgramStatus get status; DateTime? get initiationDate; DateTime? get finalDate; String get mainGoal; List<String> get intermediateGoals; List<Workout> get workouts; List<WorkoutPlan> get workoutPlans; List<Activity> get activities; List<TrackingModule> get trackingModules; List<Habit> get habits;
+ int get id; int get categoryId; String get name; String get level; ProgramStatus get status; DateTime? get initiationDate; DateTime? get finalDate; String get mainGoal; List<String> get intermediateGoals; List<Workout> get workouts; List<WorkoutPlan> get workoutPlans; List<Activity> get activities; List<TrackingModule> get trackingModules; List<Habit> get habits;
 /// Create a copy of FitnessProgram
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $FitnessProgramCopyWith<$Res>  {
   factory $FitnessProgramCopyWith(FitnessProgram value, $Res Function(FitnessProgram) _then) = _$FitnessProgramCopyWithImpl;
 @useResult
 $Res call({
- int id, int categoryId, String name, DifficultyLevel level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Workout> workouts, List<WorkoutPlan> workoutPlans, List<Activity> activities, List<TrackingModule> trackingModules, List<Habit> habits
+ int id, int categoryId, String name, String level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Workout> workouts, List<WorkoutPlan> workoutPlans, List<Activity> activities, List<TrackingModule> trackingModules, List<Habit> habits
 });
 
 
@@ -77,7 +77,7 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as DifficultyLevel,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProgramStatus,initiationDate: freezed == initiationDate ? _self.initiationDate : initiationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,finalDate: freezed == finalDate ? _self.finalDate : finalDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,mainGoal: null == mainGoal ? _self.mainGoal : mainGoal // ignore: cast_nullable_to_non_nullable
@@ -172,7 +172,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  DifficultyLevel level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FitnessProgram() when $default != null:
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.workouts,_that.workoutPlans,_that.activities,_that.trackingModules,_that.habits);case _:
@@ -193,7 +193,7 @@ return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  DifficultyLevel level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)  $default,) {final _that = this;
 switch (_that) {
 case _FitnessProgram():
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.workouts,_that.workoutPlans,_that.activities,_that.trackingModules,_that.habits);case _:
@@ -213,7 +213,7 @@ return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  DifficultyLevel level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int categoryId,  String name,  String level,  ProgramStatus status,  DateTime? initiationDate,  DateTime? finalDate,  String mainGoal,  List<String> intermediateGoals,  List<Workout> workouts,  List<WorkoutPlan> workoutPlans,  List<Activity> activities,  List<TrackingModule> trackingModules,  List<Habit> habits)?  $default,) {final _that = this;
 switch (_that) {
 case _FitnessProgram() when $default != null:
 return $default(_that.id,_that.categoryId,_that.name,_that.level,_that.status,_that.initiationDate,_that.finalDate,_that.mainGoal,_that.intermediateGoals,_that.workouts,_that.workoutPlans,_that.activities,_that.trackingModules,_that.habits);case _:
@@ -234,7 +234,7 @@ class _FitnessProgram implements FitnessProgram {
 @override final  int id;
 @override final  int categoryId;
 @override final  String name;
-@override final  DifficultyLevel level;
+@override final  String level;
 @override final  ProgramStatus status;
 @override final  DateTime? initiationDate;
 @override final  DateTime? finalDate;
@@ -317,7 +317,7 @@ abstract mixin class _$FitnessProgramCopyWith<$Res> implements $FitnessProgramCo
   factory _$FitnessProgramCopyWith(_FitnessProgram value, $Res Function(_FitnessProgram) _then) = __$FitnessProgramCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int categoryId, String name, DifficultyLevel level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Workout> workouts, List<WorkoutPlan> workoutPlans, List<Activity> activities, List<TrackingModule> trackingModules, List<Habit> habits
+ int id, int categoryId, String name, String level, ProgramStatus status, DateTime? initiationDate, DateTime? finalDate, String mainGoal, List<String> intermediateGoals, List<Workout> workouts, List<WorkoutPlan> workoutPlans, List<Activity> activities, List<TrackingModule> trackingModules, List<Habit> habits
 });
 
 
@@ -340,7 +340,7 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as DifficultyLevel,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProgramStatus,initiationDate: freezed == initiationDate ? _self.initiationDate : initiationDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,finalDate: freezed == finalDate ? _self.finalDate : finalDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,mainGoal: null == mainGoal ? _self.mainGoal : mainGoal // ignore: cast_nullable_to_non_nullable

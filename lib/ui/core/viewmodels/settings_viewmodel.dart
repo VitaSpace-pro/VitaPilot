@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
 import 'package:vita_pilot/data/repositories/fitness_repository.dart';
+import 'package:vita_pilot/data/services/local_storage_service.dart';
 
 class SettingsViewModel extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
@@ -11,8 +12,14 @@ class SettingsViewModel extends ChangeNotifier {
   
   final SupabaseSyncRepository _syncRepository = SupabaseSyncRepository();
   final FitnessRepository _fitnessRepository;
+  final LocalStorageService _localStorageService;
 
-  SettingsViewModel(this._fitnessRepository);
+  SettingsViewModel(this._fitnessRepository, this._localStorageService) {
+    final savedLang = _localStorageService.getContentLanguage();
+    if (savedLang != null) {
+      _locale = Locale(savedLang);
+    }
+  }
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
@@ -25,6 +32,9 @@ class SettingsViewModel extends ChangeNotifier {
   void setLocale(Locale newLocale) {
     if (_locale != newLocale) {
       _locale = newLocale;
+      _localStorageService.saveContentLanguage(newLocale.languageCode);
+      _fitnessRepository.clearLocalFitnessPrograms();
+      simulateSupabaseSync();
       notifyListeners();
     }
   }
@@ -38,30 +48,31 @@ class SettingsViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final fitnessPrograms = await _syncRepository.fetchFitnessPrograms();
+      final lang = _locale.languageCode;
+      final fitnessPrograms = await _syncRepository.fetchFitnessPrograms(lang);
       
       final results = await Future.wait([
         _syncRepository.fetchDimensions(),
-        _syncRepository.fetchCategories(),
-        Future.value(fitnessPrograms), // We already fetched it above
-        _syncRepository.fetchImprovPrograms(),
-        _syncRepository.fetchImprovPaths(),
-        _syncRepository.fetchActivities(),
-        _syncRepository.fetchTrackingModules(),
+        _syncRepository.fetchCategories(lang),
+        Future.value(fitnessPrograms),
+        _syncRepository.fetchImprovPrograms(lang),
+        _syncRepository.fetchImprovPaths(lang),
+        _syncRepository.fetchActivities(lang),
+        _syncRepository.fetchTrackingModules(lang),
         _syncRepository.fetchTrackingMeasurements(),
-        _syncRepository.fetchHabits(),
-        _syncRepository.fetchWorkoutPlans(),
-        _syncRepository.fetchWorkouts(),
-        _syncRepository.fetchExerciseDefinitions(),
-        _syncRepository.fetchExercisePrescriptions(),
-        _syncRepository.fetchTags(),
+        _syncRepository.fetchHabits(lang),
+        _syncRepository.fetchWorkoutPlans(lang),
+        _syncRepository.fetchWorkouts(lang),
+        _syncRepository.fetchExerciseDefinitions(lang),
+        _syncRepository.fetchExercisePrescriptions(lang),
+        _syncRepository.fetchTags(lang),
       ]);
 
       // Save programs locally
       await _fitnessRepository.saveFitnessPrograms(fitnessPrograms);
 
       int totalRecords = results.fold(0, (sum, list) => sum + (list as List).length);
-      _syncResult = 'Success: Downloaded $totalRecords records across 14 tables.';
+      _syncResult = 'Success: Downloaded $totalRecords records across 14 tables in $lang.';
     } catch (e) {
       _syncResult = 'Error: $e';
     } finally {

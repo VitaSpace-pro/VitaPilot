@@ -13,7 +13,7 @@ abstract class ImprovProgram with _$ImprovProgram {
     required int id,
     required int categoryId,
     required String name,
-    required int level,
+    required String level,
     required ProgramStatus status,
     DateTime? initiationDate,
     DateTime? finalDate,

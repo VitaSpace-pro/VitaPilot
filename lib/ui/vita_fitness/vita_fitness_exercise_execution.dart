@@ -159,7 +159,7 @@ class VitaFitnessExerciseExecution extends StatelessWidget {
                 const Divider(),
                 _buildDetailRow('Pattern:', exercise.definition?.movementPattern),
                 _buildDetailRow('Primary Goal:', exercise.definition?.primaryGoal),
-                _buildDetailRow('Difficulty:', exercise.definition?.difficultyLevel.name),
+                _buildDetailRow('Difficulty:', exercise.definition?.level),
                 _buildDetailRow('Default Resistance:', exercise.definition?.defaultResistanceType),
                 _buildDetailRow('Recommended Date:', exercise.definition?.recommendedDate?.toIso8601String().split('T').first),
                 _buildDetailRow('Description:', exercise.definition?.description),

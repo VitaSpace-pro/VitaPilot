@@ -13,7 +13,7 @@ _ImprovProgram _$ImprovProgramFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       categoryId: (json['category_id'] as num).toInt(),
       name: json['name'] as String,
-      level: (json['level'] as num).toInt(),
+      level: json['level'] as String,
       status: $enumDecode(_$ProgramStatusEnumMap, json['status']),
       initiationDate: json['initiation_date'] == null
           ? null

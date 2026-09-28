@@ -11,16 +11,29 @@ const String dataDirPath = 'supabase/seed_data';
 // The exact order matters for Foreign Keys
 const List<String> tableUploadOrder = [
   'tags',
+  'tag_translations',
   'dimensions',
   'categories',
+  'category_translations',
   'fitness_programs',
+  'fitness_program_translations',
+  'improv_programs',
+  'improv_program_translations',
+  'improv_paths',
+  'improv_path_translations',
   'workout_plans',
+  'workout_plan_translations',
   'workouts',
+  'workout_translations',
   'exercise_definitions',
+  'exercise_definition_translations',
   'exercise_prescriptions',
   'activities',
+  'activity_translations',
   'habits',
+  'habit_translations',
   'tracking_modules',
+  'tracking_module_translations',
   'tracking_measurements',
   'exercise_definition_tags',
   'workout_tags',
@@ -61,7 +74,7 @@ List<List<dynamic>> parseCsv(String input) {
   return result;
 }
 
-void main() async {
+void main(List<String> args) async {
   print('--- Vita-Pilot Data Uploader ---');
 
   // 1. Load Environment Variables Manually
@@ -94,8 +107,15 @@ void main() async {
   final client = SupabaseClient(supabaseUrl, supabaseKey);
   print('Connected to Supabase at $supabaseUrl\n');
 
+  // Determine which tables to upload based on command-line arguments
+  List<String> tablesToUpload = tableUploadOrder;
+  if (args.isNotEmpty) {
+    tablesToUpload = args.map((e) => e.replaceAll('.csv', '')).toList();
+    print('Targeted upload for: ${tablesToUpload.join(', ')}');
+  }
+
   // 3. Process Each Table
-  for (final tableName in tableUploadOrder) {
+  for (final tableName in tablesToUpload) {
     final csvFile = File('$dataDirPath/$tableName.csv');
     if (!await csvFile.exists()) {
       print('Skip: $tableName.csv not found.');

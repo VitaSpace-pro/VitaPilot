@@ -23,5 +23,10 @@ class FitnessRepository extends ChangeNotifier {
       return [];
     }
   }
+
+  Future<void> clearLocalFitnessPrograms() async {
+    await _localStorageService.clearFitnessPrograms();
+    notifyListeners();
+  }
 }
 

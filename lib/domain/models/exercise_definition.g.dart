@@ -23,10 +23,7 @@ _ExerciseDefinition _$ExerciseDefinitionFromJson(Map<String, dynamic> json) =>
       recommendedDate: json['recommended_date'] == null
           ? null
           : DateTime.parse(json['recommended_date'] as String),
-      difficultyLevel: $enumDecode(
-        _$DifficultyLevelEnumMap,
-        json['difficulty_level'],
-      ),
+      level: json['level'] as String,
       tagIds:
           (json['tag_ids'] as List<dynamic>?)
               ?.map((e) => (e as num).toInt())
@@ -46,13 +43,7 @@ Map<String, dynamic> _$ExerciseDefinitionToJson(_ExerciseDefinition instance) =>
       'default_resistance_type': instance.defaultResistanceType,
       'media': instance.media?.toJson(),
       'recommended_date': instance.recommendedDate?.toIso8601String(),
-      'difficulty_level': _$DifficultyLevelEnumMap[instance.difficultyLevel]!,
+      'level': instance.level,
       'tag_ids': instance.tagIds,
       'tags': const SupabaseTagsConverter().toJson(instance.tags),
     };
-
-const _$DifficultyLevelEnumMap = {
-  DifficultyLevel.beginner: 'beginner',
-  DifficultyLevel.intermediate: 'intermediate',
-  DifficultyLevel.advanced: 'advanced',
-};

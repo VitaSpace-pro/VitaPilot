@@ -1,4 +1,4 @@
-# vita_pilot
+# Vita-Pilot
 Vita-Pilot is a Flutter project to develop a mobile App in Flutter with Dart.
 
 ## Let's Continue

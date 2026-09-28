@@ -29,7 +29,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider<FitnessRepository>.value(value: fitnessRepository),
         ChangeNotifierProvider(create: (_) => NavigationViewModel()),
-        ChangeNotifierProvider(create: (_) => SettingsViewModel(fitnessRepository)),
+        ChangeNotifierProvider(create: (_) => SettingsViewModel(fitnessRepository, localStorageService)),
         ChangeNotifierProvider(create: (_) => VitaFitnessViewModel(fitnessRepository)),
       ],
       child: const VitaPilotApp(),

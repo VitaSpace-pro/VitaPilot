@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/fitness_enums.dart';
+
 import 'package:vita_pilot/domain/models/media_attachment.dart';
 import 'package:vita_pilot/domain/models/tag.dart';
 import 'package:vita_pilot/domain/models/supabase_tags_converter.dart';
@@ -21,7 +21,7 @@ abstract class ExerciseDefinition with _$ExerciseDefinition {
     DateTime? recommendedDate,
     
     // Classification Lists
-    required DifficultyLevel difficultyLevel,
+    required String level,
     @Default([]) List<int> tagIds,
     @SupabaseTagsConverter() List<Tag>? tags,
   }) = _ExerciseDefinition;
