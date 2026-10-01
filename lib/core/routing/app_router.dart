@@ -32,6 +32,7 @@ import 'package:vita_pilot/ui/vita_fitness/vita_fitness_progress.dart';
 import 'package:vita_pilot/ui/vita_fitness/vita_fitness_exercise_execution.dart';
 import 'package:vita_pilot/ui/vita_fitness/screens/purchase_fitness_programs_screen.dart';
 import 'package:vita_pilot/ui/vita_fitness/screens/single_exercise_execution_screen.dart';
+import 'package:vita_pilot/ui/vita_fitness/screens/rest_logger_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -134,6 +135,17 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final payload = state.extra as ExercisePrescription;
         return SingleExerciseExecutionScreen(exercise: payload);
+      },
+    ),
+    GoRoute(
+      path: '/rest_logger',
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) {
+        final Map<String, dynamic> extra = state.extra as Map<String, dynamic>;
+        return RestLoggerScreen(
+          moduleId: extra['moduleId'].toString(),
+          programId: extra['programId'].toString(),
+        );
       },
     ),
   ],

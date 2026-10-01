@@ -74,11 +74,20 @@ class VitaFitnessExerciseExecution extends StatelessWidget {
                       child: ListTile(
                         leading: const Icon(Icons.fitness_center),
                         title: Text(exercise.definition?.name ?? 'Unknown Exercise'),
-                        trailing: ElevatedButton(
-                          onPressed: () {
-                            context.push('/single_exercise_execution', extra: exercise);
-                          },
-                          child: const Text('Play'),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.info_outline),
+                              onPressed: () => _showExerciseDetails(context, exercise),
+                            ),
+                            ElevatedButton(
+                              onPressed: () {
+                                context.push('/single_exercise_execution', extra: exercise);
+                              },
+                              child: const Text('Play'),
+                            ),
+                          ],
                         ),
                       ),
                     );
@@ -161,7 +170,7 @@ class VitaFitnessExerciseExecution extends StatelessWidget {
                 _buildDetailRow('Primary Goal:', exercise.definition?.primaryGoal),
                 _buildDetailRow('Difficulty:', exercise.definition?.level),
                 _buildDetailRow('Default Resistance:', exercise.definition?.defaultResistanceType),
-                _buildDetailRow('Recommended Date:', exercise.definition?.recommendedDate?.toIso8601String().split('T').first),
+                _buildDetailRow('Order Index:', exercise.definition?.orderIndex?.toString()),
                 _buildDetailRow('Description:', exercise.definition?.description),
                 _buildDetailRow('Instructions:', exercise.definition?.instructions),
                 

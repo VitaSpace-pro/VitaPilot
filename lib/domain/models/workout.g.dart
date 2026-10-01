@@ -13,6 +13,7 @@ _Workout _$WorkoutFromJson(Map<String, dynamic> json) => _Workout(
   name: json['name'] as String,
   workoutPlanId: (json['workout_plan_id'] as num?)?.toInt(),
   fitnessProgramId: (json['fitness_program_id'] as num?)?.toInt(),
+  offsetDays: (json['offset_days'] as num?)?.toInt(),
   exercises:
       (json['exercises'] as List<dynamic>?)
           ?.map((e) => ExercisePrescription.fromJson(e as Map<String, dynamic>))
@@ -36,6 +37,7 @@ Map<String, dynamic> _$WorkoutToJson(_Workout instance) => <String, dynamic>{
   'name': instance.name,
   'workout_plan_id': instance.workoutPlanId,
   'fitness_program_id': instance.fitnessProgramId,
+  'offset_days': instance.offsetDays,
   'exercises': instance.exercises.map((e) => e.toJson()).toList(),
   'activities': instance.activities.map((e) => e.toJson()).toList(),
   'tag_ids': instance.tagIds,

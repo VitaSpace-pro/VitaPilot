@@ -675,6 +675,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No programs found'**
   String get noProgramsFound;
+
+  /// No description provided for @motivationalQuote1.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have to be great to start, but you have to start to be great.'**
+  String get motivationalQuote1;
+
+  /// No description provided for @motivationalQuote2.
+  ///
+  /// In en, this message translates to:
+  /// **'Success is not the key to happiness. Happiness is the key to success. If you love what you do, you will be successful.'**
+  String get motivationalQuote2;
+
+  /// No description provided for @motivationalQuote3.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day is a new opportunity to change your life and surpass the version of yourself you were yesterday.'**
+  String get motivationalQuote3;
+
+  /// No description provided for @motivationalQuote4.
+  ///
+  /// In en, this message translates to:
+  /// **'Obstacles don\'t have to stop you. If you run into a wall, don\'t turn around and give up; figure out how to climb it, go through it, or work around it.'**
+  String get motivationalQuote4;
+
+  /// No description provided for @motivationalQuote5.
+  ///
+  /// In en, this message translates to:
+  /// **'Discipline will sooner or later beat talent. Small consistency today builds the great results of tomorrow.'**
+  String get motivationalQuote5;
 }
 
 class _AppLocalizationsDelegate

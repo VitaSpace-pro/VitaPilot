@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 @JsonEnum(fieldRename: FieldRename.snake)
-enum ProgramStatus {
+enum ExecutionStatus {
   @JsonValue('not_started')
   notStarted,
   @JsonValue('active')

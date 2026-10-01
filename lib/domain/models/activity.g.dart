@@ -15,9 +15,11 @@ _Activity _$ActivityFromJson(Map<String, dynamic> json) => _Activity(
   fitnessProgramId: (json['fitness_program_id'] as num?)?.toInt(),
   name: json['name'] as String,
   description: json['description'] as String,
-  media: json['media'] == null
+  media: json['localized_media'] == null
       ? null
-      : MediaAttachment.fromJson(json['media'] as Map<String, dynamic>),
+      : LocalizedMediaAttachment.fromJson(
+          json['localized_media'] as Map<String, dynamic>,
+        ),
   recommendedDate: json['recommended_date'] == null
       ? null
       : DateTime.parse(json['recommended_date'] as String),
@@ -30,6 +32,6 @@ Map<String, dynamic> _$ActivityToJson(_Activity instance) => <String, dynamic>{
   'fitness_program_id': instance.fitnessProgramId,
   'name': instance.name,
   'description': instance.description,
-  'media': instance.media?.toJson(),
+  'localized_media': instance.media?.toJson(),
   'recommended_date': instance.recommendedDate?.toIso8601String(),
 };

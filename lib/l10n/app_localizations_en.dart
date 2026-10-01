@@ -296,4 +296,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noProgramsFound => 'No programs found';
+
+  @override
+  String get motivationalQuote1 =>
+      'You don\'t have to be great to start, but you have to start to be great.';
+
+  @override
+  String get motivationalQuote2 =>
+      'Success is not the key to happiness. Happiness is the key to success. If you love what you do, you will be successful.';
+
+  @override
+  String get motivationalQuote3 =>
+      'Every day is a new opportunity to change your life and surpass the version of yourself you were yesterday.';
+
+  @override
+  String get motivationalQuote4 =>
+      'Obstacles don\'t have to stop you. If you run into a wall, don\'t turn around and give up; figure out how to climb it, go through it, or work around it.';
+
+  @override
+  String get motivationalQuote5 =>
+      'Discipline will sooner or later beat talent. Small consistency today builds the great results of tomorrow.';
 }

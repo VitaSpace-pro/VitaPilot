@@ -17,12 +17,12 @@ _ExerciseDefinition _$ExerciseDefinitionFromJson(Map<String, dynamic> json) =>
       primaryGoal: json['primary_goal'] as String,
       instructions: json['instructions'] as String,
       defaultResistanceType: json['default_resistance_type'] as String?,
-      media: json['media'] == null
+      orderIndex: (json['order_index'] as num?)?.toInt(),
+      media: json['localized_media'] == null
           ? null
-          : MediaAttachment.fromJson(json['media'] as Map<String, dynamic>),
-      recommendedDate: json['recommended_date'] == null
-          ? null
-          : DateTime.parse(json['recommended_date'] as String),
+          : LocalizedMediaAttachment.fromJson(
+              json['localized_media'] as Map<String, dynamic>,
+            ),
       level: json['level'] as String,
       tagIds:
           (json['tag_ids'] as List<dynamic>?)
@@ -41,8 +41,8 @@ Map<String, dynamic> _$ExerciseDefinitionToJson(_ExerciseDefinition instance) =>
       'primary_goal': instance.primaryGoal,
       'instructions': instance.instructions,
       'default_resistance_type': instance.defaultResistanceType,
-      'media': instance.media?.toJson(),
-      'recommended_date': instance.recommendedDate?.toIso8601String(),
+      'order_index': instance.orderIndex,
+      'localized_media': instance.media?.toJson(),
       'level': instance.level,
       'tag_ids': instance.tagIds,
       'tags': const SupabaseTagsConverter().toJson(instance.tags),

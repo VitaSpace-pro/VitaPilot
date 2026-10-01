@@ -86,5 +86,10 @@
   "noProgramsAvailable": "Aucun programme actif actuellement disponible.",
   "noWorkoutPlans": "Aucun plan d'entraînement",
   "noWorkouts": "Aucun entraînement",
-  "noTrackingModules": "Aucun module de suivi"
+  "noTrackingModules": "Aucun module de suivi",
+  "motivationalQuote1": "Quote 1",
+  "motivationalQuote2": "Quote 2",
+  "motivationalQuote3": "Quote 3",
+  "motivationalQuote4": "Quote 4",
+  "motivationalQuote5": "Quote 5"
 }

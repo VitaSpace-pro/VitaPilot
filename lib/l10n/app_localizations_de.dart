@@ -13,267 +13,265 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appTitle => 'Vita-Pilot';
 
   @override
-  String get saveProfile => 'Profil Speichern';
+  String get saveProfile => 'Save Profile';
 
   @override
-  String get teachingsNotAvailable => 'Lehren nicht verfügbar';
+  String get teachingsNotAvailable => 'Teachings not available';
 
   @override
   String get vitaMentalName => 'Vita-Mental';
 
   @override
-  String get vitaMentalDesc => 'Denkweise und Psychologie';
+  String get vitaMentalDesc => 'Mindset and Psychology';
 
   @override
   String get vitaFitnessName => 'Vita-Fitness';
 
   @override
-  String get vitaFitnessDesc => 'Körperliche Fitness und Übung';
+  String get vitaFitnessDesc => 'Physical fitness and exercise';
 
   @override
   String get start => 'Start';
 
   @override
-  String get chartPlaceholder => 'Diagramm-Platzhalter';
+  String get chartPlaceholder => 'Chart Placeholder';
 
   @override
-  String get redeem => 'Einlösen';
+  String get redeem => 'Redeem';
 
   @override
-  String get comingSoon => 'Demnächst';
+  String get comingSoon => 'Coming Soon';
 
   @override
-  String get notifications => 'Benachrichtigungen';
+  String get notifications => 'Notifications';
 
   @override
-  String get settings => 'Einstellungen';
+  String get settings => 'Settings';
 
   @override
-  String get acquirePrograms => 'Programme oder Module Erwerben';
+  String get acquirePrograms => 'Adquire Programs or Modules';
 
   @override
-  String get darkMode => 'Dunkelmodus';
+  String get darkMode => 'Dark Mode';
 
   @override
-  String get lightMode => 'Heller Modus';
+  String get lightMode => 'Light Mode';
 
   @override
-  String get language => 'Sprache';
+  String get language => 'Language';
 
   @override
-  String get editProfile => 'Profil Bearbeiten';
+  String get editProfile => 'Edit Profile';
 
   @override
-  String get firstName => 'Vorname';
+  String get firstName => 'First Name';
 
   @override
-  String get lastName => 'Nachname';
+  String get lastName => 'Last Name';
 
   @override
-  String get gender => 'Geschlecht';
+  String get gender => 'Gender';
 
   @override
-  String get age => 'Alter';
+  String get age => 'Age';
 
   @override
-  String get weight => 'Gewicht';
+  String get weight => 'Weight';
 
   @override
-  String get height => 'Größe';
+  String get height => 'Height';
 
   @override
-  String get password => 'Passwort';
+  String get password => 'Password';
 
   @override
-  String get city => 'Stadt';
+  String get city => 'City';
 
   @override
-  String get distanceUnit => 'Entfernungseinheit';
+  String get distanceUnit => 'Distance Unit';
 
   @override
-  String get temperatureUnit => 'Temperatureinheit';
+  String get temperatureUnit => 'Temperature Unit';
 
   @override
-  String get privacyPolicy => 'Datenschutzrichtlinie';
+  String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get termsOfUse => 'Haftungsausschluss und Nutzungsbedingungen';
+  String get termsOfUse => 'Disclaimers and Terms of Use';
 
   @override
-  String get submitSuggestions => 'Vorschläge Einreichen';
+  String get submitSuggestions => 'Submit Suggestions';
 
   @override
-  String get question1 => 'Was gefällt Ihnen am besten?';
+  String get question1 => 'What do you like most?';
 
   @override
-  String get question2 => 'Was können wir verbessern?';
+  String get question2 => 'What can we improve?';
 
   @override
-  String get question3 => 'Weitere Vorschläge?';
+  String get question3 => 'Any other suggestions?';
 
   @override
-  String get submit => 'Einreichen';
+  String get submit => 'Submit';
 
   @override
-  String get morningMeditation => 'Morgenmeditation';
+  String get morningMeditation => 'Morning Meditation';
 
   @override
-  String get daysOfCalm => '7 Tage der Ruhe';
+  String get daysOfCalm => '7 Days of Calm';
 
   @override
-  String get progress40 => 'Fortschritt: 40%';
+  String get progress40 => 'Progress: 40%';
 
   @override
-  String get meditated4Times => 'Sie haben diese Woche 4 Mal meditiert.';
+  String get meditated4Times => 'You have meditated 4 times this week.';
 
   @override
-  String get moodStressTracker => 'Stimmungs-/Stress-Tracker';
+  String get moodStressTracker => 'Mood/Stress Tracker';
 
   @override
-  String get logMood => 'Stimmung Protokollieren';
+  String get logMood => 'Log Mood';
 
   @override
-  String get dailyAnxietyCheckin => 'Täglicher Angst-Check-in';
+  String get dailyAnxietyCheckin => 'Daily Anxiety Check-in';
 
   @override
   String get stressDecreaseMsg =>
-      'Ihre Stresswerte sinken nach geführten Atemübungen deutlich.';
+      'Your stress levels decrease significantly after guided breathing sessions.';
 
   @override
-  String get nextQuote => 'Nächstes Zitat';
+  String get nextQuote => 'Next Quote';
 
   @override
-  String get mindfulnessVideos => 'Achtsamkeitsvideos';
+  String get mindfulnessVideos => 'Mindfulness Videos';
 
   @override
-  String get cognitiveExercises => 'Kognitive Übungen';
+  String get cognitiveExercises => 'Cognitive Exercises';
 
   @override
-  String get morningRun => 'Morgenlauf';
+  String get morningRun => 'Morning Run';
 
   @override
-  String get time7am => '07:00 Uhr';
+  String get time7am => '07:00 AM';
 
   @override
-  String get reminderSetupPlaceholder => 'Erinnerungs-Platzhalter';
+  String get reminderSetupPlaceholder => 'Reminder setup placeholder';
 
   @override
-  String get daysTo5k => '30 Tage bis 5K';
+  String get daysTo5k => '30 Days to 5K';
 
   @override
-  String get progress30 => 'Fortschritt: 30%';
+  String get progress30 => 'Progress: 30%';
 
   @override
   String get completed3Workouts =>
-      'Sie haben diese Woche 3 Workouts absolviert. Weiter so!';
+      'You have completed 3 workouts this week. Keep it up!';
 
   @override
-  String get fullBodyHiit => 'Ganzkörper-HIIT';
+  String get fullBodyHiit => 'Full Body HIIT';
 
   @override
-  String get fifteenMinutes => '15 Minuten';
+  String get fifteenMinutes => '15 minutes';
 
   @override
-  String get recoveryWalk => 'Erholungsspaziergang';
+  String get recoveryWalk => 'Recovery Walk';
 
   @override
-  String get thirtyMinutes => '30 Minuten';
+  String get thirtyMinutes => '30 minutes';
 
   @override
-  String get barChartPlaceholder =>
-      'Balkendiagramm-Platzhalter (Workouts/Woche)';
+  String get barChartPlaceholder => 'Bar Chart Placeholder (Workouts/Week)';
 
   @override
-  String get lineChartPlaceholder => 'Liniendiagramm-Platzhalter (Kalorien)';
+  String get lineChartPlaceholder => 'Line Chart Placeholder (Calories)';
 
   @override
-  String get exerciseExecution => 'Übungsausführung';
+  String get exerciseExecution => 'Exercise Execution';
 
   @override
-  String get endExercise => 'Übung Beenden';
+  String get endExercise => 'End Exercise';
 
   @override
-  String get nutritionArticles => 'Ernährungsartikel';
+  String get nutritionArticles => 'Nutrition Articles';
 
   @override
-  String get janeDoe5k => 'Jane Doe hat gerade einen 5K-Lauf beendet!';
+  String get janeDoe5k => 'Jane Doe just finished a 5K run!';
 
   @override
-  String get twoHoursAgo => 'vor 2 Stunden';
+  String get twoHoursAgo => '2 hours ago';
 
   @override
-  String get mostActiveMornings => 'Sie sind morgens am aktivsten.';
+  String get mostActiveMornings => 'You are most active in the mornings.';
 
   @override
-  String get guidedBreathing => 'Geführte Atmung';
+  String get guidedBreathing => 'Guided Breathing';
 
   @override
-  String get fiveMinutes => '5 Minuten';
+  String get fiveMinutes => '5 minutes';
 
   @override
-  String get stressCheckinQuiz => 'Stress-Check-in Quiz';
+  String get stressCheckinQuiz => 'Stress Check-in Quiz';
 
   @override
-  String get threeQuestions => '3 Fragen';
+  String get threeQuestions => '3 questions';
 
   @override
   String get completed5Practices =>
-      'Sie haben diese Woche 5 Praktiken abgeschlossen. Weiter so!';
+      'You have completed 5 practices this week. Keep it up!';
 
   @override
-  String get vitaMentalHome => 'Vita-Mental Start';
+  String get vitaMentalHome => 'Vita-Mental Home';
 
   @override
-  String get vitaFitnessHome => 'Vita-Fitness Start';
+  String get vitaFitnessHome => 'Vita-Fitness Home';
 
   @override
-  String get teachings => 'Lehren';
+  String get teachings => 'Teachings';
 
   @override
-  String get categories => 'Kategorien';
+  String get categories => 'Categories';
 
   @override
-  String get practices => 'Praktiken';
+  String get practices => 'Practices';
 
   @override
-  String get mentalProgress => 'Mentaler Fortschritt';
+  String get mentalProgress => 'Mental Progress';
 
   @override
-  String get fitnessProgress => 'Fitness-Fortschritt';
+  String get fitnessProgress => 'Fitness Progress';
 
   @override
   String get dashboard => 'Dashboard';
 
   @override
-  String get progress => 'Fortschritt';
+  String get progress => 'Progress';
 
   @override
-  String get availableExercises => 'Verfügbare Übungen';
+  String get availableExercises => 'Available Exercises';
 
   @override
-  String get activeProgramsSubtitle => 'Aktive Programme';
+  String get activeProgramsSubtitle => 'Active Programs';
 
   @override
-  String get workoutPlans => 'Trainingspläne';
+  String get workoutPlans => 'Workout Plans';
 
   @override
-  String get workouts => 'Trainingseinheiten';
+  String get workouts => 'Workouts';
 
   @override
-  String get trackingModules => 'Tracking-Module';
+  String get trackingModules => 'Tracking Modules';
 
   @override
-  String get noProgramsAvailable =>
-      'Derzeit keine aktiven Programme verfügbar.';
+  String get noProgramsAvailable => 'No active programs currently available.';
 
   @override
-  String get noWorkoutPlans => 'Keine Trainingspläne';
+  String get noWorkoutPlans => 'No workout plans';
 
   @override
-  String get noWorkouts => 'Keine Trainingseinheiten';
+  String get noWorkouts => 'No workouts';
 
   @override
-  String get noTrackingModules => 'Keine Tracking-Module';
+  String get noTrackingModules => 'No tracking modules';
 
   @override
   String get purchaseFitnessPrograms => 'Purchase Fitness Programs';
@@ -298,4 +296,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noProgramsFound => 'No programs found';
+
+  @override
+  String get motivationalQuote1 =>
+      'You don\'t have to be great to start, but you have to start to be great.';
+
+  @override
+  String get motivationalQuote2 =>
+      'Success is not the key to happiness. Happiness is the key to success. If you love what you do, you will be successful.';
+
+  @override
+  String get motivationalQuote3 =>
+      'Every day is a new opportunity to change your life and surpass the version of yourself you were yesterday.';
+
+  @override
+  String get motivationalQuote4 =>
+      'Obstacles don\'t have to stop you. If you run into a wall, don\'t turn around and give up; figure out how to climb it, go through it, or work around it.';
+
+  @override
+  String get motivationalQuote5 =>
+      'Discipline will sooner or later beat talent. Small consistency today builds the great results of tomorrow.';
 }

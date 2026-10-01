@@ -70,9 +70,10 @@ class VitaFitnessDashboard extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text('Level: ${program.level}'),
-                              Text('Status: ${program.status.name}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                              Text('Catalog Status: ${program.catalogStatus.name}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                              Text('Progress: ${program.executionStatus?.name ?? 'Not started'}', style: const TextStyle(fontWeight: FontWeight.bold)),
                               const SizedBox(height: 8),
-                              Text('Initiation Date: ${program.initiationDate?.toString().split(' ')[0] ?? 'Not set'}'),
+                              Text('Start Date: ${program.startDate?.toString().split(' ')[0] ?? 'Not set'}'),
                               Text('Final Date: ${program.finalDate?.toString().split(' ')[0] ?? 'Not set'}'),
                               const SizedBox(height: 16),
                               const Text('Intermediate Goals:', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -110,16 +111,7 @@ class VitaFitnessDashboard extends StatelessWidget {
                                 const Text('None')
                               else
                                 ...program.trackingModules.map((m) {
-                                  final typeStr = m.runtimeType.toString();
-                                  String typeName = typeStr;
-                                  if (typeStr.contains('Basic')) {
-                                    typeName = 'Basic';
-                                  } else if (typeStr.contains('Additional')) typeName = 'Additional';
-                                  else if (typeStr.contains('SelfAssessment')) typeName = 'Self Assessment';
-                                  else if (typeStr.contains('SmartDevice')) typeName = 'Smart Device';
-                                  else if (typeStr.contains('MedicalDevice')) typeName = 'Medical Device';
-                                  
-                                  return Text('• [$typeName] ${m.name}');
+                                  return Text('• [${m.moduleType}] ${m.translatedName}');
                                 }),
                             ],
                           ),

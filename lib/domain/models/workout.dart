@@ -9,11 +9,14 @@ part 'workout.g.dart';
 
 @freezed
 abstract class Workout with _$Workout {
+  const Workout._();
+
   const factory Workout({
     required int id,
     required String name,
     int? workoutPlanId,
     int? fitnessProgramId,
+    int? offsetDays,
     @Default([]) List<ExercisePrescription> exercises,
     @Default([]) List<Activity> activities,
     @Default([]) List<int> tagIds,
@@ -22,4 +25,9 @@ abstract class Workout with _$Workout {
 
   factory Workout.fromJson(Map<String, dynamic> json) =>
       _$WorkoutFromJson(json);
+
+  DateTime? executionDate(DateTime? programStartDate) {
+    if (programStartDate == null || offsetDays == null) return null;
+    return programStartDate.add(Duration(days: offsetDays!));
+  }
 }

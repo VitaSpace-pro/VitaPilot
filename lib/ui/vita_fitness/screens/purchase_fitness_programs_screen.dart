@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
 import 'package:vita_pilot/domain/models/fitness_program_tags_ext.dart';
+import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
+import 'package:vita_pilot/domain/models/catalog_tracking_module.dart';
+import 'package:vita_pilot/domain/models/catalog_status.dart';
 
 class PurchaseFitnessProgramsScreen extends StatefulWidget {
   const PurchaseFitnessProgramsScreen({super.key});
@@ -19,12 +22,30 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
   String? _selectedBodyPart;
   String? _selectedDifficulty;
 
+  List<CatalogTrackingModule>? _catalogUserTrackingModules;
+  bool _isLoadingModules = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<VitaFitnessViewModel>().fetchCategoryNames();
+      _fetchUserTrackingModules();
     });
+  }
+
+  Future<void> _fetchUserTrackingModules() async {
+    setState(() => _isLoadingModules = true);
+    try {
+      final repo = SupabaseSyncRepository();
+      final locale = Localizations.localeOf(context).languageCode;
+      final modules = await repo.fetchCatalogTrackingModules(locale);
+      setState(() => _catalogUserTrackingModules = modules.where((m) => m.catalogStatus == CatalogStatus.available).toList());
+    } catch (e) {
+      debugPrint('Error fetching catalog modules: $e');
+    } finally {
+      if (mounted) setState(() => _isLoadingModules = false);
+    }
   }
 
   @override
@@ -57,42 +78,138 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
     final workoutTypes = allTags.where((t) => t.type == 'WorkoutType').map((t) => t.name).toSet().toList();
     final bodyParts = allTags.where((t) => t.type == 'BodyPart').map((t) => t.name).toSet().toList();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.purchaseFitnessPrograms),
-        backgroundColor: Colors.deepPurple,
-        foregroundColor: Colors.white,
-      ),
-      body: Column(
-        children: [
-          _buildFilters(context, l10n, categories, locations, equipment, workoutTypes, bodyParts, difficulties, viewModel.categoryNames),
-          Expanded(
-            child: filteredPrograms.isEmpty 
-              ? Center(child: Text(l10n.noProgramsFound))
-              : ListView.builder(
-                  itemCount: filteredPrograms.length,
-                  itemBuilder: (context, index) {
-                    final program = filteredPrograms[index];
-                    return Card(
-                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: ListTile(
-                        leading: const Icon(Icons.fitness_center),
-                        title: Text(program.name),
-                        subtitle: Text(program.mainGoal),
-                        trailing: ElevatedButton(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Purchase flow coming soon')),
-                            );
-                          },
-                          child: const Text('Add'),
-                        ),
-                      ),
-                    );
-                  },
-              ),
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.purchaseFitnessPrograms),
+          backgroundColor: Colors.deepPurple,
+          foregroundColor: Colors.white,
+          bottom: const TabBar(
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            indicatorColor: Colors.white,
+            tabs: [
+              Tab(text: 'Programs', icon: Icon(Icons.fitness_center)),
+              Tab(text: 'Tracking Modules', icon: Icon(Icons.track_changes)),
+            ],
           ),
-        ],
+        ),
+        body: TabBarView(
+          children: [
+            // TAB 1: Programs
+            Column(
+              children: [
+                _buildFilters(context, l10n, categories, locations, equipment, workoutTypes, bodyParts, difficulties, viewModel.categoryNames),
+                Expanded(
+                  child: filteredPrograms.isEmpty 
+                    ? Center(child: Text(l10n.noProgramsFound))
+                    : ListView.builder(
+                        itemCount: filteredPrograms.length,
+                        itemBuilder: (context, index) {
+                          final program = filteredPrograms[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            child: ListTile(
+                              leading: program.media?.url != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        program.media!.url,
+                                        width: 60,
+                                        height: 60,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (context, error, stackTrace) =>
+                                            const Icon(Icons.broken_image, size: 40),
+                                      ),
+                                    )
+                                  : const Icon(Icons.fitness_center, size: 40),
+                              title: Text(program.name),
+                              subtitle: Text(program.mainGoal),
+                              trailing: ElevatedButton(
+                                onPressed: () {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Purchase flow coming soon')),
+                                  );
+                                },
+                                child: const Text('Add'),
+                              ),
+                            ),
+                          );
+                        },
+                    ),
+                ),
+              ],
+            ),
+            
+            // TAB 2: Tracking Modules
+            _isLoadingModules 
+              ? const Center(child: CircularProgressIndicator())
+              : _catalogUserTrackingModules == null || _catalogUserTrackingModules!.isEmpty
+                ? const Center(child: Text('No tracking modules available'))
+                : ListView.builder(
+                    itemCount: _catalogUserTrackingModules!.length,
+                    itemBuilder: (context, index) {
+                      final module = _catalogUserTrackingModules![index];
+                      return Card(
+                        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Row(
+                            children: [
+                              module.thumbnailUrl != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        module.thumbnailUrl!,
+                                        width: 60,
+                                        height: 60,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (context, error, stackTrace) =>
+                                            const Icon(Icons.track_changes, size: 40),
+                                      ),
+                                    )
+                                  : const Icon(Icons.track_changes, size: 40),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(module.translatedName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                                    const SizedBox(height: 4),
+                                    Text(module.translatedDescription, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey[700])),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text('\$${module.price.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
+                                  const SizedBox(height: 4),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Purchase flow coming soon')),
+                                      );
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+                                      minimumSize: const Size(60, 30),
+                                    ),
+                                    child: const Text('Buy'),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                ),
+          ],
+        ),
       ),
     );
   }

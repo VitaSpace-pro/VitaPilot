@@ -5,7 +5,8 @@ import 'package:vita_pilot/domain/models/fitness_program.dart';
 import 'package:vita_pilot/domain/models/improv_program.dart';
 import 'package:vita_pilot/domain/models/improv_path.dart';
 import 'package:vita_pilot/domain/models/activity.dart';
-import 'package:vita_pilot/domain/models/tracking_module.dart';
+import 'package:vita_pilot/domain/models/user_tracking_module.dart';
+import 'package:vita_pilot/domain/models/catalog_tracking_module.dart';
 import 'package:vita_pilot/domain/models/tracking_measurement.dart';
 import 'package:vita_pilot/domain/models/habit.dart';
 import 'package:vita_pilot/domain/models/workout_plan.dart';
@@ -48,7 +49,7 @@ class SupabaseSyncRepository {
         'workouts(*, workout_translations(*), tags:workout_tags(tags(*, tag_translations(*))), exercises:exercise_prescriptions(*, definition:exercise_definitions(*, exercise_definition_translations(*), tags:exercise_definition_tags(tags(*, tag_translations(*)))))), '
         'workout_plans(*, workout_plan_translations(*), workouts(*, workout_translations(*), tags:workout_tags(tags(*, tag_translations(*))), exercises:exercise_prescriptions(*, definition:exercise_definitions(*, exercise_definition_translations(*), tags:exercise_definition_tags(tags(*, tag_translations(*))))))), '
         'activities(*, activity_translations(*)), '
-        'tracking_modules(*, tracking_module_translations(*)), '
+        'program_tracking_modules(tracking_modules(*, tracking_modules_i18n(*))), '
         'habits(*, habit_translations(*))'
       );
 
@@ -58,7 +59,22 @@ class SupabaseSyncRepository {
         
         flattenTranslationList(rowMap['activities'] as List<dynamic>? ?? [], 'activity_translations', ['name', 'description'], lang);
         flattenTranslationList(rowMap['habits'] as List<dynamic>? ?? [], 'habit_translations', ['name', 'description'], lang);
-        flattenTranslationList(rowMap['tracking_modules'] as List<dynamic>? ?? [], 'tracking_module_translations', ['name', 'description'], lang);
+        
+        final programTrackingModules = rowMap['program_tracking_modules'] as List<dynamic>? ?? [];
+        final trackingModules = <Map<String, dynamic>>[];
+        for (var ptm in programTrackingModules) {
+          final tmMap = (ptm as Map<String, dynamic>)['tracking_modules'] as Map<String, dynamic>?;
+          if (tmMap != null) {
+            flattenTranslation(tmMap, 'tracking_modules_i18n', ['name', 'description'], lang);
+            tmMap['tracking_module_id'] = tmMap['id'];
+            tmMap['execution_status'] = 'not_started';
+            tmMap['translated_name'] = tmMap['name'] ?? 'Unknown Module';
+            tmMap['translated_description'] = tmMap['description'] ?? '';
+            trackingModules.add(tmMap);
+          }
+        }
+        rowMap['tracking_modules'] = trackingModules;
+        rowMap.remove('program_tracking_modules');
         
         final workoutPlans = rowMap['workout_plans'] as List<dynamic>? ?? [];
         for (var plan in workoutPlans) {
@@ -113,14 +129,14 @@ class SupabaseSyncRepository {
   Future<List<ImprovProgram>> fetchImprovPrograms(String lang) async {
     try {
       final response = await _client.from('improv_programs').select(
-        '*, improv_program_translations(*), activities(*, activity_translations(*)), habits(*, habit_translations(*)), tracking_modules(*, tracking_module_translations(*))'
+        '*, improv_program_translations(*), activities(*, activity_translations(*)), habits(*, habit_translations(*))'
       );
       for (var row in response as List<dynamic>) {
         final rowMap = row as Map<String, dynamic>;
         flattenTranslation(rowMap, 'improv_program_translations', ['name', 'level', 'main_goal', 'intermediate_goals'], lang);
         flattenTranslationList(rowMap['activities'] as List<dynamic>? ?? [], 'activity_translations', ['name', 'description'], lang);
         flattenTranslationList(rowMap['habits'] as List<dynamic>? ?? [], 'habit_translations', ['name', 'description'], lang);
-        flattenTranslationList(rowMap['tracking_modules'] as List<dynamic>? ?? [], 'tracking_module_translations', ['name', 'description'], lang);
+        rowMap['tracking_modules'] = [];
       }
       return (response as List<dynamic>)
           .map((json) => ImprovProgram.fromJson(json as Map<String, dynamic>))
@@ -133,14 +149,14 @@ class SupabaseSyncRepository {
   Future<List<ImprovPath>> fetchImprovPaths(String lang) async {
     try {
       final response = await _client.from('improv_paths').select(
-        '*, improv_path_translations(*), activities(*, activity_translations(*)), habits(*, habit_translations(*)), tracking_modules(*, tracking_module_translations(*))'
+        '*, improv_path_translations(*), activities(*, activity_translations(*)), habits(*, habit_translations(*))'
       );
       for (var row in response as List<dynamic>) {
         final rowMap = row as Map<String, dynamic>;
         flattenTranslation(rowMap, 'improv_path_translations', ['name', 'level', 'main_goal', 'intermediate_goals'], lang);
         flattenTranslationList(rowMap['activities'] as List<dynamic>? ?? [], 'activity_translations', ['name', 'description'], lang);
         flattenTranslationList(rowMap['habits'] as List<dynamic>? ?? [], 'habit_translations', ['name', 'description'], lang);
-        flattenTranslationList(rowMap['tracking_modules'] as List<dynamic>? ?? [], 'tracking_module_translations', ['name', 'description'], lang);
+        rowMap['tracking_modules'] = [];
       }
       return (response as List<dynamic>)
           .map((json) => ImprovPath.fromJson(json as Map<String, dynamic>))
@@ -162,28 +178,59 @@ class SupabaseSyncRepository {
     }
   }
 
-  Future<List<TrackingModule>> fetchTrackingModules(String lang) async {
+  Future<List<CatalogTrackingModule>> fetchCatalogTrackingModules(String lang) async {
     try {
-      final response = await _client.from('tracking_modules').select('*, tracking_module_translations(*)');
-      flattenTranslationList(response as List<dynamic>, 'tracking_module_translations', ['name', 'description'], lang);
-      return (response as List<dynamic>)
-          .map((json) => TrackingModule.fromJson(json as Map<String, dynamic>))
-          .toList();
+      final response = await _client.from('tracking_modules').select('*, tracking_modules_i18n(*)');
+      
+      return (response as List<dynamic>).map((row) {
+        final rowMap = row as Map<String, dynamic>;
+        
+        flattenTranslation(rowMap, 'tracking_modules_i18n', ['name', 'description'], lang);
+        
+        return CatalogTrackingModule.fromJson({
+          'id': rowMap['id'],
+          'module_type': rowMap['module_type'] ?? 'Basic',
+          'catalog_status': rowMap['catalog_status'] ?? 'draft',
+          'price': rowMap['price'] ?? 0.0,
+          'thumbnail_url': rowMap['thumbnail_url'],
+          'translated_name': rowMap['name'] ?? 'Unknown Module',
+          'translated_description': rowMap['description'] ?? '',
+        });
+      }).toList();
     } catch (e) {
-      throw Exception('Error fetching tracking_modules: $e');
+      throw Exception('Error fetching catalog tracking_modules: $e');
     }
   }
 
-  Future<List<TrackingMeasurement>> fetchTrackingMeasurements() async {
+  Future<List<UserTrackingModule>> fetchUserTrackingModules(String lang) async {
     try {
-      final response = await _client.from('tracking_measurements').select();
-      return (response as List<dynamic>)
-          .map((json) => TrackingMeasurement.fromJson(json as Map<String, dynamic>))
-          .toList();
+      final response = await _client.from('user_tracking_modules').select(
+        '*, tracking_modules(*, tracking_modules_i18n(*))'
+      );
+      
+      return (response as List<dynamic>).map((row) {
+        final rowMap = row as Map<String, dynamic>;
+        final module = rowMap['tracking_modules'] as Map<String, dynamic>? ?? {};
+        
+        flattenTranslation(module, 'tracking_modules_i18n', ['name', 'description'], lang);
+        
+        return UserTrackingModule.fromJson({
+          'tracking_module_id': rowMap['tracking_module_id'],
+          'module_type': module['module_type'] ?? 'Basic',
+          'translated_name': module['name'] ?? 'Unknown Module',
+          'translated_description': module['description'] ?? '',
+          'execution_status': rowMap['execution_status'] ?? 'active',
+          'user_device_id': rowMap['user_device_id'],
+          'user_device_type': rowMap['user_device_type'],
+        });
+      }).toList();
     } catch (e) {
-      throw Exception('Error fetching tracking_measurements: $e');
+      throw Exception('Error fetching user_tracking_modules: $e');
     }
   }
+
+  // tracking_measurements are exclusively user-generated and stored locally (or backed up securely per user later).
+  // They are no longer fetched blindly from the global catalog.
 
   Future<List<Habit>> fetchHabits(String lang) async {
     try {

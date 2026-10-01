@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
 import 'package:vita_pilot/data/repositories/fitness_repository.dart';
 import 'package:vita_pilot/data/services/local_storage_service.dart';
+import 'package:vita_pilot/domain/models/execution_status.dart';
 
 class SettingsViewModel extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
@@ -50,6 +51,7 @@ class SettingsViewModel extends ChangeNotifier {
     try {
       final lang = _locale.languageCode;
       final fitnessPrograms = await _syncRepository.fetchFitnessPrograms(lang);
+      final userUserTrackingModules = await _syncRepository.fetchUserTrackingModules(lang);
       
       final results = await Future.wait([
         _syncRepository.fetchDimensions(),
@@ -58,8 +60,7 @@ class SettingsViewModel extends ChangeNotifier {
         _syncRepository.fetchImprovPrograms(lang),
         _syncRepository.fetchImprovPaths(lang),
         _syncRepository.fetchActivities(lang),
-        _syncRepository.fetchTrackingModules(lang),
-        _syncRepository.fetchTrackingMeasurements(),
+        Future.value(userUserTrackingModules),
         _syncRepository.fetchHabits(lang),
         _syncRepository.fetchWorkoutPlans(lang),
         _syncRepository.fetchWorkouts(lang),
@@ -68,8 +69,23 @@ class SettingsViewModel extends ChangeNotifier {
         _syncRepository.fetchTags(lang),
       ]);
 
+      // Simulate "purchasing" all downloaded programs by setting the start and final dates
+      final now = DateTime.now();
+      final purchasedPrograms = fitnessPrograms.map((program) {
+        return program.copyWith(
+          startDate: now,
+          executionStatus: ExecutionStatus.active,
+          finalDate: program.durationInDays != null 
+              ? now.add(Duration(days: program.durationInDays!)) 
+              : null,
+        );
+      }).toList();
+
       // Save programs locally
-      await _fitnessRepository.saveFitnessPrograms(fitnessPrograms);
+      await _fitnessRepository.saveFitnessPrograms(purchasedPrograms);
+      
+      // Save user tracking modules locally
+      await _localStorageService.saveUserTrackingModules(userUserTrackingModules.map((m) => m.toJson()).toList());
 
       int totalRecords = results.fold(0, (sum, list) => sum + (list as List).length);
       _syncResult = 'Success: Downloaded $totalRecords records across 14 tables in $lang.';

@@ -297,4 +297,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noProgramsFound => 'No programs found';
+
+  @override
+  String get motivationalQuote1 =>
+      'No tienes que ser grande para empezar, pero tienes que empezar para llegar a ser grande.';
+
+  @override
+  String get motivationalQuote2 =>
+      'El éxito no es la clave de la felicidad; la felicidad es la clave del éxito. Si amas lo que haces, tendrás éxito.';
+
+  @override
+  String get motivationalQuote3 =>
+      'Cada día es una nueva oportunidad para cambiar tu vida y superar la versión que eras ayer.';
+
+  @override
+  String get motivationalQuote4 =>
+      'Los obstáculos no tienen que detenerte. Si te encuentras con una pared, no te des la vuelta y te rindas; averigua cómo escalarla, atravesarla o rodearla.';
+
+  @override
+  String get motivationalQuote5 =>
+      'La disciplina tarde o temprano vencerá al talento. La constancia pequeña de hoy construye los grandes resultados del mañana.';
 }

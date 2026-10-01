@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Habit {
 
- int get id; int? get improvPathId; int? get improvProgramId; int? get fitnessProgramId; String get name; String get description; MediaAttachment? get media; DateTime? get recommendedDate;
+ int get id; int? get improvPathId; int? get improvProgramId; int? get fitnessProgramId; String get name; String get description;@JsonKey(name: 'localized_media') LocalizedMediaAttachment? get media; DateTime? get recommendedDate;
 /// Create a copy of Habit
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,11 +54,11 @@ abstract mixin class $HabitCopyWith<$Res>  {
   factory $HabitCopyWith(Habit value, $Res Function(Habit) _then) = _$HabitCopyWithImpl;
 @useResult
 $Res call({
- int id, int? improvPathId, int? improvProgramId, int? fitnessProgramId, String name, String description, MediaAttachment? media, DateTime? recommendedDate
+ int id, int? improvPathId, int? improvProgramId, int? fitnessProgramId, String name, String description,@JsonKey(name: 'localized_media') LocalizedMediaAttachment? media, DateTime? recommendedDate
 });
 
 
-$MediaAttachmentCopyWith<$Res>? get media;
+$LocalizedMediaAttachmentCopyWith<$Res>? get media;
 
 }
 /// @nodoc
@@ -80,7 +80,7 @@ as int?,fitnessProgramId: freezed == fitnessProgramId ? _self.fitnessProgramId :
 as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,media: freezed == media ? _self.media : media // ignore: cast_nullable_to_non_nullable
-as MediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
+as LocalizedMediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }
@@ -88,12 +88,12 @@ as DateTime?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MediaAttachmentCopyWith<$Res>? get media {
+$LocalizedMediaAttachmentCopyWith<$Res>? get media {
     if (_self.media == null) {
     return null;
   }
 
-  return $MediaAttachmentCopyWith<$Res>(_self.media!, (value) {
+  return $LocalizedMediaAttachmentCopyWith<$Res>(_self.media!, (value) {
     return _then(_self.copyWith(media: value));
   });
 }
@@ -178,7 +178,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description,  MediaAttachment? media,  DateTime? recommendedDate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description, @JsonKey(name: 'localized_media')  LocalizedMediaAttachment? media,  DateTime? recommendedDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Habit() when $default != null:
 return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessProgramId,_that.name,_that.description,_that.media,_that.recommendedDate);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessP
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description,  MediaAttachment? media,  DateTime? recommendedDate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description, @JsonKey(name: 'localized_media')  LocalizedMediaAttachment? media,  DateTime? recommendedDate)  $default,) {final _that = this;
 switch (_that) {
 case _Habit():
 return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessProgramId,_that.name,_that.description,_that.media,_that.recommendedDate);case _:
@@ -219,7 +219,7 @@ return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessP
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description,  MediaAttachment? media,  DateTime? recommendedDate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int? improvPathId,  int? improvProgramId,  int? fitnessProgramId,  String name,  String description, @JsonKey(name: 'localized_media')  LocalizedMediaAttachment? media,  DateTime? recommendedDate)?  $default,) {final _that = this;
 switch (_that) {
 case _Habit() when $default != null:
 return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessProgramId,_that.name,_that.description,_that.media,_that.recommendedDate);case _:
@@ -234,7 +234,7 @@ return $default(_that.id,_that.improvPathId,_that.improvProgramId,_that.fitnessP
 @JsonSerializable()
 
 class _Habit implements Habit {
-  const _Habit({required this.id, this.improvPathId, this.improvProgramId, this.fitnessProgramId, required this.name, required this.description, this.media, this.recommendedDate});
+  const _Habit({required this.id, this.improvPathId, this.improvProgramId, this.fitnessProgramId, required this.name, required this.description, @JsonKey(name: 'localized_media') this.media, this.recommendedDate});
   factory _Habit.fromJson(Map<String, dynamic> json) => _$HabitFromJson(json);
 
 @override final  int id;
@@ -243,7 +243,7 @@ class _Habit implements Habit {
 @override final  int? fitnessProgramId;
 @override final  String name;
 @override final  String description;
-@override final  MediaAttachment? media;
+@override@JsonKey(name: 'localized_media') final  LocalizedMediaAttachment? media;
 @override final  DateTime? recommendedDate;
 
 /// Create a copy of Habit
@@ -281,11 +281,11 @@ abstract mixin class _$HabitCopyWith<$Res> implements $HabitCopyWith<$Res> {
   factory _$HabitCopyWith(_Habit value, $Res Function(_Habit) _then) = __$HabitCopyWithImpl;
 @override @useResult
 $Res call({
- int id, int? improvPathId, int? improvProgramId, int? fitnessProgramId, String name, String description, MediaAttachment? media, DateTime? recommendedDate
+ int id, int? improvPathId, int? improvProgramId, int? fitnessProgramId, String name, String description,@JsonKey(name: 'localized_media') LocalizedMediaAttachment? media, DateTime? recommendedDate
 });
 
 
-@override $MediaAttachmentCopyWith<$Res>? get media;
+@override $LocalizedMediaAttachmentCopyWith<$Res>? get media;
 
 }
 /// @nodoc
@@ -307,7 +307,7 @@ as int?,fitnessProgramId: freezed == fitnessProgramId ? _self.fitnessProgramId :
 as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,media: freezed == media ? _self.media : media // ignore: cast_nullable_to_non_nullable
-as MediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
+as LocalizedMediaAttachment?,recommendedDate: freezed == recommendedDate ? _self.recommendedDate : recommendedDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }
@@ -316,12 +316,12 @@ as DateTime?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$MediaAttachmentCopyWith<$Res>? get media {
+$LocalizedMediaAttachmentCopyWith<$Res>? get media {
     if (_self.media == null) {
     return null;
   }
 
-  return $MediaAttachmentCopyWith<$Res>(_self.media!, (value) {
+  return $LocalizedMediaAttachmentCopyWith<$Res>(_self.media!, (value) {
     return _then(_self.copyWith(media: value));
   });
 }

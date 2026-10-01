@@ -27,6 +27,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider<LocalStorageService>.value(value: localStorageService),
         ChangeNotifierProvider<FitnessRepository>.value(value: fitnessRepository),
         ChangeNotifierProvider(create: (_) => NavigationViewModel()),
         ChangeNotifierProvider(create: (_) => SettingsViewModel(fitnessRepository, localStorageService)),

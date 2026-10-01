@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:vita_pilot/domain/models/media_attachment.dart';
+import 'package:vita_pilot/domain/models/localized_media_attachment.dart';
 import 'package:vita_pilot/domain/models/tag.dart';
 import 'package:vita_pilot/domain/models/supabase_tags_converter.dart';
 
@@ -17,9 +17,9 @@ abstract class ExerciseDefinition with _$ExerciseDefinition {
     required String primaryGoal,  
     required String instructions,
     String? defaultResistanceType,
-    MediaAttachment? media,
-    DateTime? recommendedDate,
-    
+    int? orderIndex,
+    @JsonKey(name: 'localized_media') LocalizedMediaAttachment? media,
+        
     // Classification Lists
     required String level,
     @Default([]) List<int> tagIds,

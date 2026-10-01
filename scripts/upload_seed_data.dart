@@ -33,8 +33,8 @@ const List<String> tableUploadOrder = [
   'habits',
   'habit_translations',
   'tracking_modules',
-  'tracking_module_translations',
-  'tracking_measurements',
+  'tracking_modules_i18n',
+  'program_tracking_modules',
   'exercise_definition_tags',
   'workout_tags',
 ];
@@ -160,6 +160,23 @@ void main(List<String> args) async {
         // Arrays: convert comma-separated strings to List
         if (header == 'intermediate_goals' && value != null && value is String) {
           value = value.split(',').map((e) => e.trim()).toList();
+        }
+
+        // Integers: explicitly parse the new integer fields to avoid type mismatches
+        if ((header == 'duration_in_days' || header == 'offset_days' || header == 'order_index') && value != null && value is String) {
+          final parsedInt = int.tryParse(value);
+          if (parsedInt != null) {
+            value = parsedInt;
+          }
+        }
+        
+        // JSON fields: convert JSON strings to Maps for Supabase JSONB columns
+        if ((header == 'media' || header == 'localized_media') && value != null && value is String) {
+          try {
+            value = jsonDecode(value);
+          } catch (e) {
+            print('Warning: Invalid JSON in column $header: $value');
+          }
         }
 
         // Only add non-null values to allow Supabase defaults (SERIAL/UUID) to work

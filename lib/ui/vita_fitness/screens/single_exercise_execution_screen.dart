@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 import 'package:vita_pilot/domain/models/exercise_prescription.dart';
+import 'package:vita_pilot/domain/models/media_attachment.dart';
 
 class SingleExerciseExecutionScreen extends StatefulWidget {
   final ExercisePrescription exercise;
@@ -15,6 +17,9 @@ class _SingleExerciseExecutionScreenState extends State<SingleExerciseExecutionS
   Timer? _timer;
   bool _isPlaying = false;
   
+  VideoPlayerController? _videoController;
+  bool _isVideoInitialized = false;
+
   late int _currentDuration;
   late int _currentSeries;
   late int _currentReps;
@@ -42,8 +47,31 @@ class _SingleExerciseExecutionScreenState extends State<SingleExerciseExecutionS
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_videoController == null) {
+      final localeName = Localizations.localeOf(context).languageCode;
+      final media = widget.exercise.definition?.media;
+      if (media != null && media.type == MediaType.video) {
+        final videoUrl = media.getUrlFor(localeName);
+        if (videoUrl.isNotEmpty) {
+          _videoController = VideoPlayerController.networkUrl(Uri.parse(videoUrl))
+            ..initialize().then((_) {
+              if (mounted) {
+                setState(() {
+                  _isVideoInitialized = true;
+                });
+              }
+            });
+        }
+      }
+    }
+  }
+
+  @override
   void dispose() {
     _timer?.cancel();
+    _videoController?.dispose();
     super.dispose();
   }
 
@@ -51,8 +79,10 @@ class _SingleExerciseExecutionScreenState extends State<SingleExerciseExecutionS
     setState(() {
       _isPlaying = !_isPlaying;
       if (_isPlaying) {
+        _videoController?.play();
         _startTimer();
       } else {
+        _videoController?.pause();
         _timer?.cancel();
       }
     });
@@ -139,15 +169,33 @@ class _SingleExerciseExecutionScreenState extends State<SingleExerciseExecutionS
             Text(exerciseName, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             
-            // Video Placeholder
-            Container(
-              height: 200,
-              width: double.infinity,
-              color: Colors.black87,
-              child: const Center(
-                child: Icon(Icons.play_circle_outline, color: Colors.white, size: 64),
+            // Video Player
+            if (_videoController != null && _isVideoInitialized)
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black,
+                child: AspectRatio(
+                  aspectRatio: _videoController!.value.aspectRatio,
+                  child: VideoPlayer(_videoController!),
+                ),
+              )
+            else if (_videoController != null && !_isVideoInitialized)
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black87,
+                child: const Center(child: CircularProgressIndicator()),
+              )
+            else
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black87,
+                child: const Center(
+                  child: Icon(Icons.play_circle_outline, color: Colors.white, size: 64),
+                ),
               ),
-            ),
             const SizedBox(height: 32),
             
             // Main Countdown Timer
@@ -177,6 +225,8 @@ class _SingleExerciseExecutionScreenState extends State<SingleExerciseExecutionS
                          _currentRest = _initialRest;
                          _isResting = false;
                          _isPlaying = true;
+                         _videoController?.seekTo(Duration.zero);
+                         _videoController?.play();
                          _startTimer();
                        });
                      } else {

@@ -298,4 +298,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noProgramsFound => 'No programs found';
+
+  @override
+  String get motivationalQuote1 => 'Quote 1';
+
+  @override
+  String get motivationalQuote2 => 'Quote 2';
+
+  @override
+  String get motivationalQuote3 => 'Quote 3';
+
+  @override
+  String get motivationalQuote4 => 'Quote 4';
+
+  @override
+  String get motivationalQuote5 => 'Quote 5';
 }

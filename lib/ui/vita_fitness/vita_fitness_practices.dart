@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/ui/shared/shared_module_container.dart';
 import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
+import 'package:vita_pilot/domain/models/execution_status.dart';
 
 class VitaFitnessPractices extends StatelessWidget {
   const VitaFitnessPractices({super.key});
@@ -106,7 +107,7 @@ class VitaFitnessPractices extends StatelessWidget {
 
                       // Tracking Modules
                       Text(l10n.trackingModules, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                      if (program.trackingModules.where((m) => m.isActive).isEmpty)
+                      if (program.trackingModules.where((m) => m.executionStatus == ExecutionStatus.active).isEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 4.0),
                           child: Text(l10n.noTrackingModules, style: const TextStyle(color: Colors.grey)),
@@ -118,11 +119,20 @@ class VitaFitnessPractices extends StatelessWidget {
                             spacing: 8.0,
                             runSpacing: 4.0,
                             children: program.trackingModules
-                                .where((m) => m.isActive)
-                                .map((m) => Chip(
-                                      label: Text(m.name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                                .where((m) => m.executionStatus == ExecutionStatus.active)
+                                .map((m) => ActionChip(
+                                      label: Text(m.translatedName, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                                       backgroundColor: Colors.deepPurple.withValues(alpha: 0.1),
                                       side: BorderSide.none,
+                                      onPressed: () {
+                                        if (m.translatedName.contains('RestLogger')) {
+                                          context.push('/rest_logger', extra: {
+                                            'moduleId': m.trackingModuleId,
+                                            'programId': program.id,
+                                          });
+                                        }
+                                        // TODO: handle other tracking modules
+                                      },
                                     ))
                                 .toList(),
                           ),

@@ -1,8 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/program_status.dart';
+import 'package:vita_pilot/domain/models/catalog_status.dart';
+import 'package:vita_pilot/domain/models/execution_status.dart';
 import 'package:vita_pilot/domain/models/activity.dart';
 import 'package:vita_pilot/domain/models/habit.dart';
-import 'package:vita_pilot/domain/models/tracking_module.dart';
+import 'package:vita_pilot/domain/models/user_tracking_module.dart';
+import 'package:vita_pilot/domain/models/media_attachment.dart';
 
 part 'improv_path.freezed.dart';
 part 'improv_path.g.dart';
@@ -14,16 +16,18 @@ abstract class ImprovPath with _$ImprovPath {
     required int categoryId,
     required String name,
     required String level,
-    required ProgramStatus status,
+    @JsonKey(name: 'status') required CatalogStatus catalogStatus,
+    @JsonKey(name: 'execution_status') ExecutionStatus? executionStatus,
     DateTime? initiationDate,
     DateTime? finalDate,
     required String mainGoal,
     required List<String> intermediateGoals,
+    MediaAttachment? media,
 
     // Improvement Path specific measures
     @Default([]) List<Activity> activities,
     @Default([]) List<Habit> habits,
-    @Default([]) List<TrackingModule> trackingModules,
+    @Default([]) List<UserTrackingModule> trackingModules,
   }) = _ImprovPath;
 
   factory ImprovPath.fromJson(Map<String, dynamic> json) => _$ImprovPathFromJson(json);

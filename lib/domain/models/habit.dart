@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/media_attachment.dart';
+import 'package:vita_pilot/domain/models/localized_media_attachment.dart';
 
 part 'habit.freezed.dart';
 part 'habit.g.dart';
@@ -13,7 +13,7 @@ abstract class Habit with _$Habit {
     int? fitnessProgramId,
     required String name,
     required String description,
-    MediaAttachment? media,
+    @JsonKey(name: 'localized_media') LocalizedMediaAttachment? media,
     DateTime? recommendedDate,
   }) = _Habit;
 

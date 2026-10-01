@@ -14,9 +14,9 @@ void main() async {
 
   final client = SupabaseClient(envMap['SUPABASE_URL']!, envMap['SUPABASE_ANON_KEY']!);
   
-  print('Deleting duplicate exercise_prescriptions...');
+  stdout.writeln('Deleting duplicate exercise_prescriptions...');
   await client.from('exercise_prescriptions').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-  print('Deleted.');
+  stdout.writeln('Deleted.');
   
   exit(0);
 }

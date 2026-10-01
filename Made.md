@@ -55,3 +55,16 @@
     - **Dart Model Refactoring**: Removed the `DifficultyLevel` enum, converted `level` fields to `String` across all domain models, fixed `name` getter errors in the UI, and cleanly regenerated the Freezed mappings.
     - **Settings Integration & Caching**: Added content language state to `SettingsViewModel`, stored user language preferences securely via `hive` (`settings_box`), and wired the system to instantly clear the cached data and fetch new localized content when the UI language changes.
     - **Automated CSV Splitting & Seeding**: Wrote Python scripts to automatically migrate 14 existing legacy `.csv` files into the new translated schema layout. Updated `upload_seed_data.dart` to accept command-line arguments to precisely upload targeted tables into Supabase.
+
+  - **Sept 28** : Media Integration & Exercise Execution Player:
+    - **Localized Media Refactoring**: Swapped the standard `media` field for a new `localized_media` field using `@JsonKey(name: 'localized_media')` in `Activity`, `Habit`, and `ExerciseDefinition` models. This allows dynamic fetching of language-specific video/image URLs based on the user's locale.
+    - **Vita-Mental Scaffolding**: Added new Dart models for `ImprovPath` and `ImprovProgram` (including their translations and CSV seed files) and successfully mapped them in the Supabase schema to prepare for the Vita-Mental sub-app.
+    - **Dynamic Motivation Cards**: Updated logic in the Teaching Screen of Vita-Mental, to randomize motivational indices correctly based on list length.
+    - **UI Thumbnail Implementation**: Modified `PurchaseFitnessProgramsScreen` to dynamically extract the thumbnail URL from the standard `media` field, rendering a sleek rounded image using `Image.network` with an `errorBuilder` fallback.
+    - **Video Player Implementation**: Integrated the official `video_player` package. Updated `SingleExerciseExecutionScreen` to automatically replace the static placeholder with an active video stream fetched from `localized_media`. Wired the video playback to start, pause, and reset flawlessly in tandem with the existing exercise countdown timer.
+
+  - **Sept 29** : Tracking Modules & Junction Tables Refactoring:
+    - **Domain Segregation**: Renamed the generic `TrackingModule` class to `UserTrackingModule` globally. Decoupled and created a specialized `CatalogTrackingModule` to represent store items without user execution states.
+    - **M2M Database Joins**: Mapped the `program_tracking_modules` junction table in Supabase to link tracking modules dynamically to Fitness Programs during catalog hydration.
+    - **Resilient Parsing**: Successfully orchestrated error handling for Improv Programs and Paths which currently do not support tracking modules via the DB junction table yet.
+    - **UI Layout Fixes**: Fixed severe constraint overflow issues on the Purchase Tracking Modules screen by refactoring rigid `ListTile` components into dynamic flexible `Row` and `Padding` structures.

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:vita_pilot/data/repositories/fitness_repository.dart';
 import 'package:vita_pilot/domain/models/fitness_program.dart';
-import 'package:vita_pilot/domain/models/program_status.dart';
+import 'package:vita_pilot/domain/models/execution_status.dart';
 import 'package:vita_pilot/domain/models/workout_plan.dart';
 import 'package:vita_pilot/domain/models/workout.dart';
 import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
+import 'package:vita_pilot/domain/models/catalog_status.dart';
 
 class VitaFitnessViewModel extends ChangeNotifier {
   final FitnessRepository _fitnessRepository;
@@ -25,7 +26,7 @@ class VitaFitnessViewModel extends ChangeNotifier {
   List<FitnessProgram> get activePrograms => _activePrograms;
   
   List<FitnessProgram> get availablePrograms => 
-      _fitnessRepository.getLocalFitnessPrograms().where((p) => p.status != ProgramStatus.active).toList();
+      _fitnessRepository.getLocalFitnessPrograms().where((p) => p.catalogStatus == CatalogStatus.available).toList();
   
   List<WorkoutPlan> get activeWorkoutPlans => 
       _activePrograms.expand((p) => p.workoutPlans).toList();
@@ -35,7 +36,7 @@ class VitaFitnessViewModel extends ChangeNotifier {
 
   void _initPrograms() {
     final allPrograms = _fitnessRepository.getLocalFitnessPrograms();
-    _activePrograms = allPrograms.where((p) => p.status == ProgramStatus.active).toList();
+    _activePrograms = allPrograms.where((p) => p.executionStatus == ExecutionStatus.active).toList();
   }
 
   void loadActivePrograms() {
