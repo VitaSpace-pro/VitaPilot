@@ -56,6 +56,14 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(),
 
+          // Notifications Section
+          ListTile(
+            leading: const Icon(Icons.notifications),
+            title: Text(l10n.notifications),
+            onTap: () => context.push('/notifications'),
+          ),
+          const Divider(),
+
           // Privacy Policy
           ListTile(
             leading: const Icon(Icons.privacy_tip),
@@ -72,26 +80,27 @@ class SettingsScreen extends StatelessWidget {
           const Divider(),
 
           // Simulate Supabase Download
-          ListTile(
-            leading: settingsViewModel.isSyncing 
-                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())
-                : const Icon(Icons.cloud_download, color: Colors.deepPurple),
-            title: const Text('Descargar de Supabase (Simulación)'),
-            subtitle: settingsViewModel.syncResult.isNotEmpty 
-                ? Text(settingsViewModel.syncResult) 
-                : null,
-            onTap: settingsViewModel.isSyncing 
-                ? null 
-                : () async {
-                    await settingsViewModel.simulateSupabaseSync();
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(settingsViewModel.syncResult)),
-                      );
-                    }
-                  },
-          ),
-          const Divider(),
+          // MOVED: Relocated to AddNewProgramScreen as "Download a Program"
+          // ListTile(
+          //   leading: settingsViewModel.isSyncing 
+          //       ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())
+          //       : const Icon(Icons.cloud_download, color: Colors.deepPurple),
+          //   title: const Text('Descargar de Supabase (Simulación)'),
+          //   subtitle: settingsViewModel.syncResult.isNotEmpty 
+          //       ? Text(settingsViewModel.syncResult) 
+          //       : null,
+          //   onTap: settingsViewModel.isSyncing 
+          //       ? null 
+          //       : () async {
+          //           await settingsViewModel.simulateSupabaseSync();
+          //           if (context.mounted) {
+          //             ScaffoldMessenger.of(context).showSnackBar(
+          //               SnackBar(content: Text(settingsViewModel.syncResult)),
+          //             );
+          //           }
+          //         },
+          // ),
+          // const Divider(),
 
           // Submit Suggestions Section
           ListTile(

@@ -13,8 +13,11 @@ part 'fitness_program.g.dart';
 
 @freezed
 abstract class FitnessProgram with _$FitnessProgram {
+  const FitnessProgram._();
+
   const factory FitnessProgram({
     required int id,
+    @Default(0.0) double price,
     required int categoryId,
     required String name,
     required String level,
@@ -36,4 +39,6 @@ abstract class FitnessProgram with _$FitnessProgram {
   }) = _FitnessProgram;
 
   factory FitnessProgram.fromJson(Map<String, dynamic> json) => _$FitnessProgramFromJson(json);
+
+  bool get isFree => price == 0.0;
 }

@@ -1,0 +1,5 @@
+id,activity_id,language_code,name,description
+1,1,es,AutoEval,Auto Evaluarse
+2,1,en,[EN] AutoEval,[EN] Auto Evaluate
+3,2,es,REg1,Registrar constancia
+4,2,en,[EN] REg1,[EN] Register consistency

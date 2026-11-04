@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
+import 'package:vita_pilot/domain/models/fitness_program.dart';
 import 'package:vita_pilot/domain/models/fitness_program_tags_ext.dart';
 import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
 import 'package:vita_pilot/domain/models/catalog_tracking_module.dart';
@@ -23,28 +24,60 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
   String? _selectedDifficulty;
 
   List<CatalogTrackingModule>? _catalogUserTrackingModules;
+  List<FitnessProgram>? _catalogFitnessPrograms;
   bool _isLoadingModules = false;
+  bool _isLoadingPrograms = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<VitaFitnessViewModel>().fetchCategoryNames();
-      _fetchUserTrackingModules();
+      context.read<VitaFitnessViewModel>().fetchCategoryNames(Localizations.localeOf(context).languageCode);
+      _fetchCatalogData();
     });
   }
 
-  Future<void> _fetchUserTrackingModules() async {
-    setState(() => _isLoadingModules = true);
+  Future<void> _fetchCatalogData() async {
+    setState(() {
+      _isLoadingModules = true;
+      _isLoadingPrograms = true;
+    });
     try {
       final repo = SupabaseSyncRepository();
       final locale = Localizations.localeOf(context).languageCode;
-      final modules = await repo.fetchCatalogTrackingModules(locale);
-      setState(() => _catalogUserTrackingModules = modules.where((m) => m.catalogStatus == CatalogStatus.available).toList());
+      
+      List<FitnessProgram> progs = [];
+      try {
+        progs = await repo.fetchFitnessPrograms(locale);
+      } catch (e) {
+        debugPrint('Error fetching catalog fitness programs: $e');
+      }
+
+      List<CatalogTrackingModule> mods = [];
+      try {
+        mods = await repo.fetchCatalogTrackingModules(locale);
+      } catch (e) {
+        debugPrint('Error fetching catalog tracking modules: $e');
+      }
+
+      if (mounted) {
+        setState(() {
+          final availProgs = progs.where((p) => p.catalogStatus == CatalogStatus.available).toList();
+          _catalogFitnessPrograms = availProgs.isNotEmpty ? availProgs : progs;
+
+          final availMods = mods.where((m) => m.catalogStatus == CatalogStatus.available).toList();
+          _catalogUserTrackingModules = availMods.isNotEmpty ? availMods : mods;
+        });
+      }
     } catch (e) {
-      debugPrint('Error fetching catalog modules: $e');
+      debugPrint('Error fetching catalog data: $e');
     } finally {
-      if (mounted) setState(() => _isLoadingModules = false);
+      if (mounted) {
+        setState(() {
+          _isLoadingModules = false;
+          _isLoadingPrograms = false;
+        });
+      }
     }
   }
 
@@ -52,7 +85,9 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final viewModel = context.watch<VitaFitnessViewModel>();
-    final allPrograms = viewModel.availablePrograms;
+    
+    // Instead of using local available programs, we use the ones fetched from Supabase
+    final allPrograms = (_catalogFitnessPrograms != null && _catalogFitnessPrograms!.isNotEmpty) ? _catalogFitnessPrograms! : viewModel.availablePrograms;
 
     final filteredPrograms = allPrograms.where((p) {
       if (_selectedCategory != null && p.categoryId.toString() != _selectedCategory) return false;
@@ -98,9 +133,11 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
         body: TabBarView(
           children: [
             // TAB 1: Programs
-            Column(
-              children: [
-                _buildFilters(context, l10n, categories, locations, equipment, workoutTypes, bodyParts, difficulties, viewModel.categoryNames),
+            _isLoadingPrograms
+                ? const Center(child: CircularProgressIndicator())
+                : Column(
+                    children: [
+                      _buildFilters(context, l10n, categories, locations, equipment, workoutTypes, bodyParts, difficulties, viewModel.categoryNames),
                 Expanded(
                   child: filteredPrograms.isEmpty 
                     ? Center(child: Text(l10n.noProgramsFound))
@@ -127,12 +164,8 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
                               title: Text(program.name),
                               subtitle: Text(program.mainGoal),
                               trailing: ElevatedButton(
-                                onPressed: () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text('Purchase flow coming soon')),
-                                  );
-                                },
-                                child: const Text('Add'),
+                                onPressed: () => _showRedeemDialog(context, program.name),
+                                child: const Text('Redeem'),
                               ),
                             ),
                           );
@@ -186,19 +219,13 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
                                 mainAxisSize: MainAxisSize.min,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text('\$${module.price.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
-                                  const SizedBox(height: 4),
                                   ElevatedButton(
-                                    onPressed: () {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Purchase flow coming soon')),
-                                      );
-                                    },
+                                    onPressed: () => _showRedeemDialog(context, module.translatedName),
                                     style: ElevatedButton.styleFrom(
                                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
                                       minimumSize: const Size(60, 30),
                                     ),
-                                    child: const Text('Buy'),
+                                    child: const Text('Redeem'),
                                   ),
                                 ],
                               ),
@@ -266,6 +293,73 @@ class _PurchaseFitnessProgramsScreenState extends State<PurchaseFitnessProgramsS
         ))
       ],
       onChanged: onChanged,
+    );
+  }
+
+  Future<void> _showRedeemDialog(BuildContext context, String itemName) async {
+    final emailController = TextEditingController();
+    final codeController = TextEditingController();
+    bool isRedeeming = false;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: Text('Unlock $itemName'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Enter your activation code and email below to unlock this content. You can purchase activation codes on VitaSpace.com.'),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: emailController,
+                    decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: codeController,
+                    decoration: const InputDecoration(labelText: 'Activation Code', border: OutlineInputBorder()),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: isRedeeming ? null : () => Navigator.of(context).pop(),
+                  child: const Text('Cancel'),
+                ),
+                ElevatedButton(
+                  onPressed: isRedeeming ? null : () async {
+                    if (emailController.text.isEmpty || codeController.text.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
+                      return;
+                    }
+                    setState(() => isRedeeming = true);
+                    try {
+                      final repo = SupabaseSyncRepository();
+                      await repo.redeemCode(codeController.text.trim(), emailController.text.trim());
+                      if (context.mounted) {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Content unlocked successfully!'), backgroundColor: Colors.green));
+                        // Refetch or update state here if needed
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        setState(() => isRedeeming = false);
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString()), backgroundColor: Colors.red));
+                      }
+                    }
+                  },
+                  child: isRedeeming ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Redeem'),
+                ),
+              ],
+            );
+          }
+        );
+      },
     );
   }
 }

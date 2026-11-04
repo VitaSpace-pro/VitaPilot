@@ -29,4 +29,3 @@ class FitnessRepository extends ChangeNotifier {
     notifyListeners();
   }
 }
-

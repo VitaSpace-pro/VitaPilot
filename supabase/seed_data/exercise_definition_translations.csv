@@ -1,0 +1,17 @@
+id,exercise_definition_id,language_code,name,description,instructions,level
+1,1,es,abdoSilla,Abdominales en silla,"sentado en una silla, subir las piernas, sostener 10 segundos, bajar",intermedio
+2,1,en,[EN] abdoChair,[EN] Chair abdominal exercises,"[EN] sentado en una silla, subir las piernas, sostener 10 segundos, bajar",intermediate
+3,2,es,RotaBrazos,Rotacion de brazos,"Parado, rotar los brazos en circulos durante 3 minutos",intermedio
+4,2,en,[EN] RotateArms,[EN] Rotate Arms,"[EN] Parado, rotar los brazos en circulos durante 3 minutos",intermediate
+5,3,es,SubePesas,Levantar pesas,"cargar una barra con 10 kgs de peso, subirla y sostenerla 1 minuto, bajar",intermedio
+6,3,en,[EN] LiftWeights,[EN] Lift Weights,"[EN] cargar una barra con 10 kgs de peso, subirla y sostenerla 1 minuto, bajar",intermediate
+7,4,es,SubeMancornas,subir mancornas,"tomar una mancorna de 2 kgs en cada mano, subir y sostener 1 minuto, bajar",avanzado
+8,4,en,[EN] MancornasMovesUp,[EN] Mancornas Moves Up,"[EN] tomar una mancorna de 2 kgs en cada mano, subir y sostener 1 minuto, bajar",advanced
+9,5,es,abdoSilla,Abdominales en silla,"sentado en una silla, subir las piernas, sostener 10 segundos, bajar",intermedio
+10,5,en,[EN] abdoChair,[EN] Chair abdominal exercises,"[EN] sentado en una silla, subir las piernas, sostener 10 segundos, bajar",intermediate
+11,6,es,RotaBrazos,Rotacion de brazos,"Parado, rotar los brazos en circulos durante 3 minutos",intermedio
+12,6,en,[EN] RotateArms,[EN] Rotate Arms,"[EN] Parado, rotar los brazos en circulos durante 3 minutos",intermediate
+13,7,es,SubePesas,Levantar pesas,"cargar una barra con 10 kgs de peso, subirla y sostenerla 1 minuto, bajar",intermedio
+14,7,en,[EN] LiftWeights,[EN] Lift Weights,"[EN] cargar una barra con 10 kgs de peso, subirla y sostenerla 1 minuto, bajar",intermediate
+15,8,es,SubeMancornas,subir mancornas,"tomar una mancorna de 2 kgs en cada mano, subir y sostener 1 minuto, bajar",avanzado
+16,8,en,[EN] MancornasMovesUp,[EN] Mancornas Moves Up,"[EN] tomar una mancorna de 2 kgs en cada mano, subir y sostener 1 minuto, bajar",advanced

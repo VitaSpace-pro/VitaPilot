@@ -313,4 +313,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get motivationalQuote5 => 'Quote 5';
+
+  @override
+  String get addNewProgram => 'Adicionar novo programa';
+
+  @override
+  String get downloadProgram => 'Baixar um programa';
 }

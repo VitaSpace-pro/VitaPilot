@@ -705,6 +705,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discipline will sooner or later beat talent. Small consistency today builds the great results of tomorrow.'**
   String get motivationalQuote5;
+
+  /// No description provided for @addNewProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new program'**
+  String get addNewProgram;
+
+  /// No description provided for @downloadProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a Program'**
+  String get downloadProgram;
 }
 
 class _AppLocalizationsDelegate

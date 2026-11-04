@@ -1,0 +1,9 @@
+id,code,item_id,item_type,recipient_email,status
+1,TEST-FIT-1234,8,catalog_fitness_programs,test@vitaspace.com,pending
+2,TEST-MOD-5678,1,catalog_tracking_modules,test@vitaspace.com,pending
+3,TEST-PATH-9012,1,catalog_improv_paths,test@vitaspace.com,pending
+4,ALREADY-USED-111,7,catalog_fitness_programs,test@vitaspace.com,pending
+5,TEST-FIT-1235,1,catalog_fitness_programs,test@vitaspace.com,pending
+6,TEST-FIT-1236,2,catalog_fitness_programs,test@vitaspace.com,pending
+7,TEST-FIT-1237,3,catalog_fitness_programs,test@vitaspace.com,pending
+8,TEST-FIT-1238,4,catalog_fitness_programs,test@vitaspace.com,pending

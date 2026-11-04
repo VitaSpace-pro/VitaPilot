@@ -1,0 +1,5 @@
+id,tracking_module_id,language_code,name,description
+1,1,es,ContadorCalorias,registra cantidad de calorias consumidas diariamente
+2,1,en,CalorieCounter,logs quantity of ingested calories daily
+3,2,es,RegisDescansos,Registra las horas de sueño cada día
+4,2,en,RestLogger,logs quantity of sleep hours daily

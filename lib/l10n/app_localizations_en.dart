@@ -316,4 +316,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get motivationalQuote5 =>
       'Discipline will sooner or later beat talent. Small consistency today builds the great results of tomorrow.';
+
+  @override
+  String get addNewProgram => 'Add new program';
+
+  @override
+  String get downloadProgram => 'Download a Program';
 }

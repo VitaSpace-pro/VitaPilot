@@ -6,6 +6,7 @@ class LocalStorageService {
   static const String settingsBoxName = 'settings_box';
   static const String trackingLogsBoxName = 'tracking_logs_box';
   static const String userUserTrackingModulesBoxName = 'user_tracking_modules_box';
+  static const String myProgramsBoxName = 'my_programs_box';
 
   Future<void> init() async {
     await Hive.initFlutter();
@@ -13,6 +14,7 @@ class LocalStorageService {
     await Hive.openBox<String>(settingsBoxName);
     await Hive.openBox<String>(trackingLogsBoxName);
     await Hive.openBox<String>(userUserTrackingModulesBoxName);
+    await Hive.openBox<String>(myProgramsBoxName);
   }
 
   Future<void> saveTrackingLog(Map<String, dynamic> logEntry) async {
@@ -70,5 +72,41 @@ class LocalStorageService {
   String? getContentLanguage() {
     final box = Hive.box<String>(settingsBoxName);
     return box.get('content_language');
+  }
+
+  Future<void> setHasCompletedOnboarding(bool completed) async {
+    final box = Hive.box<String>(settingsBoxName);
+    await box.put('has_completed_onboarding', completed.toString());
+  }
+
+  bool getHasCompletedOnboarding() {
+    final box = Hive.box<String>(settingsBoxName);
+    return box.get('has_completed_onboarding') == 'true';
+  }
+
+  Future<void> saveMyProgram(String programId, Map<String, dynamic> programData) async {
+    final box = Hive.box<String>(myProgramsBoxName);
+    await box.put(programId, jsonEncode(programData));
+  }
+
+  List<Map<String, dynamic>> getMyPrograms() {
+    final box = Hive.box<String>(myProgramsBoxName);
+    return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();
+  }
+
+  Future<void> saveProgramContent(String programId, Map<String, dynamic> contentData) async {
+    final boxName = 'program_${programId}_box';
+    final box = await Hive.openBox<String>(boxName);
+    await box.put('content', jsonEncode(contentData));
+  }
+
+  Future<Map<String, dynamic>?> getProgramContent(String programId) async {
+    final boxName = 'program_${programId}_box';
+    final box = await Hive.openBox<String>(boxName);
+    final str = box.get('content');
+    if (str != null) {
+      return jsonDecode(str) as Map<String, dynamic>;
+    }
+    return null;
   }
 }

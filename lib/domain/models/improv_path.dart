@@ -11,8 +11,11 @@ part 'improv_path.g.dart';
 
 @freezed
 abstract class ImprovPath with _$ImprovPath {
+  const ImprovPath._();
+
   const factory ImprovPath({
     required int id,
+    @Default(0.0) double price,
     required int categoryId,
     required String name,
     required String level,
@@ -31,4 +34,6 @@ abstract class ImprovPath with _$ImprovPath {
   }) = _ImprovPath;
 
   factory ImprovPath.fromJson(Map<String, dynamic> json) => _$ImprovPathFromJson(json);
+
+  bool get isFree => price == 0.0;
 }

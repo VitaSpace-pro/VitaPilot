@@ -15,11 +15,11 @@ const List<String> tableUploadOrder = [
   'dimensions',
   'categories',
   'category_translations',
-  'fitness_programs',
+  'catalog_fitness_programs',
   'fitness_program_translations',
-  'improv_programs',
+  'catalog_improv_programs',
   'improv_program_translations',
-  'improv_paths',
+  'catalog_improv_paths',
   'improv_path_translations',
   'workout_plans',
   'workout_plan_translations',
@@ -32,9 +32,14 @@ const List<String> tableUploadOrder = [
   'activity_translations',
   'habits',
   'habit_translations',
-  'tracking_modules',
+  'catalog_tracking_modules',
   'tracking_modules_i18n',
   'program_tracking_modules',
+  'user_fitness_programs',
+  'user_improv_programs',
+  'user_improv_paths',
+  'user_tracking_modules',
+  'activation_codes',
   'exercise_definition_tags',
   'workout_tags',
 ];
@@ -167,6 +172,14 @@ void main(List<String> args) async {
           final parsedInt = int.tryParse(value);
           if (parsedInt != null) {
             value = parsedInt;
+          }
+        }
+
+        // Doubles: explicitly parse price
+        if (header == 'price' && value != null && value is String) {
+          final parsedDouble = double.tryParse(value);
+          if (parsedDouble != null) {
+            value = parsedDouble;
           }
         }
         

@@ -313,4 +313,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get motivationalQuote5 => 'Quote 5';
+
+  @override
+  String get addNewProgram => 'Ajouter un nouveau programme';
+
+  @override
+  String get downloadProgram => 'Télécharger un programme';
 }

@@ -11,6 +11,7 @@ part of 'fitness_program.dart';
 _FitnessProgram _$FitnessProgramFromJson(Map<String, dynamic> json) =>
     _FitnessProgram(
       id: (json['id'] as num).toInt(),
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
       categoryId: (json['category_id'] as num).toInt(),
       name: json['name'] as String,
       level: json['level'] as String,
@@ -66,6 +67,7 @@ Map<String, dynamic> _$FitnessProgramToJson(
   _FitnessProgram instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'price': instance.price,
   'category_id': instance.categoryId,
   'name': instance.name,
   'level': instance.level,

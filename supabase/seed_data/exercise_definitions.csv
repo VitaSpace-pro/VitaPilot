@@ -1,0 +1,33 @@
+id,movement_pattern,primary_goal,default_resistance_type,order_index,localized_media
+1,lineal,Bajar grasa abdominal,sólo el cuerpo,1,
+2,circular,Bajar grasa de la espalda,sólo el cuerpo,2,
+3,lineal,Aumentar musculos pectorales,barra con pesas,1,"{
+  ""type"": ""video"",
+  ""urls"": {
+    ""en"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4"",
+    ""es"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4""
+  }
+}"
+4,lineal,Aumentar musculos bisceps,mancornas pesadas,2,"{
+  ""type"": ""video"",
+  ""urls"": {
+    ""en"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4"",
+    ""es"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4""
+  }
+}"
+5,lineal,Bajar grasa abdominal,sólo el cuerpo,1,
+6,circular,Bajar grasa de la espalda,sólo el cuerpo,1,
+7,lineal,Aumentar musculos pectorales,barra con pesas,1,"{
+  ""type"": ""video"",
+  ""urls"": {
+    ""en"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4"",
+    ""es"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4""
+  }
+}"
+8,lineal,Aumentar musculos bisceps,mancornas pesadas,1,"{
+  ""type"": ""video"",
+  ""urls"": {
+    ""en"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4"",
+    ""es"": ""https://dftoumyxanvrtxpabpij.supabase.co/storage/v1/object/public/media/LegWorkout.mp4""
+  }
+}"

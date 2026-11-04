@@ -11,8 +11,11 @@ part 'improv_program.g.dart';
 
 @freezed
 abstract class ImprovProgram with _$ImprovProgram {
+  const ImprovProgram._();
+
   const factory ImprovProgram({
     required int id,
+    @Default(0.0) double price,
     required int categoryId,
     required String name,
     required String level,
@@ -31,4 +34,6 @@ abstract class ImprovProgram with _$ImprovProgram {
   }) = _ImprovProgram;
 
   factory ImprovProgram.fromJson(Map<String, dynamic> json) => _$ImprovProgramFromJson(json);
+
+  bool get isFree => price == 0.0;
 }

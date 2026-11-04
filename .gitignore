@@ -49,4 +49,15 @@ app.*.map.json
 .widget_preview/
 
 # Supabase local config and data
-/supabase/
+# /supabase/
+
+# Agentic Coding toolkit
+.agentic-coding-toolkit-lite/
+.act/
+
+# Plan de Implementacion
+/ImplemPlan/
+
+# Others
+DevSkillsLoaded
+

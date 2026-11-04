@@ -6,6 +6,8 @@ part 'catalog_tracking_module.g.dart';
 
 @freezed
 abstract class CatalogTrackingModule with _$CatalogTrackingModule {
+  const CatalogTrackingModule._();
+
   const factory CatalogTrackingModule({
     required int id,
     @JsonKey(name: 'module_type') required String moduleType,
@@ -17,4 +19,6 @@ abstract class CatalogTrackingModule with _$CatalogTrackingModule {
   }) = _CatalogTrackingModule;
 
   factory CatalogTrackingModule.fromJson(Map<String, dynamic> json) => _$CatalogTrackingModuleFromJson(json);
+
+  bool get isFree => price == 0.0;
 }

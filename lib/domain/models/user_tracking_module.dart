@@ -15,6 +15,9 @@ abstract class UserTrackingModule with _$UserTrackingModule {
     @JsonKey(name: 'execution_status') required ExecutionStatus executionStatus,
     @JsonKey(name: 'user_device_id') String? userDeviceId,
     @JsonKey(name: 'user_device_type') String? userDeviceType,
+    @JsonKey(name: 'acquisition_type') @Default('free_included') String acquisitionType,
+    @JsonKey(name: 'linked_program_id') int? linkedProgramId,
+    @JsonKey(name: 'linked_program_type') String? linkedProgramType,
   }) = _UserTrackingModule;
 
   factory UserTrackingModule.fromJson(Map<String, dynamic> json) => _$UserTrackingModuleFromJson(json);

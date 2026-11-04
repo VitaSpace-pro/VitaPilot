@@ -6,13 +6,17 @@ import 'package:vita_pilot/ui/core/placeholder_screen.dart';
 import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
 import 'package:vita_pilot/ui/core/settings_screen.dart';
 import 'package:vita_pilot/ui/core/notifications_screen.dart';
-import 'package:vita_pilot/ui/core/acquire_programs_screen.dart';
+import 'package:vita_pilot/ui/core/add_new_program_screen.dart';
+// DISABLED: placeholder screen replaced by PurchaseFitnessProgramsScreen.
+// import 'package:vita_pilot/ui/core/acquire_programs_screen.dart';
 import 'package:vita_pilot/ui/core/privacy_policy_screen.dart';
 import 'package:vita_pilot/ui/core/terms_screen.dart';
 import 'package:vita_pilot/ui/core/submit_suggestions_screen.dart';
 import 'package:vita_pilot/ui/core/edit_profile_screen.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/domain/models/exercise_prescription.dart';
+import 'package:vita_pilot/ui/core/onboarding/onboarding_screen.dart';
+import 'package:vita_pilot/ui/core/downloaded_content_screen.dart';
 
 // Generic Containers
 import 'package:vita_pilot/ui/shared/dashboard_container.dart';
@@ -39,7 +43,11 @@ final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>()
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
-  initialLocation: '/teachings', // Default startup route
+  initialLocation: '/onboarding', // App starts with "Activate Your Program" screen
+  redirect: (context, state) {
+    // TEMPORARY: Disabled onboarding redirect logic so you can test freely
+    return null;
+  },
   routes: [
     ShellRoute(
       navigatorKey: _shellNavigatorKey,
@@ -82,6 +90,16 @@ final GoRouter appRouter = GoRouter(
       ],
     ),
     GoRoute(
+      path: '/onboarding',
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: '/downloaded_content',
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) => const DownloadedContentScreen(),
+    ),
+    GoRoute(
       path: '/settings',
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state) => const SettingsScreen(),
@@ -92,10 +110,17 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const NotificationsScreen(),
     ),
     GoRoute(
-      path: '/acquire_programs',
+      path: '/add_new_program',
       parentNavigatorKey: _rootNavigatorKey,
-      builder: (context, state) => const AcquireProgramsScreen(),
+      builder: (context, state) => const AddNewProgramScreen(),
     ),
+    // DISABLED: placeholder route; the lateral menu now opens
+    // '/purchase_fitness_programs'.
+    // GoRoute(
+    //   path: '/acquire_programs',
+    //   parentNavigatorKey: _rootNavigatorKey,
+    //   builder: (context, state) => const AcquireProgramsScreen(),
+    // ),
     GoRoute(
       path: '/privacy',
       parentNavigatorKey: _rootNavigatorKey,

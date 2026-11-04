@@ -10,6 +10,7 @@ part of 'improv_path.dart';
 
 _ImprovPath _$ImprovPathFromJson(Map<String, dynamic> json) => _ImprovPath(
   id: (json['id'] as num).toInt(),
+  price: (json['price'] as num?)?.toDouble() ?? 0.0,
   categoryId: (json['category_id'] as num).toInt(),
   name: json['name'] as String,
   level: json['level'] as String,
@@ -52,6 +53,7 @@ Map<String, dynamic> _$ImprovPathToJson(
   _ImprovPath instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'price': instance.price,
   'category_id': instance.categoryId,
   'name': instance.name,
   'level': instance.level,

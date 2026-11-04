@@ -20,6 +20,9 @@ _UserTrackingModule _$UserTrackingModuleFromJson(Map<String, dynamic> json) =>
       ),
       userDeviceId: json['user_device_id'] as String?,
       userDeviceType: json['user_device_type'] as String?,
+      acquisitionType: json['acquisition_type'] as String? ?? 'free_included',
+      linkedProgramId: (json['linked_program_id'] as num?)?.toInt(),
+      linkedProgramType: json['linked_program_type'] as String?,
     );
 
 Map<String, dynamic> _$UserTrackingModuleToJson(_UserTrackingModule instance) =>
@@ -31,6 +34,9 @@ Map<String, dynamic> _$UserTrackingModuleToJson(_UserTrackingModule instance) =>
       'execution_status': _$ExecutionStatusEnumMap[instance.executionStatus]!,
       'user_device_id': instance.userDeviceId,
       'user_device_type': instance.userDeviceType,
+      'acquisition_type': instance.acquisitionType,
+      'linked_program_id': instance.linkedProgramId,
+      'linked_program_type': instance.linkedProgramType,
     };
 
 const _$ExecutionStatusEnumMap = {

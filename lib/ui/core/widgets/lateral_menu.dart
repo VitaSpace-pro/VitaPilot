@@ -64,12 +64,21 @@ class LateralMenu extends StatelessWidget {
           }),
           const Spacer(),
           const Divider(),
+          // Previously "Notifications" was here; it was moved inside Settings.
+          // ListTile(
+          //   leading: const Icon(Icons.notifications),
+          //   title: Text(l10n.notifications),
+          //   onTap: () {
+          //     Navigator.pop(context); // Close the drawer
+          //     context.push('/notifications');
+          //   },
+          // ),
           ListTile(
-            leading: const Icon(Icons.notifications),
-            title: Text(l10n.notifications),
+            leading: const Icon(Icons.add_circle_outline),
+            title: Text(l10n.addNewProgram),
             onTap: () {
               Navigator.pop(context); // Close the drawer
-              context.push('/notifications');
+              context.push('/add_new_program');
             },
           ),
           ListTile(
@@ -85,7 +94,9 @@ class LateralMenu extends StatelessWidget {
             title: Text(l10n.acquirePrograms),
             onTap: () {
               Navigator.pop(context); // Close the drawer
-              context.push('/acquire_programs');
+              // Previously opened the "Coming Soon" placeholder:
+              // context.push('/acquire_programs');
+              context.push('/purchase_fitness_programs');
             },
           ),
           const SizedBox(height: 16),

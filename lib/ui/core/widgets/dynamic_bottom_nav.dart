@@ -37,10 +37,14 @@ class DynamicBottomNav extends StatelessWidget {
       routes = ['/', '/practices', '/progress'];
     }
 
-    // Safety check in case the index gets out of bounds during a switch
-    final currentIndex = navViewModel.currentBottomNavIndex < items.length
-        ? navViewModel.currentBottomNavIndex
-        : 0;
+    // Determine current index based on active route
+    final location = GoRouterState.of(context).matchedLocation;
+    final routeIndex = routes.indexOf(location);
+    final currentIndex = (routeIndex != -1 && routeIndex < items.length)
+        ? routeIndex
+        : (navViewModel.currentBottomNavIndex < items.length
+            ? navViewModel.currentBottomNavIndex
+            : 0);
 
     return BottomNavigationBar(
       currentIndex: currentIndex,

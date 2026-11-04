@@ -220,8 +220,8 @@ return $default(_that.id,_that.moduleType,_that.catalogStatus,_that.price,_that.
 /// @nodoc
 @JsonSerializable()
 
-class _CatalogTrackingModule implements CatalogTrackingModule {
-  const _CatalogTrackingModule({required this.id, @JsonKey(name: 'module_type') required this.moduleType, @JsonKey(name: 'catalog_status') required this.catalogStatus, required this.price, @JsonKey(name: 'thumbnail_url') this.thumbnailUrl, @JsonKey(name: 'translated_name') required this.translatedName, @JsonKey(name: 'translated_description') required this.translatedDescription});
+class _CatalogTrackingModule extends CatalogTrackingModule {
+  const _CatalogTrackingModule({required this.id, @JsonKey(name: 'module_type') required this.moduleType, @JsonKey(name: 'catalog_status') required this.catalogStatus, required this.price, @JsonKey(name: 'thumbnail_url') this.thumbnailUrl, @JsonKey(name: 'translated_name') required this.translatedName, @JsonKey(name: 'translated_description') required this.translatedDescription}): super._();
   factory _CatalogTrackingModule.fromJson(Map<String, dynamic> json) => _$CatalogTrackingModuleFromJson(json);
 
 @override final  int id;

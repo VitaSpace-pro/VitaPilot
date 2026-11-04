@@ -47,17 +47,22 @@ class VitaFitnessViewModel extends ChangeNotifier {
   Map<int, String> _categoryNames = {};
   Map<int, String> get categoryNames => _categoryNames;
 
-  Future<void> fetchCategoryNames() async {
+  Future<void> fetchCategoryNames([String lang = 'en']) async {
     if (_categoryNames.isNotEmpty) return;
     try {
-      // Import needed manually if not present, we will check
-      // Actually we will use SupabaseSyncRepository, which we need to import
       final repo = SupabaseSyncRepository();
-      final cats = await repo.fetchCategories('en');
+      final cats = await repo.fetchCategories(lang);
       _categoryNames = {for (var c in cats) c.id: c.name};
       notifyListeners();
     } catch (e) {
       debugPrint('Error fetching category names: $e');
+      if (_categoryNames.isEmpty) {
+        // Offline fallbacks from seed categories
+        _categoryNames = lang == 'es'
+            ? {1: 'Bajar peso', 2: 'Aumentar músculos'}
+            : {1: 'Lower weight', 2: 'Increase muscles'};
+        notifyListeners();
+      }
     }
   }
 }

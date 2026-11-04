@@ -317,4 +317,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get motivationalQuote5 =>
       'La disciplina tarde o temprano vencerá al talento. La constancia pequeña de hoy construye los grandes resultados del mañana.';
+
+  @override
+  String get addNewProgram => 'Adicionar nuevo programa';
+
+  @override
+  String get downloadProgram => 'Descargar un programa';
 }

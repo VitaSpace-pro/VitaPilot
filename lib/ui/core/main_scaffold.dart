@@ -18,30 +18,26 @@ class MainScaffold extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     String subTitle = '';
-    final index = navViewModel.currentBottomNavIndex;
+    final location = GoRouterState.of(context).matchedLocation;
 
     if (currentDimension.id == 1) { // Mental
-      if (index == 0) {
-        subTitle = l10n.dashboard;
-      } else if (index == 1) {
+      if (location == '/teachings') {
         subTitle = l10n.teachings;
-      } else if (index == 2) {
+      } else if (location == '/practices') {
         subTitle = l10n.practices;
-      } else if (index == 3) {
+      } else if (location == '/progress') {
         subTitle = l10n.progress;
+      } else {
+        subTitle = l10n.dashboard;
       }
     } else { // Fitness
-      if (index == 0) {
-        subTitle = l10n.dashboard;
-      } else if (index == 1) {
+      if (location == '/practices') {
         subTitle = l10n.practices;
-      } else if (index == 2) {
+      } else if (location == '/progress') {
         subTitle = l10n.progress;
+      } else {
+        subTitle = l10n.dashboard;
       }
-    }
-
-    if (subTitle.isEmpty) {
-      subTitle = l10n.dashboard;
     }
 
     final fullTitle = '${currentDimension.name} - $subTitle';
@@ -51,15 +47,17 @@ class MainScaffold extends StatelessWidget {
         title: Text(fullTitle),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
-        actions: [
-          if (currentDimension.id == 2)
-            IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () {
-                context.push('/purchase_fitness_programs');
-              },
-            ),
-        ],
+        // DISABLED: Purchase screen is now opened from the lateral menu
+        // option "Acquire Programs or Modules".
+        // actions: [
+        //   if (currentDimension.id == 2)
+        //     IconButton(
+        //       icon: const Icon(Icons.add),
+        //       onPressed: () {
+        //         context.push('/purchase_fitness_programs');
+        //       },
+        //     ),
+        // ],
       ),
       drawer: const LateralMenu(),
       body: child,
