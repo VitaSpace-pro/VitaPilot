@@ -1,0 +1,9 @@
+# Ignore native OS runner wrappers and non-code assets
+android/
+ios/
+linux/
+macos/
+windows/
+web/
+assets/
+

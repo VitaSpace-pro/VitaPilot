@@ -250,28 +250,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availableExercises => 'Available Exercises';
 
   @override
-  String get activeProgramsSubtitle => 'Active Programs';
+  String get activeProgramsSubtitle => 'Aktive Programme';
 
   @override
-  String get workoutPlans => 'Workout Plans';
+  String get workoutPlans => 'Trainingspläne';
 
   @override
-  String get workouts => 'Workouts';
+  String get workouts => 'Trainingseinheiten';
 
   @override
-  String get trackingModules => 'Tracking Modules';
+  String get trackingModules => 'Tracking-Module';
 
   @override
-  String get noProgramsAvailable => 'No active programs currently available.';
+  String get noProgramsAvailable =>
+      'Derzeit keine aktiven Programme verfügbar.';
 
   @override
-  String get noWorkoutPlans => 'No workout plans';
+  String get noWorkoutPlans => 'Keine Trainingspläne';
 
   @override
-  String get noWorkouts => 'No workouts';
+  String get noWorkouts => 'Keine Trainingseinheiten';
 
   @override
-  String get noTrackingModules => 'No tracking modules';
+  String get noTrackingModules => 'Keine Tracking-Module';
 
   @override
   String get purchaseFitnessPrograms => 'Purchase Fitness Programs';
@@ -322,4 +323,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get downloadProgram => 'Download a Program';
+
+  @override
+  String get activateYourProgram => 'Aktivieren Sie Ihr Programm';
+
+  @override
+  String get activateProgramSubtitle =>
+      'Geben Sie Ihre E-Mail-Adresse und Ihren Aktivierungscode ein, um Ihr personalisiertes Transformationsprogramm herunterzuladen.';
+
+  @override
+  String get emailAddress => 'E-Mail-Adresse';
+
+  @override
+  String get activationCode => 'Aktivierungscode';
+
+  @override
+  String get activateAndDownload => 'Aktivieren und herunterladen';
+
+  @override
+  String get invalidCodeOrEmail => 'Ungültiger Code oder E-Mail.';
+
+  @override
+  String get codeAlreadyRedeemed => 'Dieser Code wurde bereits eingelöst.';
+
+  @override
+  String get programActivatedSuccess =>
+      'Programm erfolgreich aktiviert und heruntergeladen!';
+
+  @override
+  String get viewProgram => 'Programm ansehen';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get viewDownloadedPrograms => 'Heruntergeladene Programme anzeigen';
+
+  @override
+  String get noDownloadedPrograms =>
+      'Keine heruntergeladenen Programme gefunden.';
+
+  @override
+  String get downloadedProgramsSummary =>
+      'Übersicht heruntergeladener Programme';
+
+  @override
+  String get programContentDetails => 'Details zum Programminhalt';
+
+  @override
+  String get noProgramContentFound => 'Kein Programminhalt gefunden.';
 }

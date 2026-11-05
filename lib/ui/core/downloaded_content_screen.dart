@@ -1,7 +1,7 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/data/services/local_storage_service.dart';
 
 class DownloadedContentScreen extends StatefulWidget {
@@ -36,73 +36,100 @@ class _DownloadedContentScreenState extends State<DownloadedContentScreen> {
       }
     }
 
-    setState(() {
-      _myPrograms = programs;
-      _programsContent = contentMap;
-      _isLoading = false;
-    });
+    if (mounted) {
+      setState(() {
+        _myPrograms = programs;
+        _programsContent = contentMap;
+        _isLoading = false;
+      });
+    }
+  }
+
+  String _formatJson(dynamic value) {
+    try {
+      return const JsonEncoder.withIndent('  ').convert(value);
+    } catch (_) {
+      return value.toString();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.viewDownloadedPrograms)),
+        body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Downloaded Content (Test)'),
+        title: Text(l10n.viewDownloadedPrograms),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              '--- MY PROGRAMS BOX ---',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+            Text(
+              l10n.downloadedProgramsSummary,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
             const SizedBox(height: 8),
-            if (_myPrograms.isEmpty) const Text('No programs found in my_programs_box.'),
-            for (var program in _myPrograms)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8.0),
-                child: Text(program.toString()),
+            if (_myPrograms.isEmpty)
+              Text(
+                l10n.noDownloadedPrograms,
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
-            const SizedBox(height: 32),
-            const Text(
-              '--- PROGRAM CONTENT BOXES ---',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-            const SizedBox(height: 8),
-            if (_programsContent.isEmpty) const Text('No program contents found.'),
-            for (var entry in _programsContent.entries)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Program ID: ${entry.key}',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(entry.value.toString()),
-                  ],
+            for (var program in _myPrograms)
+              Card(
+                margin: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: SelectableText(
+                    _formatJson(program),
+                    style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
+                  ),
                 ),
               ),
             const SizedBox(height: 24),
-            Center(
-              child: ElevatedButton(
-                onPressed: () {
-                  context.read<NavigationViewModel>().selectBottomNavIndex(1);
-                  context.go('/teachings');
-                },
-                child: const Text('Go to Teachings'),
-              ),
+            Text(
+              l10n.programContentDetails,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
+            const SizedBox(height: 8),
+            if (_programsContent.isEmpty)
+              Text(
+                l10n.noProgramContentFound,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            for (var entry in _programsContent.entries)
+              Card(
+                margin: const EdgeInsets.symmetric(vertical: 8.0),
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'ID: ${entry.key}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const Divider(),
+                      SelectableText(
+                        _formatJson(entry.value),
+                        style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
         ),
       ),

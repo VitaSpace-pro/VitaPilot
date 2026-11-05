@@ -10,11 +10,18 @@ class SettingsViewModel extends ChangeNotifier {
   bool _isSyncing = false;
   String _syncResult = '';
   
-  final SupabaseSyncRepository _syncRepository = SupabaseSyncRepository();
+  final SupabaseSyncRepository? _syncRepoOverride;
   final FitnessRepository _fitnessRepository;
   final LocalStorageService _localStorageService;
 
-  SettingsViewModel(this._fitnessRepository, this._localStorageService) {
+  SupabaseSyncRepository get _syncRepository =>
+      _syncRepoOverride ?? SupabaseSyncRepository();
+
+  SettingsViewModel(
+    this._fitnessRepository,
+    this._localStorageService, {
+    SupabaseSyncRepository? syncRepository,
+  }) : _syncRepoOverride = syncRepository {
     final savedLang = _localStorageService.getContentLanguage();
     if (savedLang != null) {
       _locale = Locale(savedLang);

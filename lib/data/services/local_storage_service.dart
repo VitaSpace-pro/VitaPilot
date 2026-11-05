@@ -89,6 +89,16 @@ class LocalStorageService {
     await box.put(programId, jsonEncode(programData));
   }
 
+  Future<void> updateProgramStatus(String programId, String executionStatus) async {
+    final box = Hive.box<String>(myProgramsBoxName);
+    final raw = box.get(programId);
+    if (raw != null) {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      map['execution_status'] = executionStatus;
+      await box.put(programId, jsonEncode(map));
+    }
+  }
+
   List<Map<String, dynamic>> getMyPrograms() {
     final box = Hive.box<String>(myProgramsBoxName);
     return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();

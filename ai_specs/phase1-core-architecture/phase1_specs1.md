@@ -22,12 +22,20 @@ The data and structural hierarchy of the SuperApp is defined as follows:
 3. **Transformation Programs:** The actual product sold to the user.
    - **Permanent Programs (ImprovProgram):** Have an objective, a plan composed of repetitive habits, one-time activities, and metrics/self-evaluations for tracking.
    - **Temporal Programs (ImprovPath):** Project-like plans with a start and end date, a main objective, partial goals, repetitive habits, one-time activities, metrics, and self-evaluations.
-4. **Habits & Activities:** Granular actions the user must take. These are mapped to the program's level (Level 1: Beginner, up to Level 5: God).
+4. **Habits & Activities:** Granular actions the user must take. These are mapped to the program's level (Level 1: Beginner, level 2: intermediate, level 3: advanced, level 4: master, Level 5: God).
 
 ## 4. Core Navigation Layout
 Because Vita-Pilot is a SuperApp containing multiple sub-apps, navigation is split into two main axes:
 
-- **Lateral Menu (Sidebar):** Used to switch between the active Dimension/Sub-App (e.g., switching from Vita-Mental to Vita-Fitness). Selecting a dimension here changes the context of the entire app. **Settings** (Profile, language, theme, notifications, etc.) is also accessed from this lateral menu, rather than being a module inside the sub-apps.
+- **Lateral Menu (Sidebar):** Used to switch between the active Dimension/Sub-App (e.g., switching from Vita-Mental to Vita-Fitness); Selecting a dimension here changes the context of the entire app. The lateral menu should have this options:
+ **Vita-Mental**: To switch to the SubApp focused on mental development.
+ **Vita-Fitness**: To switch to the SubApp focused on physical development.
+ **An horizontal Divider**
+ **Add new program**: To download and activate a purchased program or a free program from the store.
+ **Settings** (Profile, language, theme, notifications, etc.) is also accessed from this lateral menu, rather than being a module inside the sub-apps.
+ **Adquire Programs or Modules**: To explore which other programs or modules are available in vitaSpace, to buy them.
+
+
 - **Bottom Navigation Bar:** Changes dynamically based on the Dimension selected in the lateral menu. It provides access to the general modules of that specific Sub-App (e.g., Dashboard, Teachings, Practices, Progress).
 
 ## 5. General Modules (Shared across Sub-Apps)
@@ -77,39 +85,19 @@ Most Sub-Apps will share these baseline modules/screens:
 ### 8.1. **Localization**
 The SuperApp and all its sub-apps and modules must be available in at least the following six languages: English, Spanish, Portuguese, French, Italian, and German. All localization strings must be available within the SuperApp and all sub-apps, even if specific user content has not yet been received.
 
-
-### 8.2. **Lateral Menu**
-At the botton, after the horizontal divider, add an option to see notifications that will be sent from a server. In this phase onlycreate the screen with title "Notifications" with a message "Coming Soon".
-
-At the botton, after the horizontal divider, add an icon with name "Adquire Programs or Modules", which function is to let users to make in-app purchase of new programs or new modules; when the user touches over that icon, a new window should appear to show the available programs or modules for purchase. In this phase onlycreate the screen with title "New Programs and Modules" with a message "Coming Soon".
-
-The order of the options below the horizontal divider should be:
-Notifications, settings, Adquire Programs or Modules
-
-When the user swipe from left to right should open the lateral menu.
-
-When the user taps the Settings icon, the following options should appear:
+### 8.2. **Settings option**
+When the user taps the Settings icon, a new screen should open with the following options:
 •	Switch between dark mode and light mode.
 •	Option to change the language:
 •	Edit profile: first name, last name, gender, age, weight, height, password change (changing the email address should not be allowed); city, and change of distance and temperature units.
+•	Notifications
 •	Include Privacy Policy.
 •	Include Disclaimers and Terms of Use.
 •	Submit suggestions –> A form should appear with 3 questions and 3 text input fields for responses.
 
-
-### 8.3. **aditional modules**
-
-From the SuperApp Vita-Pilot, using the "Acquire Programs or Modules" option in the lateral menu, users can purchase and activate additional modules to track progress on habits, activities or excercises related to their specific goals; The additional tracking modules are all related to make measures that help to determine if a main goal of an improvement program has been achieved; In order to implement this feature, a data structure is required to identify whether each tracking module has been purchased, its activation status, and the improvement program to which it belongs.
+### 8.3. **Adquire Programs Or Modules**
+From the SuperApp Vita-Pilot, using the "Acquire Programs or Modules" option in the lateral menu, users can purchase and activate other improvement programs or modules to track progress on habits or activities or excercises related to their specific goals; The additional tracking modules are all related to make measures that help to determine if a main goal of an improvement program has been achieved; In order to implement this feature, a data structure is required to identify whether each tracking module has been purchased, its activation status, and the improvement program to which it belongs.
 
 
-### 9. Summary about the features already built until Sept 14th: **
-This is a context on the Super App we are building together:
-
-Vita-Pilot is a comprehensive, multi-dimensional self-improvement and wellbeing Super App.
-
-We are currently building it with a highly modular, scalable architecture in Flutter (with a future Supabase backend) to seamlessly house its distinct sub-applications or "Dimensions":
-
-🧠 Vita-Mental: Focused on mindset, psychology, and mental health. It includes features for daily teachings (quotes, mindfulness videos, cognitive exercises), tracking practices like morning meditation, and monitoring mental progress (like mood/stress logs and anxiety check-ins).
-🏃‍♂️ Vita-Fitness: Focused on physical health, exercise, and training. It handles active improvement paths (like "30 Days to 5K"), physical practices, and visualizes fitness progress and workout completions.
-The app relies on a brilliant shared container architecture (SharedModuleContainer, DynamicBottomNav, LateralMenu) that allows the UI to dynamically swap its entire context, colors, and layout depending on which Dimension the user is currently navigating. And most recently, we've rigorously set it up to be fully localized into 6 different languages from the ground up!
-
+## 9. Summary of the progress:
+All the requirements, specifications, and designs for Phase 1 (Core Architecture) of the Vita-Pilot SuperApp have been reviewed, analyzed, and processed. All the code of phase1_specs1 was done, tested and is working correctly.

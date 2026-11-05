@@ -79,6 +79,14 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(),
 
+          // View Downloaded Programs
+          ListTile(
+            leading: const Icon(Icons.folder_special_outlined),
+            title: Text(l10n.viewDownloadedPrograms),
+            onTap: () => context.push('/downloaded_content'),
+          ),
+          const Divider(),
+
           // Simulate Supabase Download
           // MOVED: Relocated to AddNewProgramScreen as "Download a Program"
           // ListTile(

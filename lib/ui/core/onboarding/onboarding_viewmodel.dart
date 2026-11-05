@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vita_pilot/data/services/local_storage_service.dart';
 import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
+import 'package:vita_pilot/domain/models/execution_status.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
   final LocalStorageService _localStorageService;
@@ -55,26 +56,44 @@ class OnboardingViewModel extends ChangeNotifier {
       if (rpcResponse != null && rpcResponse['success'] == true) {
         // 3. Download the program content
         Map<String, dynamic> programData = {};
+        String dimension = 'fitness';
+        int dimensionId = 2;
+        String executionStatus = ExecutionStatus.active.name;
         
         final lang = _localStorageService.getContentLanguage() ?? 'en';
         final syncRepo = SupabaseSyncRepository();
         
         if (itemType == 'catalog_fitness_programs') {
+          dimension = 'fitness';
+          dimensionId = 2;
           final program = await syncRepo.fetchSingleFitnessProgram(itemId, lang);
-          if (program != null) programData = program.toJson();
+          if (program != null) {
+            final activeProgram = program.copyWith(
+              executionStatus: ExecutionStatus.active,
+              startDate: DateTime.now(),
+            );
+            programData = activeProgram.toJson();
+          }
         } else if (itemType == 'catalog_improv_programs') {
+          dimension = 'mental';
+          dimensionId = 1;
           final program = await syncRepo.fetchSingleImprovProgram(itemId, lang);
           if (program != null) programData = program.toJson();
         } else if (itemType == 'catalog_improv_paths') {
+          dimension = 'mental';
+          dimensionId = 1;
           final path = await syncRepo.fetchSingleImprovPath(itemId, lang);
           if (path != null) programData = path.toJson();
         }
 
-        // 4. Save to Local Storage
+        // 4. Save to Local Storage with dimension and execution status
         await _localStorageService.saveMyProgram(itemId, {
           'id': itemId,
+          'dimension': dimension,
+          'dimension_id': dimensionId,
           'item_type': itemType,
           'title': programData['name'] ?? 'Downloaded Program',
+          'execution_status': executionStatus,
         });
         await _localStorageService.saveProgramContent(itemId, programData);
         await _localStorageService.setHasCompletedOnboarding(true);
@@ -98,6 +117,5 @@ class OnboardingViewModel extends ChangeNotifier {
 
   Future<void> skipOnboarding() async {
     await _localStorageService.setHasCompletedOnboarding(true);
-    notifyListeners();
   }
 }

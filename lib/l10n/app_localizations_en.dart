@@ -322,4 +322,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadProgram => 'Download a Program';
+
+  @override
+  String get activateYourProgram => 'Activate Your Program';
+
+  @override
+  String get activateProgramSubtitle =>
+      'Enter your email and activation code to download your personalized transformation program.';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get activationCode => 'Activation Code';
+
+  @override
+  String get activateAndDownload => 'Activate and Download';
+
+  @override
+  String get invalidCodeOrEmail => 'Invalid code or email.';
+
+  @override
+  String get codeAlreadyRedeemed => 'This code has already been redeemed.';
+
+  @override
+  String get programActivatedSuccess =>
+      'Program activated and downloaded successfully!';
+
+  @override
+  String get viewProgram => 'View Program';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get viewDownloadedPrograms => 'View Downloaded Programs';
+
+  @override
+  String get noDownloadedPrograms => 'No downloaded programs found.';
+
+  @override
+  String get downloadedProgramsSummary => 'Downloaded Programs Summary';
+
+  @override
+  String get programContentDetails => 'Program Content Details';
+
+  @override
+  String get noProgramContentFound => 'No program content found.';
 }

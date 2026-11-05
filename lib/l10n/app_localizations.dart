@@ -717,6 +717,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download a Program'**
   String get downloadProgram;
+
+  /// No description provided for @activateYourProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate Your Program'**
+  String get activateYourProgram;
+
+  /// No description provided for @activateProgramSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and activation code to download your personalized transformation program.'**
+  String get activateProgramSubtitle;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @activationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Activation Code'**
+  String get activationCode;
+
+  /// No description provided for @activateAndDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate and Download'**
+  String get activateAndDownload;
+
+  /// No description provided for @invalidCodeOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid code or email.'**
+  String get invalidCodeOrEmail;
+
+  /// No description provided for @codeAlreadyRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has already been redeemed.'**
+  String get codeAlreadyRedeemed;
+
+  /// No description provided for @programActivatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Program activated and downloaded successfully!'**
+  String get programActivatedSuccess;
+
+  /// No description provided for @viewProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'View Program'**
+  String get viewProgram;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @viewDownloadedPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'View Downloaded Programs'**
+  String get viewDownloadedPrograms;
+
+  /// No description provided for @noDownloadedPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'No downloaded programs found.'**
+  String get noDownloadedPrograms;
+
+  /// No description provided for @downloadedProgramsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded Programs Summary'**
+  String get downloadedProgramsSummary;
+
+  /// No description provided for @programContentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Program Content Details'**
+  String get programContentDetails;
+
+  /// No description provided for @noProgramContentFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No program content found.'**
+  String get noProgramContentFound;
 }
 
 class _AppLocalizationsDelegate

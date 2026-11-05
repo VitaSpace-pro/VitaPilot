@@ -319,4 +319,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get downloadProgram => 'Baixar um programa';
+
+  @override
+  String get activateYourProgram => 'Ative o seu programa';
+
+  @override
+  String get activateProgramSubtitle =>
+      'Insira seu e-mail e código de ativação para baixar seu programa de transformação personalizado.';
+
+  @override
+  String get emailAddress => 'Endereço de e-mail';
+
+  @override
+  String get activationCode => 'Código de ativação';
+
+  @override
+  String get activateAndDownload => 'Ativar e baixar';
+
+  @override
+  String get invalidCodeOrEmail => 'Código ou e-mail inválido.';
+
+  @override
+  String get codeAlreadyRedeemed => 'Este código já foi resgatado.';
+
+  @override
+  String get programActivatedSuccess =>
+      'Programa ativado e baixado com sucesso!';
+
+  @override
+  String get viewProgram => 'Ver programa';
+
+  @override
+  String get close => 'Fechar';
+
+  @override
+  String get viewDownloadedPrograms => 'Ver programas baixados';
+
+  @override
+  String get noDownloadedPrograms => 'Nenhum programa baixado encontrado.';
+
+  @override
+  String get downloadedProgramsSummary => 'Resumo dos programas baixados';
+
+  @override
+  String get programContentDetails => 'Detalhes do conteúdo do programa';
+
+  @override
+  String get noProgramContentFound => 'Nenhum conteúdo do programa encontrado.';
 }

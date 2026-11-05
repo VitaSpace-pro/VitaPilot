@@ -36,7 +36,9 @@ class VitaFitnessViewModel extends ChangeNotifier {
 
   void _initPrograms() {
     final allPrograms = _fitnessRepository.getLocalFitnessPrograms();
-    _activePrograms = allPrograms.where((p) => p.executionStatus == ExecutionStatus.active).toList();
+    _activePrograms = allPrograms.where((p) => 
+        p.executionStatus == ExecutionStatus.active || p.executionStatus == null
+    ).toList();
   }
 
   void loadActivePrograms() {
