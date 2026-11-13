@@ -75,6 +75,7 @@ class AddNewProgramViewModel extends ChangeNotifier {
 
       final itemId = codeResponse['item_id'].toString();
       final itemType = codeResponse['item_type'] as String;
+      final acquisitionType = codeResponse['acquisition_type'] as String? ?? 'purchased';
 
       // 2. Redeem the code via test_redeem_code RPC if still pending
       if (status == 'pending') {
@@ -94,18 +95,20 @@ class AddNewProgramViewModel extends ChangeNotifier {
 
       // 3. Download the specific program and set executionStatus to active
       if (itemType == 'catalog_fitness_programs') {
-        final program = await _syncRepo.fetchSingleFitnessProgram(itemId, 'en');
-        if (program != null) {
+        final rawMap = await _syncRepo.fetchSingleFitnessProgramRaw(itemId);
+        if (rawMap != null) {
+          final currentLang = _localStorageService.getContentLanguage() ?? 'en';
+          final program = SupabaseSyncRepository.parseFitnessProgramFromRaw(rawMap, currentLang);
           final activeProgram = program.copyWith(
             executionStatus: ExecutionStatus.active,
             startDate: DateTime.now(),
           );
           _activatedProgram = activeProgram;
 
-          // Save to FitnessRepository for instant display in Vita-Fitness
-          final current = _fitnessRepository.getLocalFitnessPrograms();
-          final updated = current.where((p) => p.id != activeProgram.id).toList()..add(activeProgram);
-          await _fitnessRepository.saveFitnessPrograms(updated);
+          // Save raw program to FitnessRepository for offline-first multi-language switching
+          final currentRaw = _localStorageService.getRawFitnessPrograms();
+          final updatedRaw = currentRaw.where((p) => p['id'].toString() != itemId).toList()..add(rawMap);
+          await _fitnessRepository.saveRawFitnessPrograms(updatedRaw);
 
           // Save offline content copy with dimension and execution status
           await _localStorageService.saveMyProgram(itemId, {
@@ -115,6 +118,7 @@ class AddNewProgramViewModel extends ChangeNotifier {
             'item_type': itemType,
             'title': activeProgram.name,
             'execution_status': activeProgram.executionStatus?.name ?? 'active',
+            'acquisition_type': acquisitionType,
           });
           await _localStorageService.saveProgramContent(itemId, activeProgram.toJson());
         }

@@ -28,6 +28,9 @@ class FakeLocalStorageService extends LocalStorageService {
   String? getContentLanguage() => 'en';
 
   @override
+  bool getPromotionsEnabled() => true;
+
+  @override
   Future<void> updateProgramStatus(String programId, String executionStatus) async {
     final index = fakePrograms.indexWhere((p) => p['id'] == programId);
     if (index != -1) {

@@ -108,5 +108,11 @@
     "noDownloadedPrograms": "Nessun programma scaricato trovato.",
     "downloadedProgramsSummary": "Riepilogo programmi scaricati",
     "programContentDetails": "Dettagli contenuto del programma",
-    "noProgramContentFound": "Nessun contenuto del programma trovato."
+    "noProgramContentFound": "Nessun contenuto del programma trovato.",
+    "promotionsSettingsTitle": "Promozioni dei programmi",
+    "promotionsSettingsSubtitle": "Mostra annunci e consigli per nuovi programmi",
+    "promotionsDiscoverButton": "Scopri",
+    "promotionsDismissTooltip": "Chiudi promozione",
+    "promotionsFeaturedTag": "Programma in Evidenza",
+    "promotionsLockedSubtitle": "Disponibile dopo l'acquisto del tuo primo programma"
 }

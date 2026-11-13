@@ -116,5 +116,11 @@
     "noDownloadedPrograms": "Keine heruntergeladenen Programme gefunden.",
     "downloadedProgramsSummary": "Übersicht heruntergeladener Programme",
     "programContentDetails": "Details zum Programminhalt",
-    "noProgramContentFound": "Kein Programminhalt gefunden."
+    "noProgramContentFound": "Kein Programminhalt gefunden.",
+    "promotionsSettingsTitle": "Programmaktionen",
+    "promotionsSettingsSubtitle": "Anzeigen und Empfehlungen für neue Programme anzeigen",
+    "promotionsDiscoverButton": "Entdecken",
+    "promotionsDismissTooltip": "Aktion schließen",
+    "promotionsFeaturedTag": "Empfohlenes Programm",
+    "promotionsLockedSubtitle": "Verfügbar nach dem Kauf Ihres ersten Programms"
 }

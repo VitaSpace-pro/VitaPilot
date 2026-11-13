@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vita_pilot/domain/models/dimension.dart';
 import 'package:vita_pilot/domain/models/category.dart';
@@ -65,7 +66,7 @@ class SupabaseSyncRepository {
     }
   }
 
-  Future<FitnessProgram?> fetchSingleFitnessProgram(String id, String lang) async {
+  Future<Map<String, dynamic>?> fetchSingleFitnessProgramRaw(String id) async {
     try {
       final response = await _client.from('catalog_fitness_programs').select(
         '*, fitness_program_translations(*), '
@@ -76,16 +77,29 @@ class SupabaseSyncRepository {
         'habits(*, habit_translations(*))'
       ).eq('id', id).maybeSingle();
 
-      if (response == null) return null;
-      final rowMap = response;
-      _mapFitnessProgram(rowMap, lang);
-      return FitnessProgram.fromJson(rowMap);
+      return response;
     } catch (e) {
-      throw Exception('Error fetching single fitness program: $e');
+      throw Exception('Error fetching single fitness program raw: $e');
     }
   }
 
+  static FitnessProgram parseFitnessProgramFromRaw(Map<String, dynamic> rawMap, String lang) {
+    final copy = jsonDecode(jsonEncode(rawMap)) as Map<String, dynamic>;
+    _mapFitnessProgramStatic(copy, lang);
+    return FitnessProgram.fromJson(copy);
+  }
+
+  Future<FitnessProgram?> fetchSingleFitnessProgram(String id, String lang) async {
+    final raw = await fetchSingleFitnessProgramRaw(id);
+    if (raw == null) return null;
+    return parseFitnessProgramFromRaw(raw, lang);
+  }
+
   void _mapFitnessProgram(Map<String, dynamic> rowMap, String lang) {
+    _mapFitnessProgramStatic(rowMap, lang);
+  }
+
+  static void _mapFitnessProgramStatic(Map<String, dynamic> rowMap, String lang) {
     flattenTranslation(rowMap, 'fitness_program_translations', ['name', 'level', 'main_goal', 'intermediate_goals'], lang);
     
     flattenTranslationList(rowMap['activities'] as List<dynamic>? ?? [], 'activity_translations', ['name', 'description'], lang);
@@ -111,13 +125,17 @@ class SupabaseSyncRepository {
     for (var plan in workoutPlans) {
       final planMap = plan as Map<String, dynamic>;
       flattenTranslation(planMap, 'workout_plan_translations', ['name'], lang);
-      _flattenWorkouts(planMap['workouts'] as List<dynamic>? ?? [], lang);
+      _flattenWorkoutsStatic(planMap['workouts'] as List<dynamic>? ?? [], lang);
     }
 
-    _flattenWorkouts(rowMap['workouts'] as List<dynamic>? ?? [], lang);
+    _flattenWorkoutsStatic(rowMap['workouts'] as List<dynamic>? ?? [], lang);
   }
 
   void _flattenWorkouts(List<dynamic> workouts, String lang) {
+    _flattenWorkoutsStatic(workouts, lang);
+  }
+
+  static void _flattenWorkoutsStatic(List<dynamic> workouts, String lang) {
     for (var w in workouts) {
       final wMap = w as Map<String, dynamic>;
       flattenTranslation(wMap, 'workout_translations', ['name'], lang);

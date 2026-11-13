@@ -108,5 +108,11 @@
     "noDownloadedPrograms": "Nenhum programa baixado encontrado.",
     "downloadedProgramsSummary": "Resumo dos programas baixados",
     "programContentDetails": "Detalhes do conteúdo do programa",
-    "noProgramContentFound": "Nenhum conteúdo do programa encontrado."
+    "noProgramContentFound": "Nenhum conteúdo do programa encontrado.",
+    "promotionsSettingsTitle": "Promoções de programas",
+    "promotionsSettingsSubtitle": "Mostrar anúncios e recomendações de novos programas",
+    "promotionsDiscoverButton": "Descobrir",
+    "promotionsDismissTooltip": "Dispensar promoção",
+    "promotionsFeaturedTag": "Programa em Destaque",
+    "promotionsLockedSubtitle": "Disponível após comprar seu primeiro programa"
 }

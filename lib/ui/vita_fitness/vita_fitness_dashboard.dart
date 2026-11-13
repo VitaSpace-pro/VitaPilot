@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/ui/shared/shared_module_container.dart';
 import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
+import 'package:vita_pilot/ui/core/widgets/promotion_banner_card.dart';
 
 class VitaFitnessDashboard extends StatelessWidget {
   const VitaFitnessDashboard({super.key});
@@ -16,6 +17,7 @@ class VitaFitnessDashboard extends StatelessWidget {
     return SharedModuleContainer(
       title: l10n.dashboard,
       children: [
+        const PromotionBannerCard(dimensionId: 2),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16.0),

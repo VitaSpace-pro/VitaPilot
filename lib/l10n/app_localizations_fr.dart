@@ -366,4 +366,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noProgramContentFound => 'Aucun contenu de programme trouvé.';
+
+  @override
+  String get promotionsSettingsTitle => 'Promotions de programmes';
+
+  @override
+  String get promotionsSettingsSubtitle =>
+      'Afficher des annonces et recommandations pour de nouveaux programmes';
+
+  @override
+  String get promotionsDiscoverButton => 'Découvrir';
+
+  @override
+  String get promotionsDismissTooltip => 'Ignorer la promotion';
+
+  @override
+  String get promotionsFeaturedTag => 'Programme en Vedette';
+
+  @override
+  String get promotionsLockedSubtitle =>
+      'Disponible après l\'achat de votre premier programme';
 }

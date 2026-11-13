@@ -7,6 +7,8 @@ class LocalStorageService {
   static const String trackingLogsBoxName = 'tracking_logs_box';
   static const String userUserTrackingModulesBoxName = 'user_tracking_modules_box';
   static const String myProgramsBoxName = 'my_programs_box';
+  static const String promotionsBoxName = 'promotions_box';
+  static const String fitnessProgramsRawBoxName = 'fitness_programs_raw_box';
 
   Future<void> init() async {
     await Hive.initFlutter();
@@ -15,6 +17,8 @@ class LocalStorageService {
     await Hive.openBox<String>(trackingLogsBoxName);
     await Hive.openBox<String>(userUserTrackingModulesBoxName);
     await Hive.openBox<String>(myProgramsBoxName);
+    await Hive.openBox<String>(promotionsBoxName);
+    await Hive.openBox<String>(fitnessProgramsRawBoxName);
   }
 
   Future<void> saveTrackingLog(Map<String, dynamic> logEntry) async {
@@ -34,12 +38,37 @@ class LocalStorageService {
   }
 
   List<Map<String, dynamic>> getFitnessPrograms() {
+    if (!Hive.isBoxOpen(fitnessProgramsBoxName)) return [];
     final box = Hive.box<String>(fitnessProgramsBoxName);
     return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();
   }
 
   Future<void> clearFitnessPrograms() async {
+    if (!Hive.isBoxOpen(fitnessProgramsBoxName)) return;
     final box = Hive.box<String>(fitnessProgramsBoxName);
+    await box.clear();
+  }
+
+  Future<void> saveRawFitnessPrograms(List<Map<String, dynamic>> rawPrograms) async {
+    if (!Hive.isBoxOpen(fitnessProgramsRawBoxName)) return;
+    final box = Hive.box<String>(fitnessProgramsRawBoxName);
+    await box.clear();
+
+    final Map<String, String> entries = {
+      for (var p in rawPrograms) p['id'].toString(): jsonEncode(p)
+    };
+    await box.putAll(entries);
+  }
+
+  List<Map<String, dynamic>> getRawFitnessPrograms() {
+    if (!Hive.isBoxOpen(fitnessProgramsRawBoxName)) return [];
+    final box = Hive.box<String>(fitnessProgramsRawBoxName);
+    return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();
+  }
+
+  Future<void> clearRawFitnessPrograms() async {
+    if (!Hive.isBoxOpen(fitnessProgramsRawBoxName)) return;
+    final box = Hive.box<String>(fitnessProgramsRawBoxName);
     await box.clear();
   }
 
@@ -100,8 +129,14 @@ class LocalStorageService {
   }
 
   List<Map<String, dynamic>> getMyPrograms() {
+    if (!Hive.isBoxOpen(myProgramsBoxName)) return [];
     final box = Hive.box<String>(myProgramsBoxName);
     return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();
+  }
+
+  bool hasPurchasedPrograms() {
+    final programs = getMyPrograms();
+    return programs.any((p) => p['acquisition_type'] == 'purchased');
   }
 
   Future<void> saveProgramContent(String programId, Map<String, dynamic> contentData) async {
@@ -118,5 +153,47 @@ class LocalStorageService {
       return jsonDecode(str) as Map<String, dynamic>;
     }
     return null;
+  }
+
+  Future<void> savePromotions(List<Map<String, dynamic>> promotions) async {
+    final box = Hive.box<String>(promotionsBoxName);
+    await box.clear();
+
+    final Map<String, String> entries = {
+      for (var p in promotions) p['id'].toString(): jsonEncode(p)
+    };
+    await box.putAll(entries);
+  }
+
+  List<Map<String, dynamic>> getCachedPromotions() {
+    if (!Hive.isBoxOpen(promotionsBoxName)) return [];
+    final box = Hive.box<String>(promotionsBoxName);
+    return box.values.map((str) => jsonDecode(str) as Map<String, dynamic>).toList();
+  }
+
+  List<Map<String, dynamic>> getCachedPromotionsByDimension(int dimensionId) {
+    return getCachedPromotions()
+        .where((p) => p['dimension_id'] == dimensionId)
+        .toList();
+  }
+
+  Future<void> clearPromotions() async {
+    if (!Hive.isBoxOpen(promotionsBoxName)) return;
+    final box = Hive.box<String>(promotionsBoxName);
+    await box.clear();
+  }
+
+  Future<void> savePromotionsEnabled(bool enabled) async {
+    if (!Hive.isBoxOpen(settingsBoxName)) return;
+    final box = Hive.box<String>(settingsBoxName);
+    await box.put('promotions_enabled', enabled ? 'true' : 'false');
+  }
+
+  bool getPromotionsEnabled() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return true;
+    final box = Hive.box<String>(settingsBoxName);
+    final val = box.get('promotions_enabled');
+    if (val == null) return true; // Enabled by default
+    return val == 'true';
   }
 }

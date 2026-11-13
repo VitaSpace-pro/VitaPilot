@@ -48,6 +48,28 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(),
 
+          // Program Promotions Opt-in/Opt-out Toggle
+          SwitchListTile(
+            title: Text(l10n.promotionsSettingsTitle),
+            subtitle: Text(
+              settingsViewModel.canDisablePromotions
+                  ? l10n.promotionsSettingsSubtitle
+                  : l10n.promotionsLockedSubtitle,
+            ),
+            value: settingsViewModel.canDisablePromotions
+                ? settingsViewModel.promotionsEnabled
+                : true,
+            onChanged: settingsViewModel.canDisablePromotions
+                ? (bool value) => settingsViewModel.setPromotionsEnabled(value)
+                : null,
+            secondary: Icon(
+              settingsViewModel.canDisablePromotions
+                  ? Icons.campaign
+                  : Icons.lock_outline,
+            ),
+          ),
+          const Divider(),
+
           // Edit Profile Section
           ListTile(
             leading: const Icon(Icons.person),

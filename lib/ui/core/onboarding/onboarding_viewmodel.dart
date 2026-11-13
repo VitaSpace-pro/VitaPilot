@@ -46,6 +46,7 @@ class OnboardingViewModel extends ChangeNotifier {
 
       final itemId = codeResponse['item_id'].toString();
       final itemType = codeResponse['item_type'] as String;
+      final acquisitionType = codeResponse['acquisition_type'] as String? ?? 'purchased';
 
       // 2. Call the test_redeem_code RPC
       final rpcResponse = await _supabase.rpc('test_redeem_code', params: {
@@ -94,6 +95,7 @@ class OnboardingViewModel extends ChangeNotifier {
           'item_type': itemType,
           'title': programData['name'] ?? 'Downloaded Program',
           'execution_status': executionStatus,
+          'acquisition_type': acquisitionType,
         });
         await _localStorageService.saveProgramContent(itemId, programData);
         await _localStorageService.setHasCompletedOnboarding(true);

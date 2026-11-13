@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/ui/shared/shared_module_container.dart';
+import 'package:vita_pilot/ui/core/widgets/promotion_banner_card.dart';
 
 class VitaMentalDashboard extends StatelessWidget {
   const VitaMentalDashboard({super.key});
@@ -11,6 +12,7 @@ class VitaMentalDashboard extends StatelessWidget {
     return SharedModuleContainer(
       title: l10n.dashboard,
       children: [
+        const PromotionBannerCard(dimensionId: 1),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16.0),

@@ -807,6 +807,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No program content found.'**
   String get noProgramContentFound;
+
+  /// No description provided for @promotionsSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Program Promotions'**
+  String get promotionsSettingsTitle;
+
+  /// No description provided for @promotionsSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show advertisements and recommendations for new programs'**
+  String get promotionsSettingsSubtitle;
+
+  /// No description provided for @promotionsDiscoverButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get promotionsDiscoverButton;
+
+  /// No description provided for @promotionsDismissTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss promotion'**
+  String get promotionsDismissTooltip;
+
+  /// No description provided for @promotionsFeaturedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Program'**
+  String get promotionsFeaturedTag;
+
+  /// No description provided for @promotionsLockedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after purchasing your first program'**
+  String get promotionsLockedSubtitle;
 }
 
 class _AppLocalizationsDelegate

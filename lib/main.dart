@@ -8,6 +8,8 @@ import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
 import 'package:vita_pilot/l10n/app_localizations.dart';
 import 'package:vita_pilot/data/services/local_storage_service.dart';
 import 'package:vita_pilot/data/repositories/fitness_repository.dart';
+import 'package:vita_pilot/data/repositories/promotions_repository.dart';
+import 'package:vita_pilot/ui/core/viewmodels/promotion_banner_viewmodel.dart';
 import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
 
 Future<void> main() async {
@@ -23,15 +25,25 @@ Future<void> main() async {
   final localStorageService = LocalStorageService();
   await localStorageService.init();
   final fitnessRepository = FitnessRepository(localStorageService);
+  final promotionsRepository = PromotionsRepository(localStorageService);
+
+  // Pull promotions on app launch if enabled (Offline-First cache)
+  if (localStorageService.getPromotionsEnabled()) {
+    promotionsRepository.fetchAndCachePromotions();
+  }
 
   runApp(
     MultiProvider(
       providers: [
         Provider<LocalStorageService>.value(value: localStorageService),
         ChangeNotifierProvider<FitnessRepository>.value(value: fitnessRepository),
+        ChangeNotifierProvider<PromotionsRepository>.value(value: promotionsRepository),
         ChangeNotifierProvider(create: (_) => NavigationViewModel()),
         ChangeNotifierProvider(create: (_) => SettingsViewModel(fitnessRepository, localStorageService)),
         ChangeNotifierProvider(create: (_) => VitaFitnessViewModel(fitnessRepository)),
+        ChangeNotifierProvider(
+          create: (_) => PromotionBannerViewModel(promotionsRepository, localStorageService),
+        ),
       ],
       child: const VitaPilotApp(),
     ),

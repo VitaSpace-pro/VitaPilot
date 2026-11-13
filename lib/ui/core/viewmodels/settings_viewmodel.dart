@@ -6,6 +6,7 @@ import 'package:vita_pilot/data/services/local_storage_service.dart';
 class SettingsViewModel extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
   Locale _locale = const Locale('en');
+  bool _promotionsEnabled = true;
   
   bool _isSyncing = false;
   String _syncResult = '';
@@ -26,10 +27,27 @@ class SettingsViewModel extends ChangeNotifier {
     if (savedLang != null) {
       _locale = Locale(savedLang);
     }
+    _promotionsEnabled = _localStorageService.getPromotionsEnabled();
   }
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
+  bool get promotionsEnabled => _promotionsEnabled;
+  bool get canDisablePromotions => _localStorageService.hasPurchasedPrograms();
+
+  Future<void> setPromotionsEnabled(bool value) async {
+    // Only users who have purchased at least one program are allowed to disable promotions
+    if (!canDisablePromotions) return;
+
+    if (_promotionsEnabled != value) {
+      _promotionsEnabled = value;
+      await _localStorageService.savePromotionsEnabled(value);
+      if (!value) {
+        await _localStorageService.clearPromotions();
+      }
+      notifyListeners();
+    }
+  }
 
   void toggleTheme() {
     _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
@@ -40,8 +58,7 @@ class SettingsViewModel extends ChangeNotifier {
     if (_locale != newLocale) {
       _locale = newLocale;
       _localStorageService.saveContentLanguage(newLocale.languageCode);
-      _fitnessRepository.clearLocalFitnessPrograms();
-      simulateSupabaseSync();
+      _fitnessRepository.reloadForLanguage(newLocale.languageCode);
       notifyListeners();
     }
   }
