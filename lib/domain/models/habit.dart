@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/localized_media_attachment.dart';
+import 'package:life_system/domain/models/localized_media_attachment.dart';
 
 part 'habit.freezed.dart';
 part 'habit.g.dart';

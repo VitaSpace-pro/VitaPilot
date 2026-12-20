@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
+import 'package:life_system/l10n/app_localizations.dart';
 
 class TermsScreen extends StatelessWidget {
   const TermsScreen({super.key});

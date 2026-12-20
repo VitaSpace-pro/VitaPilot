@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:vita_pilot/domain/models/tag.dart';
+import 'package:life_system/domain/models/tag.dart';
 
 /// Converts Supabase nested join-table tag arrays into flat [Tag] lists.
 ///

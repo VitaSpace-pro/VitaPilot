@@ -1,23 +1,23 @@
-# Specs 3: Flows and Data model for adquisition of Vita-Pilot or purchase of an improvement program
+# Specs 3: Flows and Data model for adquisition of Life System or purchase of an improvement program
 
 ## 1. Overview
-Vita-Pilot and its tranformational programs can be obtained in any App store or in the web of VitaSpace. Here are some specifications about the adquisition process:
-1. The Vita-Pilot app will be available for free download from Google Play, the Apple Store, and also in the VitaSpace website, and we will make available for free some  transformation programs (Improv-Programs, or Improv-paht or fitness-program), so the data model in Supabase needs fields to indicate whether a transformation program is free or was purchased --> this should be implemented in the user's tables, to know which transformation programs the user obtained free, or was purchased, or was given to him as a gift.  This was already implemented, adding a field named "`acquisition_type TEXT` (e.g., 'free', 'purchased', 'gifted'), to every user table (e.g.  user_improv_program, user_improv_path, user_fitness_program) in Supabase.
+Life System and its tranformational programs can be obtained in any App store or in the web of LifeSpace. Here are some specifications about the adquisition process:
+1. The Life System app will be available for free download from Google Play, the Apple Store, and also in the LifeSpace website, and we will make available for free some  transformation programs (Improv-Programs, or Improv-paht or fitness-program), so the data model in Supabase needs fields to indicate whether a transformation program is free or was purchased --> this should be implemented in the user's tables, to know which transformation programs the user obtained free, or was purchased, or was given to him as a gift.  This was already implemented, adding a field named "`acquisition_type TEXT` (e.g., 'free', 'purchased', 'gifted'), to every user table (e.g.  user_improv_program, user_improv_path, user_fitness_program) in Supabase.
 2. Currently we do not have in Supabase a table to store the users, so, we need to create one with name "End_users", with at least the following fields: UUId, first_name, last_name, user_prototype, email, password, country, language, created_at; user_prototype will be a code to help clasify the type of user.  It is like having diferent versions of the "Buyer Persona". Therefore, we need other table to have different types of BuyerPersona.
 
 
-## 2. Vita-Pilot Acquisition Process:
+## 2. Life System Acquisition Process:
 
 ### 2.1. Acquiring the app from an app store (free):
-When the user downloads the Vita-Pilot App from Google Play or Apple Store or from the VitaSpace website, and opens it for the first time, it will contain only a few free motivational cards. Consequently, the content within each sub-app and its respective screens should appear empty, with the exception of the "Teachings" screen in Vita-Metal, which should display the motivational cards; everything else should appear blank.
+When the user downloads the Life System App from Google Play or Apple Store or from the LifeSpace website, and opens it for the first time, it will contain only a few free motivational cards. Consequently, the content within each sub-app and its respective screens should appear empty, with the exception of the "Teachings" screen in Life-Metal, which should display the motivational cards; everything else should appear blank.
 
-### 2.2. Process for purchasing an improvement program in Vita-Space:
-For the four workflows described below, the VitaSpace website requires the implementation of login, shopping cart, and payment functionalities. While this implementation will occur in a later phase, the current phase requires defining the necessary Supabase tables and their fields, as well as populating certain tables with simulated purchase data for testing purposes.
+### 2.2. Process for purchasing an improvement program in Life-Space:
+For the four workflows described below, the LifeSpace website requires the implementation of login, shopping cart, and payment functionalities. While this implementation will occur in a later phase, the current phase requires defining the necessary Supabase tables and their fields, as well as populating certain tables with simulated purchase data for testing purposes.
 
 A user may purchase an improvement program for himself or as a gift for someone else. The workflows for both scenarios are described below:
 
 **Flow 1**: User purchases one or more improvement programs for himself:
-1. The user visits the VitaSpace website, browses the site, reads about the transformation programs' features and benefits, and selects a program.
+1. The user visits the LifeSpace website, browses the site, reads about the transformation programs' features and benefits, and selects a program.
 2. The user clicks "Buy for myself." A questionnaire appears to identify the end-user's characteristics (determining the user prototype and enabling personalization based on the responses). The user is asked to provide their email address to receive the program activation code.
 3. The user completes the payment (if not already logged in, an account is created). The system stores the following data in the `End_Users` table in Supabase: first name, last name, email, end-user prototype code, and the ID of the purchased program.
 4. An activation code for the purchased program is also generated and saved in the respective table `user_improv_program`, `user_improv_path`, or `user_fitness_program`,or in the `activation_codes` table; the `acquisition_type` field ("purchased") must also be stored in the respective table (`user_improv_program`, `user_improv_path`, or `user_fitness_program`).
@@ -26,7 +26,7 @@ A user may purchase an improvement program for himself or as a gift for someone 
 This same Flow 1 applies in the following cases: a user makes a purchase for himself for the first time (when he does not yet have an account) and when the same  user makes a purchase for himself on subsequent occasions (when he already have an account).
 
 **Flow 2**: User purchases one or more improvement programs for another person:
-1. The user visits the VitaSpace website, browses, reads about the transformation programs' features and benefits, and selects a program.
+1. The user visits the LifeSpace website, browses, reads about the transformation programs' features and benefits, and selects a program.
 2. The user clicks "Buy as a gift" --> a questionnaire appears to identify the end user's characteristics (to determine the user profile/prototype and offer personalization based on the questionnaire responses); the end user's email is requested, with a notification stating it will be used to send him the program activation code.
 3. The user makes the payment (if the user was not logged in, an account is created); the system stores the logged-in user's email, password, and purchased program ID in the Supabase "Buyers" table. Additionally, the system stores the end user's first name, last name, email (using the end user's email address), end user profile/prototype code, and purchased program ID in the "end_users" table.
 4. An activation code for the purchased program is also generated and saved in the respective table `user_improv_program`, `user_improv_path`, or `user_fitness_program` , or in the `activation_codes` table. The acquisition type field (gifted) must also be stored in the corresponding table: “user_improv_program,” “user_improv_path,” or “user_fitness_program.”

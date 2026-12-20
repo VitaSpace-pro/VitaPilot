@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = vita_pilot
+PRODUCT_NAME = life_system
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.vitaspace.vitaPilot
+PRODUCT_BUNDLE_IDENTIFIER = com.buona.lifeSystem
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.vitaspace. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.buona. All rights reserved.

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/domain/models/dimension.dart';
+import 'package:life_system/domain/models/dimension.dart';
 
 class NavigationViewModel extends ChangeNotifier {
   Dimension _currentDimension = const Dimension(id: 1, name: 'Mental', description: 'Mindset');

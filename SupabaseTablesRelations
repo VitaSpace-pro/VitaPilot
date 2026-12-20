@@ -1,0 +1,24 @@
+The 12 Supabase SQL DDL Scripts in supabase/ScriptsNewProject/:
+
+The exact Foreign Key (FK) constraints defined in each SQL script are:
+
+program_phases (05_create_table_program_phases.sql):
+fitness_program_id → References catalog_fitness_programs(fitness_program_id)
+training_plan_id → References training_plans(training_plan_id)
+workouts (06_create_table_workouts.sql):
+training_plan_id → References training_plans(training_plan_id)
+workout_exercises (07_create_table_workout_exercises.sql):
+workout_id → References workouts(workout_id)
+exercise_id → References exercises(exercise_id)
+exercise_sets (08_create_table_exercise_sets.sql): 
+workout_exercise_id → References workout_exercises(workout_exercise_id)
+progression_rules (09_create_table_progression_rules.sql):
+applies_to_type ('fitness_program', 'training_plan', 'workout_exercise', 'exercise') and applies_to_id
+goal_links (11_create_table_goal_links.sql):
+Links entities to goals(goal_name)
+goal_guidelines (10_create_table_goal_guidelines.sql):
+References goals(goal_name)
+safety_notes (12_create_table_safety_notes.sql):
+entity_type and entity_id targeting the program, plans, workouts, or exercises.
+
+Every link in the diagram reflects the foreign keys declared in your SQL scripts and DataModel_v3.md.

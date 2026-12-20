@@ -9,7 +9,7 @@ parent: spec.md
 
 Status: current
 
-Question: What delivery model and communication protocol should be used to display promotions for VitaSpace transformation programs in the Vita-Pilot app?
+Question: What delivery model and communication protocol should be used to display promotions for VitaSpace transformation programs in the Life System app?
 
 Answer: A pull model triggered when the app is launched, using standard HTTPS (via Supabase REST/SDK) with offline-first local caching.
 

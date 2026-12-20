@@ -1,5 +1,0 @@
-id,tracking_module_id,language_code,name,description
-1,1,es,CalorieCounter,registra calorias ingeridas
-2,1,en,[EN] CalorieCounter,[EN] registra calorias ingeridas
-3,2,es,RestLogger,registra tiempo diario de sueño
-4,2,en,[EN] RestLogger,[EN] registra tiempo diario de sueño

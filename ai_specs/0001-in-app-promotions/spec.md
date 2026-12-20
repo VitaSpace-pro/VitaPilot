@@ -5,7 +5,7 @@ title: In-App Program Promotions Banner & Delivery
 
 ## Problem
 
-Users exploring the Vita-Pilot SuperApp need visibility into other transformation programs offered by VitaSpace that they have not yet enrolled in. Currently, there is no streamlined, non-intrusive mechanism to highlight relevant unowned programs directly within each dimension's daily dashboard without requiring users to browse the catalog manually.
+Users exploring the Life System SuperApp need visibility into other transformation programs offered by VitaSpace that they have not yet enrolled in. Currently, there is no streamlined, non-intrusive mechanism to highlight relevant unowned programs directly within each dimension's daily dashboard without requiring users to browse the catalog manually.
 
 ## Proposed Outcome
 

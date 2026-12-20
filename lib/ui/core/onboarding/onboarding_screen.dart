@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vita_pilot/ui/core/onboarding/onboarding_viewmodel.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/onboarding/onboarding_viewmodel.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -31,7 +32,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         builder: (context, viewModel, child) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Welcome to Vita-Pilot'),
+              title: Text(AppLocalizations.of(context)!.welcomeToApp),
             ),
             body: Padding(
               padding: const EdgeInsets.all(24.0),

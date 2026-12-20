@@ -1,0 +1,38 @@
+La partes que se venden: Fitness Program y TrainingPlans
+En el catalogo ya se pueden ver los fitness programs, ya se pueden ver también los Training TrainingPlans en el catalogo y también los workouts
+
+Adicionar libreria de training plans / workouts
+
+- en el flujo de navegacion, en la ventana "Practices" ,
+si en el fitnessProgram hay incluidos TrainingPlans, mostrarlos, si no hay incluidos, mostrar directamente los workouts
+
+Adicionar sonido: que con Voz, al pasar al siguiente set , una voz lea lo que dice en el texto, en el idioma elegido por el usuario.  Antes de que inicie el siguiente ejercicio
+
+Al finalizar: sale mensaje de felicitación, muestra el tiempo total usado 
+y muestra las calorias total quemadas
+
+En la skill para extraer los fitness Programs: falta adicionar algunos campos (los comerciales para trainingPlan) , y corregir algunos campos (ver el .csv de cada tabla)
+
+Al bajar un workout, o training Plan o fitnes program, el correo del usuario si se ingresa en mayusculas, lo toma como inválido , se debe cambiar a lowercase y tomarlo como válido.
+
+En Fitness-practices, sale la lista de Active Fitness programs, pero falta que salga la lista de Training Plans y de Workouts; ambos con todos sus tablas y campos asociados, para permitir la ejecución y luego el logeo de que se realizaron los entrenamientos.
+
+
+Which filter UI style do you want for Phase 1 in Purchase Fitness Programs?:
+
+(Recommended) Simple Phase 1 Filter Sheet (chips + toggles + 7 PAR-Q switches + 8 joint chips + 12 clinical chips)  -- Este se implementó
+
+Falta adicionar:
+Include a custom 2D interactive Body Map + multi-step PAR-Q wizard dialog now.
+
+Falta corregirle a las tablas de fitness:
+
+
+- aumentar la cantidad de sports_disciplines
+- revisar la cantidad de metas (37 son pocas ?)
+
+
+Falta implementar las progression rules, archivo: ProgressionRulesImplementation_v6.md
+
+Falta implementar HolisticPillarsAndHabitsImplementation, archivo:HolisticPillarsAndHabitsImplementation_v6.md
+Ambos están en la ruta: C:\Users\difgo\AgentsTasks\FitnessExtraction\.agents\skills\references 

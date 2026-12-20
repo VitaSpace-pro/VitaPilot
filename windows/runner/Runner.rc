@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.vitaspace" "\0"
-            VALUE "FileDescription", "vita_pilot" "\0"
+            VALUE "CompanyName", "com.buona" "\0"
+            VALUE "FileDescription", "Life System" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "vita_pilot" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.vitaspace. All rights reserved." "\0"
-            VALUE "OriginalFilename", "vita_pilot.exe" "\0"
-            VALUE "ProductName", "vita_pilot" "\0"
+            VALUE "InternalName", "Life System" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.buona. All rights reserved." "\0"
+            VALUE "OriginalFilename", "life_system.exe" "\0"
+            VALUE "ProductName", "Life System" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

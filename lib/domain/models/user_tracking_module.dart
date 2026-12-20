@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:vita_pilot/domain/models/execution_status.dart';
+import 'package:life_system/domain/models/execution_status.dart';
 
 part 'user_tracking_module.freezed.dart';
 part 'user_tracking_module.g.dart';

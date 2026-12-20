@@ -1,0 +1,31 @@
+please trace  Why does LocalStorageService bridge so many UI screens directly instead of going only through
+Repositories 
+
+Here is what the graph trace on LocalStorageService (40 edges across 16 communities) shows:
+
+Root Cause
+
+LocalStorageService is registered globally in main.dart and manages 12 Hive boxes (programs, standalone plans, 
+sample workouts, tracking modules, tracking logs, 1RM/TM max history, settings, promotions, and discovery filters).
+ Only 2 Repositories wrap it (fitness_repository.dart and promotions_repository.dart), so when other screens need 
+ local data without a dedicated repository, they call LocalStorageService directly.
+
+Where the Direct Bypass Happens (from graph.json)
+5 ViewModels inject LocalStorageService directly:
+fitness_viewmodel.dart, purchase_fitness_discovery_viewmodel.dart, settings_viewmodel.dart, 
+add_new_program_viewmodel.dart, onboarding_viewmodel.dart.
+
+10 UI Screens (Views) read/write LocalStorageService directly inside widget methods:
+Fitness execution & prep: active_exercise.dart, workout_preparation_details.dart, fitness_exercise_execution.dart, 
+program_details_screen.dart.
+Fitness practices & logging: fitness_practices.dart (reads tracking modules in build), rest_logger_screen.dart 
+(_saveLog).
+Storefront / downloads / onboarding: purchase_fitness_programs_screen.dart, downloaded_content_screen.dart, 
+add_new_program_screen.dart, onboarding_screen.dart.
+
+Architectural Implication
+Under the Clean Architecture / MVVM rule ("UI must never access a Service directly"), these 10 screens are coupled 
+directly to Hive storage details.
+It is safe to leave working for Phase 1, but before Phase 2 (cloud sync or storage changes), 
+routing those calls through FitnessRepository, a SettingsRepository, and a TrackingLogsRepository 
+will avoid having to edit 15+ UI/ViewModel files whenever local storage changes.

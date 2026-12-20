@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vita_pilot/data/repositories/promotions_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/ui/core/viewmodels/promotion_banner_viewmodel.dart';
+import 'package:life_system/data/repositories/promotions_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/ui/core/viewmodels/promotion_banner_viewmodel.dart';
 
 class MockLocalStorageService extends LocalStorageService {
   bool enabled = true;

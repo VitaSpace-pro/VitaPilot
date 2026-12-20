@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/ui/shared/shared_module_container.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/shared/shared_module_container.dart';
 
 class TeachingsContainer extends StatelessWidget {
   const TeachingsContainer({super.key});

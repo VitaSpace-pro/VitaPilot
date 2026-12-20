@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/viewmodels/settings_viewmodel.dart';
 import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends StatelessWidget {

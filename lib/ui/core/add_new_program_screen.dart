@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vita_pilot/data/repositories/fitness_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/domain/models/dimension.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/ui/core/viewmodels/add_new_program_viewmodel.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/data/repositories/fitness_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/viewmodels/add_new_program_viewmodel.dart';
 
 class AddNewProgramScreen extends StatefulWidget {
   final AddNewProgramViewModel? viewModel;
@@ -60,15 +58,7 @@ class _AddNewProgramScreenState extends State<AddNewProgramScreen> {
             ),
             onPressed: () {
               Navigator.of(ctx).pop();
-              context.read<NavigationViewModel>().selectDimension(
-                    const Dimension(
-                      id: 2,
-                      name: 'Vita-Fitness',
-                      description: 'Physical fitness and exercise',
-                    ),
-                  );
-              context.read<NavigationViewModel>().selectBottomNavIndex(0);
-              context.go('/');
+              context.push('/downloaded_content');
             },
             child: Text(l10n.viewProgram),
           ),
@@ -203,6 +193,41 @@ class _AddNewProgramScreenState extends State<AddNewProgramScreen> {
                                   ),
                           ),
                         ),
+                        if (viewModel.isLoading) ...[
+                          const SizedBox(height: 20),
+                          if (viewModel.isDownloadingMedia) ...[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: LinearProgressIndicator(
+                                value: viewModel.downloadProgress > 0 ? viewModel.downloadProgress : null,
+                                backgroundColor: Colors.grey.shade200,
+                                color: Colors.deepPurple,
+                                minHeight: 6,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              viewModel.downloadStatus.isNotEmpty
+                                  ? '${l10n.downloadingMedia} (${viewModel.downloadStatus})'
+                                  : l10n.downloadingMedia,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.grey.shade700,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ] else ...[
+                            Text(
+                              l10n.activatingProgram,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.grey.shade700,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ],
                       ],
                     ),
                   ),

@@ -1,21 +1,28 @@
-Detalles que faltan:
-Según el programa de mejoramiento elegido por el usuario, se debe incluir el código necesario para habilitar el módulo de medición que convenga. También adicionar a cada fitness program la actividad de automedirse o autoevaluarse, y los días de offset, también una descripción de con cual modulo de tracking debe realizar la medición.
+# Specs 4: Life-Fitness - Practice Screens
+
+## 1. Screens inside Practice Screens:
+
+1. In the screen "exercise_name Execution" , 
 
 
 
-de la categoría de Improv-programs, se le enviará un cuestionario inicial para conocer su nivel actual y afinar la personalización del programa. Para cada categoría de Improv-programs, sus cuestionarios deben ser diferentes y adaptarse a las características de esa categoría. En un inicio, los cuestionarios deben estar diseñados para las siguientes categorías de Improv-programs:
-1. Improv-program, Vita-Mental
-2. Improv-program, Vita-Relations
-3. Improv-program, Vita-Health
+
+2. 
 
 
-Los cuestionarios que deben ser enviados a los usuarios al adquirir un Improv-program de las categoríasVita-Mental, Vita-Relations y Vita-Health , deben ser diseñados por un experto en cada una de esas áreas para la Vita-Pilot.  Se necesita diseñar un cuestionario que permita clasisifiar el nivel de Improv-program elegido por el usuario, para cada una de las categorías, ya sea:  Básico, Intermedio o Avanzado.
+## 2. Life System Acquisition Process:
 
-En un futuro , se planea incorporar las siguientes categorías de Improv-programs para el usuario:
-4. Improv-program, Vita-Financial
-5. Improv-program, Vita-Career
-6. Improv-program, Vita-Spiritual
-7. Improv-program, Vita-Creativity
-8. Improv-program, Vita-Entrepreneur
+### 2.1. Acquiring the app from an app store (free):
 
-Entonces, los archivos con los cuestionarios de las categorías de Improv-programs que se van a implementar en esta primera fase son:
+
+### 2.2. Process for purchasing an improvement program in Life-Space:
+
+
+
+**Flow 1**: :
+1. 
+2. 
+3. 
+4. 
+5. 
+

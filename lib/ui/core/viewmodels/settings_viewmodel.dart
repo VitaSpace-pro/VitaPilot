@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
-import 'package:vita_pilot/data/repositories/fitness_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
+import 'package:life_system/data/repositories/supabase_sync_repository.dart';
+import 'package:life_system/data/repositories/fitness_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
 
 class SettingsViewModel extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.light;
   Locale _locale = const Locale('en');
   bool _promotionsEnabled = true;
+  double? _userWeightKg;
+  double? _userHeightCm;
+  double? _userBmi;
   
   bool _isSyncing = false;
   String _syncResult = '';
@@ -28,12 +31,39 @@ class SettingsViewModel extends ChangeNotifier {
       _locale = Locale(savedLang);
     }
     _promotionsEnabled = _localStorageService.getPromotionsEnabled();
+    _userWeightKg = _localStorageService.getSavedUserWeightKg();
+    _userHeightCm = _localStorageService.getUserHeightCm();
+    _userBmi = _localStorageService.getUserBmi() ??
+        LocalStorageService.calculateBmi(
+          weightKg: _userWeightKg,
+          heightCm: _userHeightCm,
+        );
   }
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
   bool get promotionsEnabled => _promotionsEnabled;
   bool get canDisablePromotions => _localStorageService.hasPurchasedPrograms();
+  double? get userWeightKg => _userWeightKg;
+  double? get userHeightCm => _userHeightCm;
+  double? get userBmi => _userBmi;
+
+  /// Persists the user's weight (kg), height (cm), and calculated BMI locally.
+  Future<double?> saveBodyMetrics({
+    required double weightKg,
+    required double heightCm,
+  }) async {
+    final bmi = await _localStorageService.saveUserBodyMetrics(
+      weightKg: weightKg,
+      heightCm: heightCm,
+    );
+    if (bmi == null) return null;
+    _userWeightKg = weightKg;
+    _userHeightCm = heightCm;
+    _userBmi = bmi;
+    notifyListeners();
+    return bmi;
+  }
 
   Future<void> setPromotionsEnabled(bool value) async {
     // Only users who have purchased at least one program are allowed to disable promotions
@@ -85,10 +115,11 @@ class SettingsViewModel extends ChangeNotifier {
         _syncRepository.fetchActivities(lang),
         Future.value(userUserTrackingModules),
         _syncRepository.fetchHabits(lang),
-        _syncRepository.fetchWorkoutPlans(lang),
+        _syncRepository.fetchTrainingPlans(lang),
         _syncRepository.fetchWorkouts(lang),
-        _syncRepository.fetchExerciseDefinitions(lang),
-        _syncRepository.fetchExercisePrescriptions(lang),
+        _syncRepository.fetchWorkoutExercises(),
+        _syncRepository.fetchExerciseSets(),
+        _syncRepository.fetchExercises(lang),
         _syncRepository.fetchTags(lang),
       ]);
 

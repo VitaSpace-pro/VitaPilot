@@ -1,10 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/catalog_status.dart';
-import 'package:vita_pilot/domain/models/execution_status.dart';
-import 'package:vita_pilot/domain/models/activity.dart';
-import 'package:vita_pilot/domain/models/habit.dart';
-import 'package:vita_pilot/domain/models/user_tracking_module.dart';
-import 'package:vita_pilot/domain/models/media_attachment.dart';
+import 'package:life_system/domain/models/catalog_status.dart';
+import 'package:life_system/domain/models/execution_status.dart';
+import 'package:life_system/domain/models/activity.dart';
+import 'package:life_system/domain/models/habit.dart';
+import 'package:life_system/domain/models/user_tracking_module.dart';
+import 'package:life_system/domain/models/media_attachment.dart';
 
 part 'improv_path.freezed.dart';
 part 'improv_path.g.dart';

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:vita_pilot/data/repositories/supabase_sync_repository.dart';
+import 'package:life_system/data/repositories/supabase_sync_repository.dart';
 
 void main() {
   test('fetch catalog programs test', () async {

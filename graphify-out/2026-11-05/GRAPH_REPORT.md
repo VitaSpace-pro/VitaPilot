@@ -64,12 +64,12 @@
 - Supabase Database & Schemas
 - upload_seed_data.dart
 - Artifact Vocabulary
-- Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)
+- Spec: Life System SuperApp Core Architecture & Containers (Phase 1)
 - add_new_program_viewmodel.dart
 - builders
 - exercise_prescription.dart
-- Specs 2: Data model for purchase of Vita-Pilot in VitaSpace
-- 2. Vita-Pilot Acquisition Process:
+- Specs 2: Data model for purchase of Life System in VitaSpace
+- 2. Life System Acquisition Process:
 - analysis_options.yaml
 - user_fitness_program.dart
 - config.yaml
@@ -105,7 +105,7 @@
 7. `Records` - 12 edges
 8. `VitaFitnessViewModel` - 12 edges
 9. `AppLocalizations` - 11 edges
-10. `Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)` - 10 edges
+10. `Spec: Life System SuperApp Core Architecture & Containers (Phase 1)` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `FakeLocalStorageForTranslationTest` --inherits--> `LocalStorageService`  [EXTRACTED]
@@ -312,7 +312,7 @@ Nodes (27): client, envLines, envMap, from, main, dir, files, main (+19 more)
 Cohesion: 0.12
 Nodes (16): Acceptance Criteria, ACT Workflow, Artifact Vocabulary, Blocker Reference, Blocking Decision, Blocking Questions, Covers, Domain Docs (+8 more)
 
-### Community 60 - "Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)"
+### Community 60 - "Spec: Life System SuperApp Core Architecture & Containers (Phase 1)"
 Cohesion: 0.14
 Nodes (13): 1. Overview, 2. Phase 1 Constraints & Rules, 3. General Structure & Hierarchy, 4. Core Navigation Layout, 5. General Modules (Shared across Sub-Apps), 6. Vita-Mental Sub-App, 7. Vita-Fitness Sub-App, 8.1. **Localization** (+5 more)
 
@@ -328,13 +328,13 @@ Nodes (10): json_serializable, source_gen|combining_builder, builders, options, 
 Cohesion: 0.16
 Nodes (19): _, class, ExercisePrescriptionPatterns, hashAll, id, identical, null, operator (+11 more)
 
-### Community 65 - "Specs 2: Data model for purchase of Vita-Pilot in VitaSpace"
+### Community 65 - "Specs 2: Data model for purchase of Life System in VitaSpace"
 Cohesion: 0.33
-Nodes (5): 1. Requirements, 2. Proposal to implement:, 3. Summary of the Implementation:, 4. Some questions about the Implementation:, Specs 2: Data model for purchase of Vita-Pilot in VitaSpace
+Nodes (5): 1. Requirements, 2. Proposal to implement:, 3. Summary of the Implementation:, 4. Some questions about the Implementation:, Specs 2: Data model for purchase of Life System in VitaSpace
 
-### Community 66 - "2. Vita-Pilot Acquisition Process:"
+### Community 66 - "2. Life System Acquisition Process:"
 Cohesion: 0.33
-Nodes (5): 1. Overview, 2.1. Acquiring the app from an app store (free):, 2.2. Process for purchasing an improvement program in Vita-Space:, 2. Vita-Pilot Acquisition Process:, Specs 3: Flows and Data model for adquisition of Vita-Pilot or purchase of an improvement program
+Nodes (5): 1. Overview, 2.1. Acquiring the app from an app store (free):, 2.2. Process for purchasing an improvement program in Vita-Space:, 2. Life System Acquisition Process:, Specs 3: Flows and Data model for adquisition of Life System or purchase of an improvement program
 
 ### Community 67 - "analysis_options.yaml"
 Cohesion: 0.33

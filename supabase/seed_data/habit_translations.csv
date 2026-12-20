@@ -1,5 +1,0 @@
-id,habit_id,language_code,name,description
-1,1,es,MedirIngesta1,Medir ingesta de calorias diarias
-2,1,en,[EN] MedirIngesta1,[EN] Medir ingesta de calorias diarias
-3,2,es,MedirDescanso1,Medir tiempo de descanso
-4,2,en,[EN] MedirDescanso1,[EN] Medir tiempo de descanso

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:vita_pilot/domain/models/catalog_status.dart';
+import 'package:life_system/domain/models/catalog_status.dart';
 
 part 'catalog_tracking_module.freezed.dart';
 part 'catalog_tracking_module.g.dart';

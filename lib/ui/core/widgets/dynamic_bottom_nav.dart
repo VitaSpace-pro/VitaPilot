@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/l10n/app_localizations.dart';
 
 class DynamicBottomNav extends StatelessWidget {
   const DynamicBottomNav({super.key});
@@ -18,7 +18,7 @@ class DynamicBottomNav extends StatelessWidget {
     List<String> routes = [];
 
     // Determine tabs based on Dimension
-    // id 1: Vita-Mental
+    // id 1: Life/Mental
     if (currentDimension.id == 1) {
       items = [
         BottomNavigationBarItem(icon: const Icon(Icons.dashboard), label: l10n.dashboard),
@@ -28,7 +28,7 @@ class DynamicBottomNav extends StatelessWidget {
       ];
       routes = ['/', '/teachings', '/practices', '/progress'];
     } else {
-      // id 2: Vita-Fitness (No Teachings module)
+      // id 2: Life/Fit (No Teachings module)
       items = [
         BottomNavigationBarItem(icon: const Icon(Icons.dashboard), label: l10n.dashboard),
         BottomNavigationBarItem(icon: const Icon(Icons.directions_run), label: l10n.practices),

@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:vita_pilot/core/routing/app_router.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/data/repositories/fitness_repository.dart';
-import 'package:vita_pilot/data/repositories/promotions_repository.dart';
-import 'package:vita_pilot/ui/core/viewmodels/promotion_banner_viewmodel.dart';
-import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
+import 'package:life_system/core/routing/app_router.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/ui/core/viewmodels/settings_viewmodel.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/data/repositories/fitness_repository.dart';
+import 'package:life_system/data/repositories/promotions_repository.dart';
+import 'package:life_system/ui/core/viewmodels/promotion_banner_viewmodel.dart';
+import 'package:life_system/ui/fitness/viewmodels/fitness_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,25 +40,25 @@ Future<void> main() async {
         ChangeNotifierProvider<PromotionsRepository>.value(value: promotionsRepository),
         ChangeNotifierProvider(create: (_) => NavigationViewModel()),
         ChangeNotifierProvider(create: (_) => SettingsViewModel(fitnessRepository, localStorageService)),
-        ChangeNotifierProvider(create: (_) => VitaFitnessViewModel(fitnessRepository)),
+        ChangeNotifierProvider(create: (_) => FitnessViewModel(fitnessRepository, localStorageService)),
         ChangeNotifierProvider(
           create: (_) => PromotionBannerViewModel(promotionsRepository, localStorageService),
         ),
       ],
-      child: const VitaPilotApp(),
+      child: const PilotApp(),
     ),
   );
 }
 
-class VitaPilotApp extends StatelessWidget {
-  const VitaPilotApp({super.key});
+class PilotApp extends StatelessWidget {
+  const PilotApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     final settingsViewModel = context.watch<SettingsViewModel>();
 
     return MaterialApp.router(
-      title: 'Vita-Pilot',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,

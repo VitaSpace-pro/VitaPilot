@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vita_pilot/data/repositories/fitness_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
-import 'package:vita_pilot/ui/vita_fitness/viewmodels/vita_fitness_viewmodel.dart';
+import 'package:life_system/data/repositories/fitness_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/domain/models/user_fitness_program.dart';
+import 'package:life_system/domain/models/user_program_phase.dart';
+import 'package:life_system/domain/models/user_training_plan.dart';
+import 'package:life_system/domain/models/user_workout.dart';
+import 'package:life_system/ui/core/viewmodels/settings_viewmodel.dart';
+import 'package:life_system/ui/fitness/viewmodels/fitness_viewmodel.dart';
 
 class FakeLocalStorageForTranslationTest extends LocalStorageService {
   String? contentLanguage = 'en';
@@ -43,6 +47,21 @@ class FakeLocalStorageForTranslationTest extends LocalStorageService {
   Future<void> clearRawFitnessPrograms() async {
     rawPrograms.clear();
   }
+
+  @override
+  List<UserFitnessProgram> getMyUserPrograms() => [];
+
+  @override
+  Future<UserFitnessProgram?> getUserFitnessProgram(String programId) async => null;
+
+  @override
+  Future<List<UserTrainingPlan>> getProgramTrainingPlans(String programId) async => [];
+
+  @override
+  Future<List<UserWorkout>> getProgramWorkouts(String programId, [int? trainingPlanId]) async => [];
+
+  @override
+  Future<List<UserProgramPhase>> getProgramPhases(String programId) async => [];
 }
 
 void main() {
@@ -50,7 +69,7 @@ void main() {
     late FakeLocalStorageForTranslationTest fakeStorage;
     late FitnessRepository fitnessRepository;
     late SettingsViewModel settingsViewModel;
-    late VitaFitnessViewModel fitnessViewModel;
+    late FitnessViewModel fitnessViewModel;
 
     final sampleRawProgram = {
       'id': 101,
@@ -92,7 +111,7 @@ void main() {
       fakeStorage = FakeLocalStorageForTranslationTest();
       fitnessRepository = FitnessRepository(fakeStorage);
       settingsViewModel = SettingsViewModel(fitnessRepository, fakeStorage);
-      fitnessViewModel = VitaFitnessViewModel(fitnessRepository);
+      fitnessViewModel = FitnessViewModel(fitnessRepository, fakeStorage);
 
       // Save raw multi-language program to local storage
       await fitnessRepository.saveRawFitnessPrograms([sampleRawProgram]);

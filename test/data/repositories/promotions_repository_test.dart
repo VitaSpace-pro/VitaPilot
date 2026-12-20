@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vita_pilot/data/repositories/promotions_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
+import 'package:life_system/data/repositories/promotions_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
 
 class FakeLocalStorageServiceForPromos extends LocalStorageService {
   bool promotionsEnabled = true;

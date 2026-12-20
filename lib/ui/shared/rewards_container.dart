@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/ui/shared/shared_module_container.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/shared/shared_module_container.dart';
 
 class RewardsContainer extends StatelessWidget {
   const RewardsContainer({super.key});
@@ -23,7 +23,7 @@ class RewardsContainer extends StatelessWidget {
                 const Icon(Icons.star, size: 48, color: Colors.amber),
                 const SizedBox(height: 8),
                 const Text('Level 5 Explorer', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                const Text('You have earned 500 Vita-Points.'),
+                const Text('You have earned 500 Life-Points.'),
                 const SizedBox(height: 16),
                 ElevatedButton(onPressed: () {}, child: Text(l10n.redeem)),
               ],

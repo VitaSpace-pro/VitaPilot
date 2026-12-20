@@ -1,42 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:vita_pilot/ui/core/main_scaffold.dart';
-import 'package:vita_pilot/ui/core/placeholder_screen.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/ui/core/settings_screen.dart';
-import 'package:vita_pilot/ui/core/notifications_screen.dart';
-import 'package:vita_pilot/ui/core/add_new_program_screen.dart';
+import 'package:life_system/ui/core/main_scaffold.dart';
+import 'package:life_system/ui/core/placeholder_screen.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/ui/core/settings_screen.dart';
+import 'package:life_system/ui/core/notifications_screen.dart';
+import 'package:life_system/ui/core/add_new_program_screen.dart';
 // DISABLED: placeholder screen replaced by PurchaseFitnessProgramsScreen.
-// import 'package:vita_pilot/ui/core/acquire_programs_screen.dart';
-import 'package:vita_pilot/ui/core/privacy_policy_screen.dart';
-import 'package:vita_pilot/ui/core/terms_screen.dart';
-import 'package:vita_pilot/ui/core/submit_suggestions_screen.dart';
-import 'package:vita_pilot/ui/core/edit_profile_screen.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/domain/models/exercise_prescription.dart';
-import 'package:vita_pilot/ui/core/onboarding/onboarding_screen.dart';
-import 'package:vita_pilot/ui/core/downloaded_content_screen.dart';
+// import 'package:life_system/ui/core/acquire_programs_screen.dart';
+import 'package:life_system/ui/core/privacy_policy_screen.dart';
+import 'package:life_system/ui/core/terms_screen.dart';
+import 'package:life_system/ui/core/submit_suggestions_screen.dart';
+import 'package:life_system/ui/core/edit_profile_screen.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/domain/models/exercise_execution_payload.dart';
+import 'package:life_system/domain/models/program_details_payload.dart';
+import 'package:life_system/domain/models/user_training_plan.dart';
+import 'package:life_system/ui/core/onboarding/onboarding_screen.dart';
+import 'package:life_system/ui/core/downloaded_content_screen.dart';
 
 // Generic Containers
-import 'package:vita_pilot/ui/shared/dashboard_container.dart';
-import 'package:vita_pilot/ui/shared/practices_container.dart';
-import 'package:vita_pilot/ui/shared/progress_container.dart';
+import 'package:life_system/ui/shared/dashboard_container.dart';
+import 'package:life_system/ui/shared/practices_container.dart';
+import 'package:life_system/ui/shared/progress_container.dart';
 
-// Vita-Mental Specific Containers
-import 'package:vita_pilot/ui/vita_mental/vita_mental_dashboard.dart';
-import 'package:vita_pilot/ui/vita_mental/vita_mental_teachings.dart';
-import 'package:vita_pilot/ui/vita_mental/vita_mental_practices.dart';
-import 'package:vita_pilot/ui/vita_mental/vita_mental_progress.dart';
+// Mental Specific Containers
+import 'package:life_system/ui/mental/mental_dashboard.dart';
+import 'package:life_system/ui/mental/mental_teachings.dart';
+import 'package:life_system/ui/mental/mental_practices.dart';
+import 'package:life_system/ui/mental/mental_progress.dart';
 
-// Vita-Fitness Specific Containers
-import 'package:vita_pilot/ui/vita_fitness/vita_fitness_dashboard.dart';
-import 'package:vita_pilot/ui/vita_fitness/vita_fitness_practices.dart';
-import 'package:vita_pilot/ui/vita_fitness/vita_fitness_progress.dart';
-import 'package:vita_pilot/ui/vita_fitness/vita_fitness_exercise_execution.dart';
-import 'package:vita_pilot/ui/vita_fitness/screens/purchase_fitness_programs_screen.dart';
-import 'package:vita_pilot/ui/vita_fitness/screens/single_exercise_execution_screen.dart';
-import 'package:vita_pilot/ui/vita_fitness/screens/rest_logger_screen.dart';
+// Fitness Specific Containers
+import 'package:life_system/ui/fitness/fitness_dashboard.dart';
+import 'package:life_system/ui/fitness/fitness_practices.dart';
+import 'package:life_system/ui/fitness/fitness_progress.dart';
+// import 'package:life_system/ui/fitness/fitness_exercise_execution.dart'; // preserved for future testing
+import 'package:life_system/ui/fitness/screens/purchase_fitness_programs_screen.dart';
+// import 'package:life_system/ui/fitness/screens/single_exercise_execution_screen.dart'; // preserved for future testing
+import 'package:life_system/ui/fitness/screens/program_details_screen.dart';
+import 'package:life_system/ui/fitness/screens/workout_preparation_details.dart';
+import 'package:life_system/ui/fitness/screens/active_exercise.dart';
+import 'package:life_system/ui/fitness/screens/rest_logger_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -57,8 +62,8 @@ final GoRouter appRouter = GoRouter(
           path: '/',
           builder: (context, state) {
             final dimId = context.watch<NavigationViewModel>().currentDimension.id;
-            if (dimId == 1) return const VitaMentalDashboard();
-            if (dimId == 2) return const VitaFitnessDashboard();
+            if (dimId == 1) return const MentalDashboard();
+            if (dimId == 2) return const FitnessDashboard();
             return const DashboardContainer();
           },
         ),
@@ -66,15 +71,15 @@ final GoRouter appRouter = GoRouter(
           path: '/teachings',
           builder: (context, state) {
             final dimId = context.watch<NavigationViewModel>().currentDimension.id;
-            return dimId == 1 ? const VitaMentalTeachings() : PlaceholderScreen(title: AppLocalizations.of(context)!.teachingsNotAvailable);
+            return dimId == 1 ? const MentalTeachings() : PlaceholderScreen(title: AppLocalizations.of(context)!.teachingsNotAvailable);
           },
         ),
         GoRoute(
           path: '/practices',
           builder: (context, state) {
             final dimId = context.watch<NavigationViewModel>().currentDimension.id;
-            if (dimId == 1) return const VitaMentalPractices();
-            if (dimId == 2) return const VitaFitnessPractices();
+            if (dimId == 1) return const MentalPractices();
+            if (dimId == 2) return const FitnessPractices();
             return const PracticesContainer();
           },
         ),
@@ -82,8 +87,8 @@ final GoRouter appRouter = GoRouter(
           path: '/progress',
           builder: (context, state) {
             final dimId = context.watch<NavigationViewModel>().currentDimension.id;
-            if (dimId == 1) return const VitaMentalProgress();
-            if (dimId == 2) return const VitaFitnessProgress();
+            if (dimId == 1) return const MentalProgress();
+            if (dimId == 2) return const FitnessProgress();
             return const ProgressContainer();
           },
         ),
@@ -146,7 +151,12 @@ final GoRouter appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey, // Full screen for exercise execution
       builder: (context, state) {
         final payload = state.extra;
-        return VitaFitnessExerciseExecution(payload: payload);
+        // Legacy screen call preserved in comments per requirement:
+        // return FitnessExerciseExecution(payload: payload);
+        if (payload is ProgramDetailsPayload || payload is UserTrainingPlan) {
+          return ProgramDetailsScreen(payload: payload);
+        }
+        return WorkoutPreparationDetails(payload: payload);
       },
     ),
     GoRoute(
@@ -158,8 +168,25 @@ final GoRouter appRouter = GoRouter(
       path: '/single_exercise_execution',
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state) {
-        final payload = state.extra as ExercisePrescription;
-        return SingleExerciseExecutionScreen(exercise: payload);
+        final extra = state.extra;
+        if (extra is ExerciseExecutionPayload) {
+          // Legacy screen call preserved in comments per requirement:
+          // return SingleExerciseExecutionScreen(payload: extra);
+          return ActiveExercise(payload: extra);
+        } else if (extra is Map) {
+          final exercises = (extra['exercises'] as List?)?.cast<ExerciseExecutionPayload>() ?? [];
+          final initialIndex = (extra['initialIndex'] as int?) ?? 0;
+          // Legacy screen call preserved in comments per requirement:
+          // return SingleExerciseExecutionScreen(
+          //   exercises: exercises,
+          //   initialIndex: initialIndex,
+          // );
+          return ActiveExercise(
+            exercises: exercises,
+            initialIndex: initialIndex,
+          );
+        }
+        return const Scaffold(body: Center(child: Text('Invalid Exercise')));
       },
     ),
     GoRoute(

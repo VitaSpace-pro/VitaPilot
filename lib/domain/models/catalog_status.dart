@@ -8,4 +8,6 @@ enum CatalogStatus {
   available,
   @JsonValue('archived')
   archived,
+  @JsonValue('retired')
+  retired,
 }

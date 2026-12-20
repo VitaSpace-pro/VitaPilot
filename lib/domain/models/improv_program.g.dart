@@ -76,6 +76,7 @@ const _$CatalogStatusEnumMap = {
   CatalogStatus.draft: 'draft',
   CatalogStatus.available: 'available',
   CatalogStatus.archived: 'archived',
+  CatalogStatus.retired: 'retired',
 };
 
 const _$ExecutionStatusEnumMap = {

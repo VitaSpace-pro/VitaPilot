@@ -1,6 +1,6 @@
 {
-    "name": "vita_pilot",
-    "short_name": "vita_pilot",
+    "name": "Life System",
+    "short_name": "Life System",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

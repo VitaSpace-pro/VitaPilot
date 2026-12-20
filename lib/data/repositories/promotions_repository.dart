@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/domain/models/program_promotion.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/domain/models/program_promotion.dart';
 
 class PromotionsRepository extends ChangeNotifier {
   final LocalStorageService _localStorageService;

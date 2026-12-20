@@ -4,7 +4,7 @@
 // (and its import) in lib/core/routing/app_router.dart.
 
 // import 'package:flutter/material.dart';
-// import 'package:vita_pilot/l10n/app_localizations.dart';
+// import 'package:life_system/l10n/app_localizations.dart';
 //
 // class AcquireProgramsScreen extends StatelessWidget {
 //   const AcquireProgramsScreen({super.key});

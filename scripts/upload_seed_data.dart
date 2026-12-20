@@ -6,42 +6,62 @@ import 'dart:convert';
 
 // Configuration
 const String envFilePath = '.env';
-const String dataDirPath = 'supabase/seed_data';
+const String dataDirPath = 'supabase/FitnessProgram3';
+
+const Map<String, String> tableNameMapping = {
+  'goals': 'cat_fit_goals',
+  'goal_guidelines': 'cat_fit_goalguidelines',
+  'goal_links': 'cat_fit_goallinks',
+  'exercises': 'cat_fit_exercises',
+  'catalog_fitness_programs': 'cat_fit_programs',
+  'program_phases': 'cat_fit_program_phases',
+  'training_plans': 'cat_fit_training_plans',
+  'workouts': 'cat_fit_workouts',
+  'workout_exercises': 'cat_fit_workoutexercises',
+  'exercise_sets': 'cat_fit_exercise_sets',
+  'progression_rules': 'cat_fit_progression_rules',
+  'safety_notes': 'cat_fit_safety_notes',
+};
 
 // The exact order matters for Foreign Keys
 const List<String> tableUploadOrder = [
-  'tags',
-  'tag_translations',
-  'dimensions',
-  'categories',
-  'category_translations',
-  'catalog_fitness_programs',
-  'fitness_program_translations',
-  'catalog_improv_programs',
-  'improv_program_translations',
-  'catalog_improv_paths',
-  'improv_path_translations',
-  'workout_plans',
-  'workout_plan_translations',
-  'workouts',
-  'workout_translations',
-  'exercise_definitions',
-  'exercise_definition_translations',
-  'exercise_prescriptions',
-  'activities',
-  'activity_translations',
-  'habits',
-  'habit_translations',
-  'catalog_tracking_modules',
-  'tracking_modules_i18n',
-  'program_tracking_modules',
-  'user_fitness_programs',
-  'user_improv_programs',
-  'user_improv_paths',
-  'user_tracking_modules',
-  'activation_codes',
-  'exercise_definition_tags',
-  'workout_tags',
+  'goals',
+  'goal_links',
+  'exercises',
+  'exercise_sets',  
+  'goal_guidelines',
+  'workout_exercises',   
+  'workouts', 
+  'training_plans',
+  'program_phases',
+  'progression_rules',
+  'safety_notes', 
+  'catalog_fitness_programs',  
+  //'fitness_program_translations',  
+  //'workout_plans',    
+  //'user_fitness_programs',
+  //'user_improv_programs',
+  //'user_improv_paths',
+  //'user_tracking_modules',
+  //'activation_codes',
+  //'exercise_definition_tags',
+  //'workout_tags',
+  //'tags',
+  //'tag_translations',
+  //'dimensions',
+  //'categories',
+  //'category_translations',
+  //'catalog_improv_programs',
+  //'improv_program_translations',
+  //'catalog_improv_paths',
+  //'improv_path_translations',
+  //'activities',
+  //'activity_translations',
+  //'habits',
+  //'habit_translations',
+  //'catalog_tracking_modules',
+  //'tracking_modules_i18n',
+  //'program_tracking_modules',
 ];
 
 // Robust CSV Parser
@@ -80,7 +100,7 @@ List<List<dynamic>> parseCsv(String input) {
 }
 
 void main(List<String> args) async {
-  print('--- Vita-Pilot Data Uploader ---');
+  print('--- Life System Data Uploader ---');
 
   // 1. Load Environment Variables Manually
   final envFile = File(envFilePath);
@@ -206,13 +226,14 @@ void main(List<String> args) async {
 
     if (dataToInsert.isEmpty) continue;
 
-    print('Uploading ${dataToInsert.length} rows to [$tableName]...');
+    final targetTable = tableNameMapping[tableName] ?? tableName;
+    print('Uploading ${dataToInsert.length} rows to [$targetTable]...');
     try {
       // Upsert data to handle updates and avoid duplicate key errors on re-runs
-      await client.from(tableName).upsert(dataToInsert).select();
-      print('✅ Success: [$tableName]');
+      await client.from(targetTable).upsert(dataToInsert).select();
+      print('✅ Success: [$targetTable]');
     } catch (e) {
-      print('❌ Error uploading to [$tableName]: $e');
+      print('❌ Error uploading to [$targetTable]: $e');
     }
   }
 

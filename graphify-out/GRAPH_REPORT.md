@@ -1,479 +1,454 @@
-# Graph Report - SpecsViPilot  (2026-11-05)
+# Graph Report - SpecsViPilot  (2026-12-19)
 
 ## Corpus Check
-- 171 files · ~75,151 words
+- 82 files · ~195,567 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 45 file(s) not represented in the graph (top: .csv 35, .arb 6, (none) 3)
 
 ## Summary
-- 2305 nodes · 3297 edges · 102 communities (81 shown, 21 thin omitted)
+- 5454 nodes · 6845 edges · 81 communities (78 shown, 3 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
-## Graph Freshness
-- Built from commit: `85720d0d`
-- Run `git rev-parse HEAD` and compare to check if the graph is stale.
-- Run `graphify update .` after code changes (no API cost).
-
 ## Community Hubs (Navigation)
-- Spanish Localization
-- German Localization
-- Spanish Localization
-- English Localization
-- French Localization
-- Italian Localization
-- Portuguese Localization
-- package:flutter/material.dart
-- Supabase Database & Schemas
-- activity.dart
-- activity.dart
-- settings_viewmodel.dart
-- Vita Fitness & Workout Modules
-- Vita Fitness & Workout Modules
-- Vita Fitness & Workout Modules
-- Supabase Database & Schemas
-- NavigationViewModel
-- Domain Data Models
-- Domain Data Models
-- Vita Fitness & Workout Modules
-- Vita Fitness & Workout Modules
-- Vita Fitness & Workout Modules
-- Domain Data Models
-- Domain Data Models
-- user_improv_path.dart
-- downloaded_content_screen_test.dart
-- exercise_definition.dart
-- Domain Data Models
-- Module: Dart Convert
-- Vita Fitness & Workout Modules
-- Supabase Database & Schemas
-- Supabase Database & Schemas
-- Domain Data Models
-- dependencies
-- tag.dart
-- Domain Data Models
-- State
-- Domain Data Models
-- Supabase Database & Schemas
-- offline_translation_switching_test.dart
-- Vita Fitness & Workout Modules
-- Spanish Localization
-- package:vita_pilot/data/services/local_storage_service.dart
-- Supabase Database & Schemas
-- Module: Lib Data Utils Translatio
-- Supabase Database & Schemas
-- dart:convert
-- upload_seed_data.dart
-- Artifact Vocabulary
-- Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)
-- add_new_program_viewmodel.dart
-- fitness_repository.dart
-- builders
-- exercise_prescription.dart
-- Specs 2: Data model for purchase of Vita-Pilot in VitaSpace
-- 2. Vita-Pilot Acquisition Process:
-- analysis_options.yaml
-- user_fitness_program.dart
-- config.yaml
-- 01-project-initialization.md
-- 02-core-navigation-shell.md
-- 03-general-modules-shared-containers.md
-- 04-vita-mental-containers.md
-- 05-vita-fitness-containers.md
-- program_promotion.dart
-- Implementation Plan - In-App Program Promotions Banner & Delivery (Date: 2026-11-05)
-- SpecsViPilot
-- README.md
-- vita_fitness_viewmodel.dart
-- promotion_banner_viewmodel.dart
-- promotions_repository_test.dart
-- Records
-- spec.md
-- promotions_repository.dart
-- promotion_banner_card_test.dart
-- FitnessProgram
-- public.program_promotions
-- downloaded_content_screen.dart
-- VitaFitnessViewModel
-- promotion_banner_card.dart
-- onboarding_screen.dart
-- onboarding_viewmodel.dart
-- clean_db.dart
-- placeholder_screen.dart
-- Walkthrough - In-App Program Promotions Banner & Delivery (Date: 2026-11-05)
+- App Localizations Base
+- Portuguese Localizations
+- Community 2
+- Community 3
+- Community 4
+- Portuguese Localizations
+- Portuguese Localizations
+- Local Storage Service
+- Active Exercise Player
+- Fitness Discovery ViewModel
+- Supabase Fitness Schema Tables
+- Discovery Catalog UI
+- Main Scaffold & Onboarding UI
+- Media Download Service
+- Catalog Fitness Program Model
+- Supabase Sync Repository
+- Holistic Profile & Safety Models
+- Single Exercise Execution Screen
+- User Workout Model
+- Community 19
+- Discovery Filter Sheet UI
+- Community 21
+- Catalog Aliases & Execution Payload
+- Discovery Profile Model
+- Settings & Add Program ViewModels
+- App Router Configuration
+- Supabase Fitness Table Constants
+- App Entrypoint & Profile Edit
+- Catalog Aliases & Execution Payload
+- Fitness ViewModel & Add Screen
+- Workout Prep & Rest Logger
+- Improvement Path & Program Models
+- Workout Prep & Rest Logger
+- Improvement Path & Program Models
+- Dimension & Promotion Models
+- Promotions Repository & ViewModel
+- Media Attachment Models
+- Discovery Catalog UI
+- User Workout Exercise Model
+- Settings & Add Program ViewModels
+- Fitness Dashboard & Discovery UI
+- Fitness ViewModel & Add Screen
+- Media Attachment Models
+- User Exercise Set Model
+- Holistic Profile & Safety Models
+- Community 45
+- Fitness ViewModel & Add Screen
+- Activity & Habit Models
+- Catalog Tracking Module Model
+- Category Domain Model
+- Dimension & Promotion Models
+- Activity & Habit Models
+- Tag Domain Model
+- Tracking Measurement Model
+- User Improvement Path Model
+- User Improvement Program Model
+- Fitness Dashboard & Discovery UI
+- Catalog Aliases & Execution Payload
+- Community 58
+- User Goal Guideline Model
+- User Tracking Module Model
+- User Program Phase Model
+- User Tracking Module Model
+- Fitness Local Repository
+- Fitness Contract Mappers
+- Fitness ViewModel & Add Screen
+- Workout Prep & Rest Logger
+- Promotions Repository & ViewModel
+- JSON List Helpers
+- User Workout Model
+- Fitness ViewModel & Add Screen
+- Date Format Helpers
+- Discovery Empty State Widget
+- Localization Delegates
+- Supabase Progression Rules Table
+- Supabase Safety Notes Table
+- Catalog & Execution Status Enums
+- Translation Flattener Utility
 
 ## God Nodes (most connected - your core abstractions)
-1. `LocalStorageService` - 24 edges
-2. `NavigationViewModel` - 21 edges
-3. `freezed` - 21 edges
-4. `dependencies` - 16 edges
-5. `Artifact Vocabulary` - 13 edges
-6. `supported_languages` - 12 edges
-7. `Records` - 12 edges
-8. `VitaFitnessViewModel` - 12 edges
-9. `AppLocalizations` - 11 edges
-10. `Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)` - 10 edges
+1. `_` - 64 edges
+2. `_` - 52 edges
+3. `_` - 49 edges
+4. `_` - 41 edges
+5. `LocalStorageService` - 40 edges
+6. `_` - 40 edges
+7. `_` - 40 edges
+8. `_` - 34 edges
+9. `_` - 31 edges
+10. `_` - 30 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `FakeLocalStorageForTranslationTest` --inherits--> `LocalStorageService`  [EXTRACTED]
-  test/data/repositories/offline_translation_switching_test.dart → lib/data/services/local_storage_service.dart
-- `FakeLocalStorageServiceForPromos` --inherits--> `LocalStorageService`  [EXTRACTED]
-  test/data/repositories/promotions_repository_test.dart → lib/data/services/local_storage_service.dart
-- `FakeLocalStorageService` --inherits--> `LocalStorageService`  [EXTRACTED]
-  test/downloaded_content_screen_test.dart → lib/data/services/local_storage_service.dart
-- `MockLocalStorageService` --inherits--> `LocalStorageService`  [EXTRACTED]
-  test/ui/core/viewmodels/promotion_banner_viewmodel_test.dart → lib/data/services/local_storage_service.dart
-- `FakeStorageForWidgetTest` --inherits--> `LocalStorageService`  [EXTRACTED]
-  test/ui/core/widgets/promotion_banner_card_test.dart → lib/data/services/local_storage_service.dart
+- `_loadContent` --references--> `LocalStorageService`  [EXTRACTED]
+  lib/ui/core/downloaded_content_screen.dart → lib/data/services/local_storage_service.dart
+- `_loadPlanWorkoutsIfNeeded` --references--> `LocalStorageService`  [EXTRACTED]
+  lib/ui/fitness/screens/program_details_screen.dart → lib/data/services/local_storage_service.dart
+- `rpc_filter_fit_programs()` --reads_from--> `cat_fit_programs`  [EXTRACTED]
+  supabase/NewTables/97_functions_discovery_filters_v6.sql → supabase/NewTables/03_create_table_fitness_programs.sql
+- `rpc_filter_fit_plans()` --reads_from--> `cat_fit_training_plans`  [EXTRACTED]
+  supabase/NewTables/97_functions_discovery_filters_v6.sql → supabase/NewTables/04_create_table_training_plans.sql
+- `rpc_filter_workouts()` --reads_from--> `cat_fit_workouts`  [EXTRACTED]
+  supabase/NewTables/97_functions_discovery_filters_v6.sql → supabase/NewTables/06_create_table_workouts.sql
 
 ## Import Cycles
 - None detected.
 
-## Communities (102 total, 21 thin omitted)
+## Communities (81 total, 3 thin omitted)
 
-### Community 0 - "Spanish Localization"
-Cohesion: 0.01
-Nodes (131): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+123 more)
+### Community 0 - "App Localizations Base"
+Cohesion: 0.00
+Nodes (489): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+481 more)
 
-### Community 1 - "German Localization"
+### Community 1 - "Portuguese Localizations"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 2 - "Community 2"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 3 - "Community 3"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 4 - "Community 4"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 5 - "Portuguese Localizations"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 6 - "Portuguese Localizations"
+Cohesion: 0.00
+Nodes (482): accessory, acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activatingProgram, activationCode, active (+474 more)
+
+### Community 7 - "Local Storage Service"
 Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+Nodes (110): _addTrackedId, _allKnownTrainingPlanIds, _allKnownWorkoutIds, buildFitProgramBoxRecord, buildTrainingPlanBoxRecord, buildWorkoutBoxRecord, calculateBmi, clearFitnessPrograms (+102 more)
 
-### Community 2 - "Spanish Localization"
+### Community 8 - "Active Exercise Player"
 Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+Nodes (81): ActivePlayerStage, _add15SecondsRest, _advanceAfterRest, _autoStartNextSet, build, _buildActiveMediaWidget, _buildActivePrimaryButton, _buildActiveSetScreen (+73 more)
 
-### Community 3 - "English Localization"
-Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+### Community 9 - "Fitness Discovery ViewModel"
+Cohesion: 0.03
+Nodes (58): activeFilterCountForTab, applyFilters, clearAge, clearAllFilters, clearEquipmentFilter, clearPreferenceFilters, clearSex, dispose (+50 more)
 
-### Community 4 - "French Localization"
-Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+### Community 10 - "Supabase Fitness Schema Tables"
+Cohesion: 0.06
+Nodes (43): cat_fit_goals, idx_goals_category, idx_goals_name, cat_fit_exercises, cat_fit_programs, cat_fit_training_plans, cat_fit_program_phases, idx_program_phases_day_offset (+35 more)
 
-### Community 5 - "Italian Localization"
-Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+### Community 11 - "Discovery Catalog UI"
+Cohesion: 0.06
+Nodes (36): build, NotificationsScreen, build, PlaceholderScreen, title, build, PrivacyPolicyScreen, build (+28 more)
 
-### Community 6 - "Portuguese Localization"
-Cohesion: 0.02
-Nodes (123): acquirePrograms, activateAndDownload, activateProgramSubtitle, activateYourProgram, activationCode, activeProgramsSubtitle, addNewProgram, age (+115 more)
+### Community 12 - "Main Scaffold & Onboarding UI"
+Cohesion: 0.06
+Nodes (25): _showSuccessDialog, build, child, MainScaffold, build, _codeController, createState, dispose (+17 more)
 
-### Community 7 - "package:flutter/material.dart"
-Cohesion: 0.07
-Nodes (30): build, EditProfileScreen, build, NotificationsScreen, build, PrivacyPolicyScreen, build, SubmitSuggestionsScreen (+22 more)
+### Community 13 - "Media Download Service"
+Cohesion: 0.04
+Nodes (39): _addMediaAndThumbTasks, baseDirOverride, category, _client, _collectMediaTasks, downloadProgramMedia, downloadTrainingPlanMedia, downloadWorkoutMedia (+31 more)
 
-### Community 8 - "Supabase Database & Schemas"
+### Community 14 - "Catalog Fitness Program Model"
+Cohesion: 0.06
+Nodes (44): CatalogFitnessProgramPatterns, class, _clinicalContraindications, _environment, _equipmentOptional, _equipmentRequired, _excludedInjuriesAndPain, _externalResources (+36 more)
+
+### Community 15 - "Supabase Sync Repository"
+Cohesion: 0.04
+Nodes (42): _appendReferencedExercises, _asInt, _client, downloadCompleteFitnessProgramData, downloadFreeSampleWorkout, downloadStandaloneTrainingPlan, fetchActivities, fetchCatalogTrackingModules (+34 more)
+
+### Community 16 - "Holistic Profile & Safety Models"
+Cohesion: 0.08
+Nodes (38): _, class, hashAll, identical, null, operator, orElse, _restDayModalities (+30 more)
+
+### Community 17 - "Single Exercise Execution Screen"
+Cohesion: 0.04
+Nodes (39): build, _buildCounterCard, _buildSetMetricsCard, _buildSmallCard, _calculateWorkDuration, createState, _currentDuration, _currentExerciseIndex (+31 more)
+
+### Community 18 - "User Workout Model"
+Cohesion: 0.08
+Nodes (40): _activities, class, _clinicalContraindications, _environment, _equipmentOptional, _equipmentRequired, _excludedInjuriesAndPain, _goals (+32 more)
+
+### Community 19 - "Community 19"
+Cohesion: 0.08
+Nodes (38): class, _clinicalContraindications, _environment, _equipmentOptional, _equipmentRequired, _excludedInjuriesAndPain, _externalResources, hashAll (+30 more)
+
+### Community 20 - "Discovery Filter Sheet UI"
+Cohesion: 0.05
+Nodes (37): _ageController, build, _buildProfile, _conditions, createState, DiscoveryFilterSheet, _DiscoveryFilterSheetState, dispose (+29 more)
+
+### Community 21 - "Community 21"
 Cohesion: 0.10
-Nodes (46): activities, activity_translations, categories, category_translations, dimensions, exercise_definition_tags, exercise_definition_translations, exercise_definitions (+38 more)
+Nodes (35): _, class, _clinicalContraindications, _coachingCues, _commonMistakes, _environment, _equipment, _executionSteps (+27 more)
 
-### Community 9 - "activity.dart"
-Cohesion: 0.17
-Nodes (19): _, class, HabitPatterns, hash, id, identical, null, operator (+11 more)
+### Community 22 - "Catalog Aliases & Execution Payload"
+Cohesion: 0.10
+Nodes (33): _, class, _clinicalContraindications, _environment, _equipmentOptional, _equipmentRequired, _excludedInjuriesAndPain, _externalResources (+25 more)
 
-### Community 10 - "activity.dart"
-Cohesion: 0.16
-Nodes (19): _, ActivityPatterns, class, hash, id, identical, null, operator (+11 more)
+### Community 23 - "Discovery Profile Model"
+Cohesion: 0.10
+Nodes (32): class, _conditions, DiscoveryProfilePatterns, _environments, _equipment, _goals, hash, identical (+24 more)
 
-### Community 11 - "settings_viewmodel.dart"
-Cohesion: 0.11
-Nodes (14): canDisablePromotions, _fitnessRepository, _isSyncing, _locale, _localStorageService, _promotionsEnabled, setLocale, setPromotionsEnabled (+6 more)
-
-### Community 12 - "Vita Fitness & Workout Modules"
+### Community 24 - "Settings & Add Program ViewModels"
 Cohesion: 0.07
-Nodes (23): build, _buildCounterCard, createState, _currentDuration, _currentReps, _currentRest, _currentSeries, didChangeDependencies (+15 more)
+Nodes (21): _errorMessage, _isLoading, _localStorageService, mediaDownloadService, skipOnboarding, submitActivationCode, _supabase, activateAndDownload (+13 more)
 
-### Community 13 - "Vita Fitness & Workout Modules"
-Cohesion: 0.11
-Nodes (17): _buildDropdownFilter, _buildFilters, _catalogFitnessPrograms, _catalogUserTrackingModules, createState, _fetchCatalogData, _isLoadingModules, _isLoadingPrograms (+9 more)
-
-### Community 14 - "Vita Fitness & Workout Modules"
-Cohesion: 0.07
+### Community 25 - "App Router Configuration"
+Cohesion: 0.06
 Nodes (3): appRouter, _rootNavigatorKey, _shellNavigatorKey
 
-### Community 15 - "Supabase Database & Schemas"
+### Community 26 - "Supabase Fitness Table Constants"
 Cohesion: 0.06
-Nodes (30): _client, fetchActivities, fetchCatalogTrackingModules, fetchCategories, fetchDimensions, fetchExerciseDefinitions, fetchExercisePrescriptions, fetchFitnessPrograms (+22 more)
+Nodes (31): exercises, exerciseSets, goalGuidelines, goalLinks, goals, holisticProfiles, legacyExercises, legacyExerciseSets (+23 more)
 
-### Community 16 - "NavigationViewModel"
-Cohesion: 0.09
-Nodes (15): _codeController, createState, dispose, _emailController, _showSuccessDialog, viewModel, build, child (+7 more)
+### Community 27 - "App Entrypoint & Profile Edit"
+Cohesion: 0.07
+Nodes (25): build, fitnessRepository, init, initialize, load, localStorageService, main, PilotApp (+17 more)
 
-### Community 17 - "Domain Data Models"
-Cohesion: 0.06
-Nodes (47): class, hash, identical, LocalizedMediaAttachmentPatterns, null, operator, orElse, _self (+39 more)
+### Community 28 - "Catalog Aliases & Execution Payload"
+Cohesion: 0.07
+Nodes (14): CatFitExercise, CatFitExerciseSet, CatFitGoal, CatFitGoalGuideline, CatFitGoalLink, CatFitProgramPhase, CatFitWorkoutExercise, exercise (+6 more)
 
-### Community 18 - "Domain Data Models"
-Cohesion: 0.12
-Nodes (23): _, class, DimensionPatterns, hash, id, identical, null, operator (+15 more)
+### Community 29 - "Fitness ViewModel & Add Screen"
+Cohesion: 0.08
+Nodes (26): FitnessExerciseExecution, _FitnessExerciseExecutionState, ActiveExercise, _ActiveExerciseState, build, _buildActiveTrainingPlanCard, _buildCurrentWeekWorkoutsSection, _buildPhasesSection (+18 more)
 
-### Community 19 - "Vita Fitness & Workout Modules"
-Cohesion: 0.11
-Nodes (27): _activities, class, FitnessProgramPatterns, _habits, hash, id, identical, _intermediateGoals (+19 more)
+### Community 30 - "Workout Prep & Rest Logger"
+Cohesion: 0.07
+Nodes (29): build, _buildModalRow, _convertToKg, createState, dispose, _estRepsController, _estWeightController, exercise (+21 more)
 
-### Community 20 - "Vita Fitness & Workout Modules"
+### Community 31 - "Improvement Path & Program Models"
 Cohesion: 0.13
-Nodes (26): _activities, class, _exercises, hash, id, identical, null, operator (+18 more)
+Nodes (24): _activities, class, _habits, hash, id, identical, ImprovProgramPatterns, _intermediateGoals (+16 more)
 
-### Community 21 - "Vita Fitness & Workout Modules"
-Cohesion: 0.19
-Nodes (12): LocalStorageService, _loadContent, build, createState, dispose, _hoursController, _isSaving, moduleId (+4 more)
+### Community 32 - "Workout Prep & Rest Logger"
+Cohesion: 0.07
+Nodes (26): build, createState, detailsMap, detailsTitle, DownloadedContentScreen, _DownloadedContentScreenState, _DownloadedEntitySection, emptyDetailsMessage (+18 more)
 
-### Community 22 - "Domain Data Models"
+### Community 33 - "Improvement Path & Program Models"
 Cohesion: 0.13
-Nodes (25): _activities, class, _habits, hash, id, identical, ImprovPathPatterns, _intermediateGoals (+17 more)
+Nodes (24): _activities, class, _habits, hash, id, identical, ImprovPathPatterns, _intermediateGoals (+16 more)
 
-### Community 23 - "Domain Data Models"
-Cohesion: 0.13
-Nodes (25): _activities, class, _habits, hash, id, identical, ImprovProgramPatterns, _intermediateGoals (+17 more)
+### Community 34 - "Dimension & Promotion Models"
+Cohesion: 0.07
+Nodes (20): copyWith, descriptionKey, dimensionId, endDate, fromJson, hashCode, id, imageUrl (+12 more)
 
-### Community 24 - "user_improv_path.dart"
-Cohesion: 0.17
-Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
+### Community 35 - "Promotions Repository & ViewModel"
+Cohesion: 0.08
+Nodes (17): clearLocalPromotions, _clientOverride, fetchAndCachePromotions, getCachedPromotions, getCachedPromotionsByDimension, getRandomPromotionForDimension, _localStorageService, _activeDimensionId (+9 more)
 
-### Community 25 - "downloaded_content_screen_test.dart"
-Cohesion: 0.17
-Nodes (9): fakeContents, FakeLocalStorageService, fakePrograms, getContentLanguage, getMyPrograms, getProgramContent, getPromotionsEnabled, main (+1 more)
-
-### Community 26 - "exercise_definition.dart"
+### Community 36 - "Media Attachment Models"
 Cohesion: 0.14
-Nodes (22): _, class, ExerciseDefinitionPatterns, hash, id, identical, null, operator (+14 more)
+Nodes (24): class, hash, identical, LocalizedMediaAttachmentPatterns, null, operator, orElse, _self (+16 more)
 
-### Community 27 - "Domain Data Models"
+### Community 37 - "Discovery Catalog UI"
+Cohesion: 0.08
+Nodes (18): bold, build, _compactChip, fallbackIcon, isLoadingMore, _labeledSummaryLine, _leadingThumbnail, module (+10 more)
+
+### Community 38 - "User Workout Exercise Model"
 Cohesion: 0.15
-Nodes (21): CatalogTrackingModulePatterns, class, hash, id, identical, null, operator, orElse (+13 more)
+Nodes (22): _choiceOptionIds, _choiceOptions, class, hashAll, identical, null, operator, orElse (+14 more)
 
-### Community 28 - "Module: Dart Convert"
-Cohesion: 0.05
-Nodes (34): clearFitnessPrograms, clearPromotions, clearRawFitnessPrograms, clearUserTrackingModules, fitnessProgramsBoxName, fitnessProgramsRawBoxName, getCachedPromotions, getCachedPromotionsByDimension (+26 more)
+### Community 39 - "Settings & Add Program ViewModels"
+Cohesion: 0.08
+Nodes (18): canDisablePromotions, _fitnessRepository, _isSyncing, _locale, _localStorageService, _promotionsEnabled, saveBodyMetrics, setLocale (+10 more)
 
-### Community 29 - "Vita Fitness & Workout Modules"
+### Community 40 - "Fitness Dashboard & Discovery UI"
+Cohesion: 0.10
+Nodes (16): build, FitnessDashboard, build, FitnessPractices, didChangeDependencies, FitnessViewModel, clinicalLabel, DiscoveryFilterL10n (+8 more)
+
+### Community 41 - "Fitness ViewModel & Add Screen"
+Cohesion: 0.08
+Nodes (20): build, _buildDetailRow, _buildProgramDetailsView, _buildStatBox, _calculateTotalCaloriesBurned, _cleanPhaseName, createState, _formatCommonMistakes (+12 more)
+
+### Community 42 - "Media Attachment Models"
+Cohesion: 0.16
+Nodes (19): _, class, hash, identical, MediaAttachmentPatterns, null, operator, orElse (+11 more)
+
+### Community 43 - "User Exercise Set Model"
+Cohesion: 0.16
+Nodes (20): class, hashAll, identical, null, operator, orElse, _self, _that (+12 more)
+
+### Community 44 - "Holistic Profile & Safety Models"
 Cohesion: 0.15
-Nodes (21): _, _activities, class, hash, id, identical, null, operator (+13 more)
+Nodes (20): _, _checkpointDayOffsets, class, hashAll, identical, null, operator, orElse (+12 more)
 
-### Community 30 - "Supabase Database & Schemas"
-Cohesion: 0.20
-Nodes (23): activities, categories, dimensions, exercise_definition_tags, exercise_definitions, exercise_prescriptions, fitness_programs, habits (+15 more)
+### Community 45 - "Community 45"
+Cohesion: 0.16
+Nodes (20): _, class, hashAll, identical, null, operator, orElse, _scopeDetail (+12 more)
 
-### Community 31 - "Supabase Database & Schemas"
-Cohesion: 0.11
-Nodes (12): build, fitnessRepository, init, initialize, load, localStorageService, main, promotionsRepository (+4 more)
+### Community 46 - "Fitness ViewModel & Add Screen"
+Cohesion: 0.09
+Nodes (19): _activePrograms, activeTrainingPlans, activeWorkouts, availablePrograms, _categoryNames, dispose, fetchCategoryNames, _fitnessRepository (+11 more)
 
-### Community 32 - "Domain Data Models"
+### Community 47 - "Activity & Habit Models"
+Cohesion: 0.16
+Nodes (18): _, ActivityPatterns, class, hash, id, identical, null, operator (+10 more)
+
+### Community 48 - "Catalog Tracking Module Model"
+Cohesion: 0.16
+Nodes (20): CatalogTrackingModulePatterns, class, hash, id, identical, null, operator, orElse (+12 more)
+
+### Community 49 - "Category Domain Model"
 Cohesion: 0.17
 Nodes (19): _, CategoryPatterns, class, hash, id, identical, null, operator (+11 more)
 
-### Community 33 - "dependencies"
-Cohesion: 0.07
-Nodes (28): dependencies, csv, cupertino_icons, flutter, flutter_dotenv, flutter_localizations, freezed_annotation, go_router (+20 more)
-
-### Community 34 - "tag.dart"
-Cohesion: 0.07
-Nodes (44): _, class, hash, id, identical, null, operator, orElse (+36 more)
-
-### Community 35 - "Domain Data Models"
+### Community 50 - "Dimension & Promotion Models"
 Cohesion: 0.17
-Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
+Nodes (19): _, class, DimensionPatterns, hash, id, identical, null, operator (+11 more)
 
-### Community 36 - "State"
-Cohesion: 0.32
-Nodes (6): AddNewProgramScreen, _AddNewProgramScreenState, SingleExerciseExecutionScreen, _SingleExerciseExecutionScreenState, VitaMentalTeachings, _VitaMentalTeachingsState
-
-### Community 37 - "Domain Data Models"
-Cohesion: 0.17
-Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
-
-### Community 38 - "Supabase Database & Schemas"
+### Community 51 - "Activity & Habit Models"
 Cohesion: 0.16
-Nodes (11): public.activation_codes, public.user_fitness_programs, public.user_improv_paths, public.user_improv_programs, redeem_activation_code(), test_redeem_code(), public.program_tracking_modules, public.tracking_modules (+3 more)
+Nodes (18): _, class, HabitPatterns, hash, id, identical, null, operator (+10 more)
 
-### Community 39 - "offline_translation_switching_test.dart"
-Cohesion: 0.14
-Nodes (13): clearFitnessPrograms, clearRawFitnessPrograms, contentLanguage, FakeLocalStorageForTranslationTest, flatPrograms, getContentLanguage, getFitnessPrograms, getRawFitnessPrograms (+5 more)
-
-### Community 40 - "Vita Fitness & Workout Modules"
+### Community 52 - "Tag Domain Model"
 Cohesion: 0.17
-Nodes (6): build, _buildCounterCard, _buildDetailRow, payload, _showExerciseDetails, VitaFitnessExerciseExecution
+Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
 
-### Community 41 - "Spanish Localization"
+### Community 53 - "Tracking Measurement Model"
+Cohesion: 0.17
+Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
+
+### Community 54 - "User Improvement Path Model"
+Cohesion: 0.17
+Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
+
+### Community 55 - "User Improvement Program Model"
+Cohesion: 0.17
+Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
+
+### Community 56 - "Fitness Dashboard & Discovery UI"
+Cohesion: 0.10
+Nodes (17): SupabaseSyncRepository, build, _buildProgramsTab, _buildTrackingModulesTab, _buildTrainingPlansTab, _buildWorkoutsTab, createState, _discoveryViewModel (+9 more)
+
+### Community 57 - "Catalog Aliases & Execution Payload"
+Cohesion: 0.10
+Nodes (14): Activity, CatFitHolisticProfile, CatFitProgressionRule, CatFitSafetyNote, CatalogTrackingModule, DiscoveryProfile, Habit, ImprovPath (+6 more)
+
+### Community 58 - "Community 58"
+Cohesion: 0.18
+Nodes (18): _, class, hash, identical, null, operator, orElse, _self (+10 more)
+
+### Community 59 - "User Goal Guideline Model"
+Cohesion: 0.18
+Nodes (18): _, class, hash, identical, null, operator, orElse, _self (+10 more)
+
+### Community 60 - "User Tracking Module Model"
+Cohesion: 0.18
+Nodes (18): _, class, hash, identical, null, operator, orElse, _self (+10 more)
+
+### Community 61 - "User Program Phase Model"
+Cohesion: 0.18
+Nodes (18): _, class, hash, identical, null, operator, orElse, _self (+10 more)
+
+### Community 62 - "User Tracking Module Model"
+Cohesion: 0.17
+Nodes (17): _, class, hash, identical, null, operator, orElse, _self (+9 more)
+
+### Community 63 - "Fitness Local Repository"
+Cohesion: 0.10
+Nodes (20): clearLocalFitnessPrograms, deleteSampleWorkout, deleteStandaloneTrainingPlan, getAllSampleWorkouts, getAllStandaloneTrainingPlans, getLocalFitnessPrograms, getMyTrainingPlans, getMyWorkouts (+12 more)
+
+### Community 64 - "Fitness Contract Mappers"
+Cohesion: 0.11
+Nodes (18): cleanSlugLabel, computeAndFormatPercentageLoad, epleyEstimate1Rm, FitnessContractMappers, formatDistanceText, formatLoadText, formatRepsOrAmrap, formatRepsText (+10 more)
+
+### Community 65 - "Fitness ViewModel & Add Screen"
+Cohesion: 0.14
+Nodes (13): FitnessRepository, PromotionsRepository, AddNewProgramScreen, _AddNewProgramScreenState, build, _codeController, createState, dispose (+5 more)
+
+### Community 66 - "Workout Prep & Rest Logger"
+Cohesion: 0.13
+Nodes (17): LocalStorageService, _loadV3ExercisesIfAvailable, didChangeDependencies, _resolveLocalStorage, build, createState, dispose, _hoursController (+9 more)
+
+### Community 67 - "Promotions Repository & ViewModel"
+Cohesion: 0.13
+Nodes (11): build, createState, didChangeDependencies, MentalTeachings, _MentalTeachingsState, _quoteIndex, _quotes, build (+3 more)
+
+### Community 68 - "JSON List Helpers"
+Cohesion: 0.13
+Nodes (13): false, json, key, _parseIntList, readBoolDefaultFalse, readDynamicList, readIntList, readNonNegativeIntList (+5 more)
+
+### Community 69 - "User Workout Model"
+Cohesion: 0.15
+Nodes (6): CatFitProgram, CatalogFitnessProgram, FitnessProgramTagsExt, fromJson, SupabaseTagsConverter, toJson
+
+### Community 70 - "Fitness ViewModel & Add Screen"
+Cohesion: 0.15
+Nodes (8): CatFitUserProgram, initialPlan, phases, program, ProgramDetailsPayload, trainingPlans, workouts, UserFitnessProgram
+
+### Community 71 - "Date Format Helpers"
+Cohesion: 0.17
+Nodes (11): dateOnlyFromJson, dateOnlyToJson, day, formatDateYmd, month, normalizeDateYmd, parsed, raw (+3 more)
+
+### Community 72 - "Discovery Empty State Widget"
+Cohesion: 0.17
+Nodes (10): build, defaultEmptyMessage, DiscoveryEmptyState, errorDetail, hasError, hasPreferenceFilters, hasSafetyFilters, onAdjustFilters (+2 more)
+
+### Community 73 - "Localization Delegates"
 Cohesion: 0.20
 Nodes (9): AppLocalizations, _AppLocalizationsDelegate, AppLocalizationsDe, AppLocalizationsEn, AppLocalizationsEs, AppLocalizationsFr, AppLocalizationsIt, of (+1 more)
 
-### Community 42 - "package:vita_pilot/data/services/local_storage_service.dart"
-Cohesion: 0.09
-Nodes (17): main, clearPromotions, enabled, getCachedPromotions, getCachedPromotionsByDimension, getPromotionsEnabled, hasPurchasedPrograms, isPurchased (+9 more)
+### Community 74 - "Supabase Progression Rules Table"
+Cohesion: 0.42
+Nodes (8): cat_fit_progression_rules, idx_progression_rules_action, idx_progression_rules_exercise_ids, idx_progression_rules_kind, idx_progression_rules_target, idx_progression_rules_timing, idx_progression_rules_trigger, uq_progression_rules_order
 
-### Community 44 - "Supabase Database & Schemas"
-Cohesion: 0.48
-Nodes (3): format_value(), generate_sql(), process_files()
+### Community 75 - "Supabase Safety Notes Table"
+Cohesion: 0.46
+Nodes (7): cat_fit_safety_notes, idx_safety_notes_conditions, idx_safety_notes_entity, idx_safety_notes_goal, idx_safety_notes_moment, idx_safety_notes_playback, idx_safety_notes_severity
 
-### Community 45 - "Module: Lib Data Utils Translatio"
+### Community 76 - "Catalog & Execution Status Enums"
+Cohesion: 0.33
+Nodes (3): CatalogStatus, ExecutionStatus, MediaType
+
+### Community 77 - "Translation Flattener Utility"
 Cohesion: 0.50
 Nodes (3): flattenTranslation, flattenTranslationList, translations
 
-### Community 57 - "dart:convert"
-Cohesion: 0.18
-Nodes (6): dir, files, main, dir, files, main
-
-### Community 58 - "upload_seed_data.dart"
-Cohesion: 0.11
-Nodes (16): client, dataDirPath, envFile, envFilePath, envLines, envMap, field, inQuotes (+8 more)
-
-### Community 59 - "Artifact Vocabulary"
-Cohesion: 0.12
-Nodes (16): Acceptance Criteria, ACT Workflow, Artifact Vocabulary, Blocker Reference, Blocking Decision, Blocking Questions, Covers, Domain Docs (+8 more)
-
-### Community 60 - "Spec: Vita-Pilot SuperApp Core Architecture & Containers (Phase 1)"
-Cohesion: 0.14
-Nodes (13): 1. Overview, 2. Phase 1 Constraints & Rules, 3. General Structure & Hierarchy, 4. Core Navigation Layout, 5. General Modules (Shared across Sub-Apps), 6. Vita-Mental Sub-App, 7. Vita-Fitness Sub-App, 8.1. **Localization** (+5 more)
-
-### Community 61 - "add_new_program_viewmodel.dart"
-Cohesion: 0.10
-Nodes (16): FitnessRepository, PromotionsRepository, SupabaseSyncRepository, build, OnboardingViewModel, activateAndDownload, _activatedProgram, AddNewProgramViewModel (+8 more)
-
-### Community 62 - "fitness_repository.dart"
-Cohesion: 0.18
-Nodes (7): clearLocalFitnessPrograms, getLocalFitnessPrograms, _localStorageService, reloadForLanguage, saveFitnessPrograms, saveRawFitnessPrograms, FitnessProgramTagsExt
-
-### Community 63 - "builders"
-Cohesion: 0.18
-Nodes (10): json_serializable, source_gen|combining_builder, builders, options, explicit_to_json, field_rename, ignore_for_file, options (+2 more)
-
-### Community 64 - "exercise_prescription.dart"
-Cohesion: 0.16
-Nodes (19): _, class, ExercisePrescriptionPatterns, hashAll, id, identical, null, operator (+11 more)
-
-### Community 65 - "Specs 2: Data model for purchase of Vita-Pilot in VitaSpace"
-Cohesion: 0.33
-Nodes (5): 1. Requirements, 2. Proposal to implement:, 3. Summary of the Implementation:, 4. Some questions about the Implementation:, Specs 2: Data model for purchase of Vita-Pilot in VitaSpace
-
-### Community 66 - "2. Vita-Pilot Acquisition Process:"
-Cohesion: 0.33
-Nodes (5): 1. Overview, 2.1. Acquiring the app from an app store (free):, 2.2. Process for purchasing an improvement program in Vita-Space:, 2. Vita-Pilot Acquisition Process:, Specs 3: Flows and Data model for adquisition of Vita-Pilot or purchase of an improvement program
-
-### Community 67 - "analysis_options.yaml"
-Cohesion: 0.33
-Nodes (5): analyzer, exclude, include, linter, rules
-
-### Community 68 - "user_fitness_program.dart"
-Cohesion: 0.17
-Nodes (19): _, class, hash, id, identical, null, operator, orElse (+11 more)
-
-### Community 69 - "config.yaml"
-Cohesion: 0.40
-Nodes (4): local, path, workflow, backend
-
-### Community 70 - "01-project-initialization.md"
-Cohesion: 0.40
-Nodes (4): Acceptance criteria, Blocked by, Covers, What to build
-
-### Community 71 - "02-core-navigation-shell.md"
-Cohesion: 0.40
-Nodes (4): Acceptance criteria, Blocked by, Covers, What to build
-
-### Community 72 - "03-general-modules-shared-containers.md"
-Cohesion: 0.40
-Nodes (4): Acceptance criteria, Blocked by, Covers, What to build
-
-### Community 73 - "04-vita-mental-containers.md"
-Cohesion: 0.40
-Nodes (4): Acceptance criteria, Blocked by, Covers, What to build
-
-### Community 74 - "05-vita-fitness-containers.md"
-Cohesion: 0.40
-Nodes (4): Acceptance criteria, Blocked by, Covers, What to build
-
-### Community 75 - "program_promotion.dart"
-Cohesion: 0.12
-Nodes (15): copyWith, descriptionKey, dimensionId, endDate, fromJson, hashCode, id, imageUrl (+7 more)
-
-### Community 76 - "Implementation Plan - In-App Program Promotions Banner & Delivery (Date: 2026-11-05)"
-Cohesion: 0.11
-Nodes (17): 1. Overview, 2. Supabase Database Schema (`program_promotions`), 3.1 Domain Model: `ProgramPromotion`, 3.2 Local Persistence (`LocalStorageService`), 3.3 Remote & Sync Repository (`PromotionsRepository`), 3. Data & Domain Layer, 4.1 Settings Integration, 4.2 Localization (6 Languages) (+9 more)
-
-### Community 84 - "vita_fitness_viewmodel.dart"
-Cohesion: 0.17
-Nodes (10): _activePrograms, activeWorkoutPlans, activeWorkouts, availablePrograms, _categoryNames, dispose, fetchCategoryNames, _fitnessRepository (+2 more)
-
-### Community 85 - "promotion_banner_viewmodel.dart"
-Cohesion: 0.15
-Nodes (11): ProgramPromotion, _activeDimensionId, _currentPromotion, dismiss, dispose, _isDismissedForSession, isVisible, loadPromotionForDimension (+3 more)
-
-### Community 86 - "promotions_repository_test.dart"
-Cohesion: 0.07
-Nodes (25): build, children, SharedModuleContainer, title, build, createState, didChangeDependencies, _quoteIndex (+17 more)
-
-### Community 87 - "Records"
-Cohesion: 0.15
-Nodes (12): L1, L10, L11, L2, L3, L4, L5, L6 (+4 more)
-
-### Community 88 - "spec.md"
-Cohesion: 0.15
-Nodes (12): 1. Delivery & Network Pull, 2. Dashboard Banner Presentation, 3. User Interactions, 4. Settings Configuration, 5. Localization & Coding Standards, Out of Scope, Problem, Proposed Outcome (+4 more)
-
-### Community 89 - "promotions_repository.dart"
-Cohesion: 0.18
-Nodes (7): clearLocalPromotions, _clientOverride, fetchAndCachePromotions, getCachedPromotions, getCachedPromotionsByDimension, getRandomPromotionForDimension, _localStorageService
-
-### Community 90 - "promotion_banner_card_test.dart"
-Cohesion: 0.14
-Nodes (12): clearPromotions, FakeStorageForWidgetTest, getCachedPromotions, getCachedPromotionsByDimension, getContentLanguage, getPromotionsEnabled, hasPurchasedPrograms, isPurchased (+4 more)
-
-### Community 91 - "FitnessProgram"
-Cohesion: 0.25
-Nodes (3): fromJson, SupabaseTagsConverter, toJson
-
-### Community 93 - "downloaded_content_screen.dart"
-Cohesion: 0.20
-Nodes (9): build, createState, DownloadedContentScreen, _DownloadedContentScreenState, _formatJson, initState, _isLoading, _myPrograms (+1 more)
-
-### Community 94 - "VitaFitnessViewModel"
-Cohesion: 0.21
-Nodes (7): build, initState, VitaFitnessViewModel, build, VitaFitnessDashboard, build, VitaFitnessPractices
-
-### Community 95 - "promotion_banner_card.dart"
-Cohesion: 0.27
-Nodes (8): PromotionBannerViewModel, build, createState, didUpdateWidget, dimensionId, initState, PromotionBannerCard, _PromotionBannerCardState
-
-### Community 96 - "onboarding_screen.dart"
-Cohesion: 0.20
-Nodes (7): build, _codeController, createState, dispose, _emailController, OnboardingScreen, _OnboardingScreenState
-
-### Community 97 - "onboarding_viewmodel.dart"
-Cohesion: 0.20
-Nodes (6): _errorMessage, _isLoading, _localStorageService, skipOnboarding, submitActivationCode, _supabase
-
-### Community 98 - "clean_db.dart"
-Cohesion: 0.29
-Nodes (5): client, envLines, envMap, from, main
-
-### Community 99 - "placeholder_screen.dart"
-Cohesion: 0.50
-Nodes (3): build, PlaceholderScreen, title
-
-### Community 100 - "Walkthrough - In-App Program Promotions Banner & Delivery (Date: 2026-11-05)"
-Cohesion: 0.22
-Nodes (8): 1.1 Flutter Code Implementation, 1. Summary of Implemented Changes, 2. SQL Scripts for Supabase, 4.1 Changes Implemented, 4. Offline-First Translation Cache & Dynamic Language Switching (Option B), 5.1 Architecture & Changes, 5. Acquisition Type & Promotional Ads Control Logic, Walkthrough - In-App Program Promotions Banner & Delivery (Date: 2026-11-05)
-
 ## Knowledge Gaps
-- **1245 isolated node(s):** `_localStorageService`, `_clientOverride`, `fetchAndCachePromotions`, `getCachedPromotions`, `getCachedPromotionsByDimension` (+1240 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1503 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4257 isolated node(s):** `build`, `children`, `title`, `MediaDownloadService`, `fromJson` (+4252 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 4403 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `freezed` connect `tag.dart` to `Domain Data Models`, `exercise_prescription.dart`, `Domain Data Models`, `user_fitness_program.dart`, `Domain Data Models`, `activity.dart`, `activity.dart`, `Domain Data Models`, `Domain Data Models`, `Vita Fitness & Workout Modules`, `Vita Fitness & Workout Modules`, `Domain Data Models`, `Domain Data Models`, `user_improv_path.dart`, `exercise_definition.dart`, `Domain Data Models`, `Vita Fitness & Workout Modules`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **What connects `_localStorageService`, `_clientOverride`, `fetchAndCachePromotions` to the rest of the system?**
-  _1245 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Spanish Localization` be split into smaller, more focused modules?**
-  _Cohesion score 0.014084507042253521 - nodes in this community are weakly interconnected._
-- **Why does `FitnessProgram` connect `Vita Fitness & Workout Modules` to `tag.dart`, `add_new_program_viewmodel.dart`, `fitness_repository.dart`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **Should `German Localization` be split into smaller, more focused modules?**
-  _Cohesion score 0.016129032258064516 - nodes in this community are weakly interconnected._
-- **Why does `dev_dependencies` connect `tag.dart` to `dependencies`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **Should `Spanish Localization` be split into smaller, more focused modules?**
-  _Cohesion score 0.016 - nodes in this community are weakly interconnected._
+- **Why does `_` connect `Catalog Fitness Program Model` to `Dimension & Promotion Models`, `Promotions Repository & ViewModel`, `Promotions Repository & ViewModel`, `User Workout Model`, `Fitness ViewModel & Add Screen`, `JSON List Helpers`, `Fitness Dashboard & Discovery UI`, `Catalog & Execution Status Enums`, `Fitness ViewModel & Add Screen`, `Holistic Profile & Safety Models`, `Settings & Add Program ViewModels`, `User Tracking Module Model`, `Improvement Path & Program Models`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+- **What connects `build`, `children`, `title` to the rest of the system?**
+  _4257 weakly-connected nodes found - possible missing edges._
+- **Should `App Localizations Base` be split into smaller, more focused modules?**
+  _Cohesion score 0.004008016032064128 - nodes in this community are weakly interconnected._
+- **Why does `_` connect `Community 19` to `Promotions Repository & ViewModel`, `JSON List Helpers`, `Fitness ViewModel & Add Screen`, `Catalog & Execution Status Enums`, `Holistic Profile & Safety Models`, `Settings & Add Program ViewModels`, `User Tracking Module Model`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+- **Should `Portuguese Localizations` be split into smaller, more focused modules?**
+  _Cohesion score 0.004123711340206186 - nodes in this community are weakly interconnected._
+- **Why does `_` connect `User Workout Model` to `Dimension & Promotion Models`, `Promotions Repository & ViewModel`, `JSON List Helpers`, `User Workout Model`, `Catalog & Execution Status Enums`, `Holistic Profile & Safety Models`, `Settings & Add Program ViewModels`, `User Tracking Module Model`, `Improvement Path & Program Models`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Should `Community 2` be split into smaller, more focused modules?**
+  _Cohesion score 0.004140786749482402 - nodes in this community are weakly interconnected._

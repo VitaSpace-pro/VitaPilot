@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:vita_pilot/data/repositories/fitness_repository.dart';
-import 'package:vita_pilot/data/repositories/promotions_repository.dart';
-import 'package:vita_pilot/data/services/local_storage_service.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
-import 'package:vita_pilot/ui/core/settings_screen.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/ui/core/viewmodels/promotion_banner_viewmodel.dart';
-import 'package:vita_pilot/ui/core/viewmodels/settings_viewmodel.dart';
-import 'package:vita_pilot/ui/core/widgets/promotion_banner_card.dart';
+import 'package:life_system/data/repositories/fitness_repository.dart';
+import 'package:life_system/data/repositories/promotions_repository.dart';
+import 'package:life_system/data/services/local_storage_service.dart';
+import 'package:life_system/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/settings_screen.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/ui/core/viewmodels/promotion_banner_viewmodel.dart';
+import 'package:life_system/ui/core/viewmodels/settings_viewmodel.dart';
+import 'package:life_system/ui/core/widgets/promotion_banner_card.dart';
 
 class FakeStorageForWidgetTest extends LocalStorageService {
   bool promotionsEnabled = true;

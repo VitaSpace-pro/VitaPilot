@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vita_pilot/ui/core/viewmodels/navigation_viewmodel.dart';
-import 'package:vita_pilot/domain/models/dimension.dart';
-import 'package:vita_pilot/l10n/app_localizations.dart';
+import 'package:life_system/ui/core/viewmodels/navigation_viewmodel.dart';
+import 'package:life_system/domain/models/dimension.dart';
+import 'package:life_system/l10n/app_localizations.dart';
 
 class LateralMenu extends StatelessWidget {
   const LateralMenu({super.key});
@@ -32,8 +32,8 @@ class LateralMenu extends StatelessWidget {
             const Dimension(id: 2, name: 'Fitness', description: 'Physical training'),
           ].map((dimension) {
             final isSelected = dimension.id == currentDimension.id;
-            final localizedName = dimension.id == 1 ? l10n.vitaMentalName : (dimension.id == 2 ? l10n.vitaFitnessName : dimension.name);
-            final localizedDesc = dimension.id == 1 ? l10n.vitaMentalDesc : (dimension.id == 2 ? l10n.vitaFitnessDesc : dimension.description);
+            final localizedName = dimension.id == 1 ? l10n.mentalName : (dimension.id == 2 ? l10n.fitnessName : dimension.name);
+            final localizedDesc = dimension.id == 1 ? l10n.mentalDesc : (dimension.id == 2 ? l10n.fitnessDesc : dimension.description);
             return ListTile(
               leading: Icon(
                 Icons.category,

@@ -1,0 +1,11 @@
+
+
+En el enriquecimiento de los datos de cada fitness program, se deben adicionar los siguientes datos:
+
+En Program_Phases: Execution_Status = Sin iniciar, Active, completed , etc. (en el user_Program_phases)
+
+En Program P
+
+En TrainingPlans: adicionar precio y Execution_Status
+
+En exercises: Execution_Status
